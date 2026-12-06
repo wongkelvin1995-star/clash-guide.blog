@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clients, releaseOf, STATUS, releasesCheckedAt } from '../../data/clients';
+---
+<Base title="Clash 客户端对比：平台、内核与维护状态" description="对比 Clash for Windows、Clash Verge Rev、Clash Party、FlClash、ClashX Meta、OpenClash 等的类型、系统平台、内核、版本与项目状态。" crumbs={[['对比评测'], ['客户端比较']]}>
+  <h1>Clash 客户端对比</h1>
+  <p>图形客户端、代理核心和路由器管理组件是三类不同的东西，比较前先分清类型。版本核实日期 {releasesCheckedAt}。</p>
+  {(['GUI 客户端', '代理核心', '路由器管理组件'] as const).map((type) => (
+    <Fragment>
+      <h2>{type}</h2>
+      <div class="table-wrap"><table><thead><tr><th>名称</th><th>平台</th><th>内核</th><th>状态</th><th>最新稳定版</th></tr></thead><tbody>
+        {clients.filter((c) => c.type === type).map((c) => { const r = releaseOf(c.slug); return <tr><td><a href={`/clients/${c.slug}/`}>{c.name}</a></td><td>{c.platforms.join('、')}</td><td>{c.core}</td><td><span class={`badge ${r.status === 'active' ? 'a' : 'warn'}`}>{STATUS[r.status]}</span></td><td>{r.stable ? `${r.stable.tag}（${r.stable.date}）` : '—'}</td></tr>; })}
+      </tbody></table></div>
+    </Fragment>
+  ))}
+  <h2>快速选择</h2>
+  <ul><li>Windows / macOS / Linux 桌面：Clash Verge Rev 或 Clash Party。</li><li>手机与电脑想用同一套界面：FlClash。</li><li>Android：Clash Meta for Android 或 FlClash。</li><li>全屋路由器：OpenClash（需要 OpenWrt）。</li></ul>
+  <p><a href="/tools/client-picker/">使用客户端选择器</a> · <a href="/tutorials/clash-verge-rev-vs-flclash/">Verge Rev 与 FlClash 详细比较</a></p>
+</Base>

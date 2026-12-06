@@ -1,0 +1,45 @@
+---
+import { CATEGORY, entryPlan, cfwCompatible, needsMihomo, type Airport } from '../lib/airports';
+
+const { airport: a } = Astro.props as { airport: Airport };
+const e = entryPlan(a);
+const cat = a.category ? CATEGORY[a.category] : null;
+const plans = a.plans.flatMap((p) => {
+  if (p.limited) return [];
+  const out: { n: string; b: string; p: number; t: number | null; tl: string }[] = [];
+  const base = { n: p.name, t: p.trafficGB, tl: p.trafficLabel };
+  if (p.kind === 'custom') return [];
+  if (p.prices.month) out.push({ ...base, b: 'month', p: p.prices.month });
+  if (p.prices.year) out.push({ ...base, b: 'year', p: p.prices.year });
+  if (p.prices.once) out.push({ ...base, b: 'once', p: p.prices.once });
+  return out;
+});
+const compat = [cfwCompatible(a) && 'cfw', a.namedClients.includes('Clash Verge') && 'verge', a.namedClients.includes('Mihomo') && 'mihomo', needsMihomo(a) && 'needs-mihomo'].filter(Boolean).join(' ');
+---
+<article class={`card airport cat-${a.category?.toLowerCase()}`} data-airport data-order={a.order} data-cat={a.category} data-compat={compat}
+  data-protocols={a.protocols.join(' ')} data-lines={a.lineTags.join(' ')} data-coupon={a.coupon ? '1' : '0'} data-check={a.dataNote || a.id === '01' ? '1' : '0'}
+  data-updated={a.updatedAt} data-plans={JSON.stringify(plans)}>
+  <header>
+    <span class="logo" aria-hidden="true">{a.mark}</span>
+    <div><h3><a href={`/airports/${a.slug}/`}>{a.name}</a></h3><div class="en">{a.englishName || '资料未提供英文名'}</div></div>
+    <span class="rank">推荐 {a.order}</span>
+  </header>
+  <div>{cat && <span class={`badge ${a.category!.toLowerCase()}`}>{cat.label} · {cat.short}</span>}</div>
+  <p class="desc">{a.description}</p>
+  <div class="price-box">
+    <span>最低{e.unit}套餐「{e.plan.name}」</span><br />
+    <span class="price">¥{e.price}</span> <span>/ {e.unit === '月付' ? '月' : e.unit} · 流量 {e.plan.trafficLabel}</span>
+  </div>
+  <p class="match" data-match></p>
+  <dl>
+    <dt>节点线路</dt><dd>{a.nodeCountLabel} · {a.lineTags.join(' / ') || a.lineType}</dd>
+    <dt>协议</dt><dd>{a.protocols.join('、')}</dd>
+    <dt>客户端</dt><dd>资料标注可导入 Clash{a.namedClients.length ? `，点名 ${a.namedClients.join('、')}` : ''}；原版 CFW 未核实{needsMihomo(a) ? '（协议需 Mihomo）' : ''}</dd>
+    <dt>订阅条件</dt><dd>{cat?.short}{a.id === '01' ? '；资料提及限高流量套餐' : ''}</dd>
+    <dt>优惠码</dt><dd>{a.coupon ? <><code class="k">{a.coupon.code}</code>{a.coupon.discount && ` ${a.coupon.discount}`}{(a.coupon.scope || a.coupon.excluded || a.coupon.limit) && '（有适用条件）'}</> : '无'}</dd>
+  </dl>
+  <div class="foot">
+    <a class="btn ghost" href={`/airports/${a.slug}/`}>查看详情</a>
+    <a class="btn" href={a.registrationUrl} target="_blank" rel="sponsored nofollow noopener">进入官网（推广）</a>
+  </div>
+</article>

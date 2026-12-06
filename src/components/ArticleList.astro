@@ -1,0 +1,6 @@
+---
+import { getCollection } from 'astro:content';
+const { filter } = Astro.props as { filter: (a: { section: string; topic: string; order: number }) => boolean };
+const list = (await getCollection('articles')).filter((a) => filter(a.data)).sort((a, b) => a.data.order - b.data.order);
+---
+<ul class="linklist card">{list.map((a) => <li><a href={`/${a.data.section}/${a.id}/`}>{a.data.title}</a><p>{a.data.description}</p></li>)}</ul>

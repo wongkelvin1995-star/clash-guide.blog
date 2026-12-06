@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+const tools = [['client-picker', '客户端选择器', '按操作系统、设备架构和使用需求，列出仍在发布版本的软件。'], ['cost-calculator', '套餐成本计算器', '选择真实套餐或手动输入，计算月均、年度与每 GB 成本。'], ['airport-match', '机场智能匹配', '按预算、流量、客户端与 A/B 分类匹配真实套餐。'], ['subscription-lookup', '订阅获取方式查询', '输入机场名称，查看订阅条件、适用套餐与客服说明。'], ['yaml-check', 'YAML 格式检查', '检查语法与常见 Clash 结构问题，内容只在浏览器内处理。'], ['sha256', '安装包 SHA-256 校验', '本地计算文件哈希，与发布方给出的值比对。']];
+---
+<Base title="Clash 实用工具箱" description="六个可直接使用的 Clash 辅助工具：客户端选择器、套餐成本计算器、机场匹配、订阅方式查询、YAML 检查和 SHA-256 校验。" crumbs={[['工具箱']]}>
+  <h1>Clash 实用工具箱</h1>
+  <p>所有工具在浏览器内运行，不上传你的输入，也不保存。</p>
+  <div class="grid g2">{tools.map(([s, t, d]) => <a class="card tile" href={`/tools/${s}/`}><h2 style="font-size:19px;margin:0">{t}</h2><p>{d}</p></a>)}</div>
+</Base>

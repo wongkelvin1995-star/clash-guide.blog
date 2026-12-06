@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+const install = [4, 5, 7, 8, 9, 10, 11];
+const airport = [13, 14, 15, 16, 17, 18];
+---
+<Base title="Clash 使用教程：新手、安装与订阅" description="面向中文用户的 Clash 教程目录：认识 Clash for Windows、选择与安装现役客户端、理解机场订阅条件、阅读测试结果与长期维护。" crumbs={[['使用教程']]}>
+  <h1>Clash 使用教程</h1>
+  <p>建议顺序：先了解软件现状，再按系统选择客户端，最后处理订阅与日常维护。</p>
+  <h2 id="beginner">新手指南</h2>
+  <ArticleList filter={(a) => a.section === 'tutorials' && [1, 2, 29, 30].includes(a.order)} />
+  <h2 id="install" style="margin-top:28px">下载、安装与客户端选择</h2>
+  <ArticleList filter={(a) => a.section === 'tutorials' && install.includes(a.order)} />
+  <p style="margin-top:12px">分系统步骤：<a href="/download/windows/">Windows</a>、<a href="/download/macos/">macOS</a>、<a href="/download/android/">Android</a>、<a href="/download/linux/">Linux</a></p>
+  <h2 id="airport" style="margin-top:28px">机场与订阅</h2>
+  <ArticleList filter={(a) => a.section === 'tutorials' && airport.includes(a.order)} />
+  <h2 id="config" style="margin-top:28px">配置知识</h2>
+  <ArticleList filter={(a) => a.section === 'wiki' && [20, 23].includes(a.order)} />
+</Base>

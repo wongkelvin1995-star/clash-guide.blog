@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { rankedAirports, CATEGORY } from '../../lib/airports';
+const list = rankedAirports();
+---
+<Base title="机场收录标准与 A/B 分类解释" description="机场进入推荐榜需要具备站长资料、Clash 导入说明与明确订阅获取条件；A 类与 B 类仅区分客服协助和订阅获取方式。" crumbs={[['关于本站', '/about/'], ['收录标准与分类']]}>
+  <article class="prose">
+    <h1>机场收录标准与 A/B 分类</h1>
+    <h2>收录条件</h2>
+    <ul><li>资料由站长提供，本站不自行添加品牌。</li><li>资料写明可导入 Clash，并说明订阅链接的获取方式。</li><li>订阅条件能对应到 A 类或 B 类；无法对应的暂不进入推荐榜。</li><li>展示顺序沿用站长指定顺序，不是测速或质量排名。</li></ul>
+    <h2>A 类：购买后联系客服型</h2>
+    <p><span class="badge a">A 类机场</span> {CATEGORY.A.copy}</p>
+    <p>对应资料表述：「购买套餐后联系客服，即可开通第三方客户端使用」。当前 {list.filter((a) => a.category === 'A').length} 家。</p>
+    <h2>B 类：客服获取订阅链接型</h2>
+    <p><span class="badge b">B 类机场</span> {CATEGORY.B.copy}</p>
+    <p>对应资料表述：「订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接」。当前 {list.filter((a) => a.category === 'B').length} 家。</p>
+    <div class="note warn"><p><strong>A 与 B 不是质量等级。</strong>绿色和蓝色只是识别色。</p></div>
+    <h2>兼容性标注规则</h2>
+    <p>「可导入 Clash」按资料原文展示；原版 Clash for Windows 兼容必须有资料明确依据；协议层面的判断单独注明。<a href="/airports/cfw-compatible/">查看核实结果</a></p>
+  </article>
+</Base>

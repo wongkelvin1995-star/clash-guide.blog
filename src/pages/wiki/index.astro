@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+---
+<Base title="Clash 技术百科：Mihomo、协议与 YAML" description="解释 Clash 与 Mihomo 的关系、核心与图形客户端的区别、YAML 配置、Shadowsocks 与 AnyTLS 兼容性、系统代理、TUN 与 DNS。" crumbs={[['技术百科']]}>
+  <h1>Clash 技术百科</h1>
+  <p>面向想弄清原理的用户。概念之间的基本关系：核心负责连接与分流，图形客户端负责操作界面，订阅提供节点与规则配置。</p>
+  <ArticleList filter={(a) => a.section === 'wiki'} />
+  <p style="margin-top:16px"><a href="/clients/mihomo/">Mihomo 核心档案</a> · <a href="/clients/clash-core/">Clash 原版核心档案</a> · <a href="/tools/yaml-check/">YAML 格式检查工具</a></p>
+</Base>

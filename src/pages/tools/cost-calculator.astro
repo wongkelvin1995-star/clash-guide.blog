@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { toolData } from '../../lib/plan-data';
+const data = toolData();
+---
+<Base title="机场套餐成本计算器" description="选择真实机场套餐或手动输入价格与流量，比较两个方案的实付金额、月均费用、年度费用和每 GB 流量成本。" crumbs={[['工具箱', '/tools/'], ['套餐成本计算器']]}>
+  <h1>机场套餐成本计算器</h1>
+  <p>周期套餐填写每月流量；不限时流量包填写总流量和你预计用几个月。月均价是比较用的折算值，实付金额以付款周期为准。</p>
+  <div class="grid g2">
+    {['方案一', '方案二'].map((t) => (
+      <form class="card grid" data-plan>
+        <h2 style="font-size:19px;margin:0">{t}</h2>
+        <label class="f">从资料中选择套餐<select name="preset"><option value="">手动输入</option>{data.map((a) => <optgroup label={a.name}>{a.plans.flatMap((p) => (['month', 'quarter', 'half', 'year', 'once'] as const).filter((c) => (p as any)[c]).map((c) => <option value={JSON.stringify([(p as any)[c], c, p.t])}>{a.name} · {p.n} · {{ month: '月付', quarter: '季付', half: '半年付', year: '年付', once: '一次性' }[c]} ¥{(p as any)[c]} · {p.tl}</option>))}</optgroup>)}</select></label>
+        <label class="f">实付价格（元）<input name="price" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        <label class="f">付款周期<select name="cycle"><option value="month">月付</option><option value="quarter">季付</option><option value="half">半年付</option><option value="year">年付</option><option value="once">一次性流量包</option></select></label>
+        <label class="f">流量（GB）<input name="traffic" type="number" min="0" inputmode="numeric" /></label>
+        <label class="f">一次性包预计使用月数<input name="months" type="number" min="1" value="12" inputmode="numeric" /></label>
+        <div class="output" aria-live="polite">请填写价格与流量。</div>
+      </form>
+    ))}
+  </div>
+  <div class="note" id="diff" aria-live="polite">两个方案都填写后显示差异。</div>
+  <p><a href="/compare/airports/">查看套餐对比表</a> · <a href="/tutorials/choose-airport-by-budget/">按预算与流量选择</a></p>
+  <script>
+    import { cost, type Cycle } from '../../lib/cost';
+    const forms = [...document.querySelectorAll<HTMLFormElement>('[data-plan]')], diff = document.getElementById('diff')!;
+    const results: (ReturnType<typeof cost>)[] = [null, null];
+    forms.forEach((f, i) => {
+      const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+      f.addEventListener('submit', (e) => e.preventDefault());
+      f.addEventListener('input', (e) => {
+        if ((e.target as HTMLElement) === (el('preset') as HTMLElement) && el('preset').value) { const [p, c, t] = JSON.parse(el('preset').value); el('price').value = p; el('cycle').value = c; el('traffic').value = t ?? ''; }
+        else if ((e.target as HTMLElement) !== (el('preset') as HTMLElement) && ['price', 'cycle', 'traffic'].includes((e.target as HTMLInputElement).name)) el('preset').value = '';
+        const r = (results[i] = cost(Number(el('price').value), el('cycle').value as Cycle, Number(el('traffic').value), Number(el('months').value)));
+        f.querySelector('.output')!.textContent = r ? `本次实付：¥${r.upfront.toFixed(2)}\n月均费用：¥${r.monthly.toFixed(2)}\n${r.yearly === null ? '年度费用：一次性流量包不按年计费' : `按此周期连续一年：¥${r.yearly.toFixed(2)}`}\n每 GB 成本：¥${r.perGB.toFixed(4)}` : '请填写价格与流量。';
+        const [a, b] = results;
+        diff.textContent = a && b ? `方案一相比方案二：月均 ${sign(a.monthly - b.monthly)}，每 GB ${sign(a.perGB - b.perGB, 4)}${a.yearly !== null && b.yearly !== null ? `，一年 ${sign(a.yearly - b.yearly)}` : ''}。` : '两个方案都填写后显示差异。';
+      });
+    });
+    function sign(v: number, d = 2) { return Math.abs(v) < 1e-9 ? '相同' : `${v > 0 ? '贵' : '省'} ¥${Math.abs(v).toFixed(d)}`; }
+  </script>
+</Base>

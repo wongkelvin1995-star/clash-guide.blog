@@ -1,0 +1,153 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import AirportCard from '../components/AirportCard.astro';
+import { rankedAirports, CATEGORY, entryPlan, NOTICE_2026_11 } from '../lib/airports';
+import { clients, releaseOf, STATUS, releasesCheckedAt, clientBySlug } from '../data/clients';
+import { faqs } from '../data/faq';
+import { SITE } from '../data/site';
+import images from '../data/speedtest-images.json';
+
+const airports = rankedAirports();
+const A = airports.filter((a) => a.category === 'A');
+const B = airports.filter((a) => a.category === 'B');
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const pick = (ids: string[]) => ids.map((id) => articles.find((a) => a.id === id)!);
+const url = (a: (typeof articles)[number]) => `/${a.data.section}/${a.id}/`;
+const desktop = ['clash-verge-rev', 'clash-party', 'flclash'].map(clientBySlug);
+const description = 'Clash 指南提供 Clash for Windows 软件版本资料、客户端下载安装指南、Clash Verge Rev 替代方案、订阅导入教程及 Clash 兼容机场推荐。通过 A 类与 B 类机场分类、套餐比较和技术知识，帮助用户选择合适的客户端与订阅服务。';
+const shortcuts = [
+  ['download', 'Clash 软件资源中心', '12 个客户端、核心与路由器组件档案', '/clients/'],
+  ['book', 'Clash 使用教程', '新手认识、下载选择与长期维护', '/tutorials/'],
+  ['plane', '兼容机场推荐', `${airports.length} 家站长推荐机场资料`, '/airports/'],
+  ['split', 'A/B 类机场分类', '按订阅与客服协助方式区分', '/about/standards/'],
+  ['table', '机场套餐对比', '价格、流量、周期逐套餐比较', '/compare/airports/'],
+  ['lab', '测试实验室', '带来源与时间的节点测试档案', '/lab/'],
+] as const;
+const schema = [
+  { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.en, alternateName: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/apple-touch-icon.png` },
+  { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: `${SITE.url}/`, name: SITE.en, alternateName: SITE.name, inLanguage: 'zh-CN', publisher: { '@id': `${SITE.url}/#org` } },
+];
+const shot = Object.keys(images);
+---
+<Base title="Clash for Windows 下载与使用教程｜Clash 兼容机场推荐 - Clash Guide" fullTitle description={description} schema={schema}>
+  <section class="hero section">
+    <div>
+      <h1>Clash for Windows 完整指南</h1>
+      <p>面向中文用户的 Clash for Windows 软件资源、使用教程与兼容机场推荐门户。从客户端选择、下载安装到订阅获取、机场套餐比较及技术配置，为用户提供完整的 Clash 使用指南。</p>
+      <form action="/search/" role="search"><input type="search" name="q" aria-label="全站搜索" placeholder="搜索客户端、机场、套餐、教程、FAQ" /><button class="btn light" type="submit">搜索</button></form>
+      <div class="actions">
+        <a class="btn light" href="/download/">查看 Clash 客户端下载指南</a>
+        <a class="btn outline-light" href="/tutorials/">查看 Clash 使用教程</a>
+      </div>
+      <div class="hero-links"><a href="/airports/">Clash 兼容机场推荐</a><a href="/about/standards/">A/B 类机场分类</a><a href="/subscription/">订阅获取指南</a><a href="/releases/">客户端版本资料</a></div>
+    </div>
+    <figure class="mock" aria-label="Clash 系客户端界面结构示意图">
+      <div class="top"><i></i><i></i><i></i></div>
+      <div class="body">
+        <div class="side"><span>客户端</span><span>代理</span><span>订阅</span><span>连接</span><span>规则</span><span>日志</span><span>设置</span></div>
+        <div class="main"><div class="row"><b>系统代理</b><span class="badge b">开关</span></div><div class="row"><b>TUN 模式</b><span class="badge">开关</span></div><div class="row"><span>策略组</span><span>节点选择 ▾</span></div><div class="row"><span>订阅配置</span><span>更新</span></div><div class="bar2" style="width:80%"></div><div class="bar2" style="width:55%"></div></div>
+      </div>
+      <figcaption>界面结构示意图（本站绘制，非任何软件的真实截图）</figcaption>
+    </figure>
+  </section>
+
+  <div class="note warn" id="status"><p><strong>原版 Clash for Windows 已停止维护。</strong>原项目仓库 2023 年 11 月删除，{releasesCheckedAt} 复核仍返回 404；最后公开版本号 0.20.39，不存在原版“2027 最新版”。本站不提供安装包。<a href="/clients/clash-for-windows/">查看历史与维护档案</a> · <a href="/tutorials/after-cfw-discontinued/">现在应该用什么</a></p></div>
+
+  <section class="grid g3 section" aria-label="核心功能入口">
+    {shortcuts.map(([icon, t, d, h]) => <a class="card tile" href={h}><Icon name={icon} /><h3>{t}</h3><p>{d}</p></a>)}
+  </section>
+
+  <section class="card section">
+    <h2>认识 Clash for Windows</h2>
+    <p>Clash for Windows（CFW）是第三方开发者发布的图形代理客户端，用界面封装了 Clash 核心的配置导入、策略组切换、系统代理与日志功能。大量中文教程和机场说明仍以它的菜单名称编写，所以很多人至今仍在按这个名字寻找软件。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>你的情况</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>Windows 10 / 11 新装</td><td>在仍发布版本的 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>、<a href="/clients/clash-party/">Clash Party</a>、<a href="/clients/flclash/">FlClash</a> 中选择，见 <a href="/tutorials/windows-11-clash-client/">选择指南</a></td></tr>
+        <tr><td>电脑里还在用旧版 CFW</td><td>了解它无法获得安全修复、不支持后续协议，见 <a href="/security/cfw-old-versions-safety/">安全注意事项</a></td></tr>
+        <tr><td>想找“CFW 中文版 / 官网”</td><td>目前没有可核实的原版官网，见 <a href="/security/cfw-chinese-resources-sources/">来源辨认</a></td></tr>
+        <tr><td>购买机场想配合 CFW</td><td>目前没有资料明确写支持原版 CFW 的机场，见 <a href="/airports/cfw-compatible/">兼容性核实现状</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="meta">与现代客户端的差异见 <a href="/tutorials/cfw-vs-clash-verge-rev/">CFW 与 Clash Verge Rev 对比</a> 和 <a href="/wiki/mihomo-vs-gui-client/">Mihomo 核心与图形客户端</a>。</p>
+  </section>
+
+  <div class="section-head"><h2>Clash 兼容机场推荐榜</h2><a href="/airports/">查看全部 {airports.length} 家 →</a></div>
+  <p class="meta">按站长指定顺序展示前 9 家，不是测速排名。链接含推广参数。资料更新 {airports[0]?.updatedAt}。</p>
+  <div class="grid airports">{airports.slice(0, 9).map((a) => <AirportCard airport={a} />)}</div>
+
+  <div class="grid g2" style="margin-top:20px">
+    {([['A', A], ['B', B]] as const).map(([k, list]) => (
+      <section class="card">
+        <h2><span class={`badge ${k.toLowerCase()}`}>{CATEGORY[k].label}</span> {CATEGORY[k].short}</h2>
+        <p>{CATEGORY[k].copy}</p>
+        <ul>{list.map((a) => { const e = entryPlan(a); return <li><a href={`/airports/${a.slug}/`}>{a.name}</a> <span class="meta">{e.unit} ¥{e.price} · {e.plan.trafficLabel}</span></li>; })}</ul>
+        <p><a href={`/airports/category-${k.toLowerCase()}/`}>进入{CATEGORY[k].label}专区 →</a></p>
+      </section>
+    ))}
+  </div>
+  <p class="meta">A、B 两类只区分订阅获取与客服协助方式，不是质量等级。</p>
+
+  <div class="grid g2">
+    <section class="card">
+      <h2>机场价格及流量筛选</h2>
+      <form action="/airports/" class="form-grid">
+        <label class="f">分类<select name="cat"><option value="">全部</option><option value="A">A 类</option><option value="B">B 类</option></select></label>
+        <label class="f">月付上限（元）<input name="max" type="number" min="0" inputmode="decimal" /></label>
+        <label class="f">每月流量下限（GB）<input name="tmin" type="number" min="0" inputmode="numeric" /></label>
+        <button class="btn" type="submit">筛选机场</button>
+      </form>
+      <h3 style="margin-top:18px">套餐智能匹配</h3>
+      <p>输入预算、流量和客户端，按真实套餐给出匹配结果。<a href="/tools/airport-match/">打开匹配工具 →</a></p>
+    </section>
+    <section class="card">
+      <h2>订阅获取方式说明</h2>
+      <ol><li>确认所选套餐能否开通第三方客户端订阅。</li><li>A 类在购买后联系客服开通；B 类向客服获取订阅链接。</li><li>只在自己的客户端导入，不要公开或转交链接。</li></ol>
+      <p class="meta">{NOTICE_2026_11}</p>
+      <p><a href="/subscription/">阅读订阅获取指南 →</a></p>
+    </section>
+  </div>
+
+  <div class="section-head"><h2>热门 Clash 客户端资源</h2><a href="/clients/">全部 {clients.length} 个档案 →</a></div>
+  <div class="grid g3">
+    {desktop.map((c) => { const r = releaseOf(c.slug); return <a class="card tile" href={`/clients/${c.slug}/`}><h3>{c.name}</h3><p>{c.summary}</p><p><span class="badge">{STATUS[r.status]}</span> <span class="num">{r.stable?.tag}（{r.stable?.date}）</span></p></a>; })}
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <section class="card"><h3>Windows 客户端专题</h3><ul><li><a href="/download/windows/">Windows 下载与安装指南</a></li>{pick(['windows-11-clash-client', 'windows-x64-vs-arm64']).map((a) => <li><a href={url(a)}>{a.data.title}</a></li>)}</ul></section>
+    <section class="card"><h3>多平台资源</h3><ul><li><a href="/download/macos/">macOS 客户端指南</a></li><li><a href="/download/android/">Android 客户端指南</a></li><li><a href="/download/linux/">Linux 客户端指南</a></li><li><a href="/compare/clients/">客户端横向比较</a></li></ul></section>
+  </div>
+
+  <div class="section-head"><h2>GitHub 版本观测</h2><a href="/releases/">版本详情 →</a></div>
+  <div class="table-wrap"><table><thead><tr><th>项目</th><th>状态</th><th>最新稳定版</th><th>发布日期</th></tr></thead><tbody>
+    {['clash-verge-rev', 'clash-party', 'flclash', 'clash-meta-for-android', 'mihomo', 'clash-for-windows'].map((s) => { const r = releaseOf(s); return <tr><td><a href={`/clients/${s}/`}>{clientBySlug(s).name}</a></td><td>{STATUS[r.status]}</td><td>{r.stable?.tag ?? '—'}</td><td>{r.stable?.date ?? '—'}</td></tr>; })}
+  </tbody></table></div>
+  <p class="meta">数据来自 GitHub API，核实日期 {releasesCheckedAt}，非实时状态。</p>
+
+  <div class="grid g3">
+    <section class="card"><h2>新手学习中心</h2><ul>{pick(['what-is-clash-for-windows', 'before-download-checklist', 'what-is-clash-airport', 'long-term-maintenance']).map((a) => <li><a href={url(a)}>{a.data.title}</a></li>)}</ul></section>
+    <section class="card"><h2>Clash 与 Mihomo 百科</h2><ul>{pick(['clash-and-mihomo-history', 'yaml-config-basics', 'system-proxy-vs-tun', 'anytls-compatibility']).map((a) => <li><a href={url(a)}>{a.data.title}</a></li>)}</ul></section>
+    <section class="card"><h2>配置与下载安全</h2><ul>{pick(['verify-github-project', 'unknown-installer-risk', 'sha256-verification', 'protect-subscription-link']).map((a) => <li><a href={url(a)}>{a.data.title}</a></li>)}</ul></section>
+  </div>
+
+  <div class="section-head"><h2>实用网络工具箱</h2><a href="/tools/">全部工具 →</a></div>
+  <div class="grid g3">
+    {[['客户端选择器', '按系统、架构与需求筛选仍维护的软件', 'client-picker'], ['套餐成本计算器', '月均费用、每 GB 成本与年度支出', 'cost-calculator'], ['机场智能匹配', '按预算与流量匹配真实套餐', 'airport-match'], ['订阅方式查询', '查询各机场订阅获取条件', 'subscription-lookup'], ['YAML 格式检查', '浏览器本地检查，不上传内容', 'yaml-check'], ['SHA-256 校验', '本地计算安装包哈希并比对', 'sha256']].map(([t, d, s]) => <a class="card tile" href={`/tools/${s}/`}><Icon name="tool" /><h3>{t}</h3><p>{d}</p></a>)}
+  </div>
+
+  <div class="section-head"><h2>原创文章与测试档案</h2><a href="/lab/">测试实验室 →</a></div>
+  <div class="grid g2">
+    <section class="card"><ul class="linklist">{pick(['after-cfw-discontinued', 'airport-cfw-support-check', 'choose-airport-by-budget', 'read-latency-test']).map((a) => <li><a href={url(a)}>{a.data.title}</a><p>{a.data.description}</p></li>)}</ul></section>
+    <section class="card"><h3>节点实测图（站长提供）</h3><ul>{airports.filter((a) => shot.includes(a.image)).map((a) => <li><a href={`/lab/#${a.slug}`}>{a.name}：{a.speedtests[0]?.title.replace(/【.*?】/, '')}</a></li>)}</ul><p class="meta">延迟读数不等于下载速度，也不代表长期在线率。</p></section>
+  </div>
+
+  <div class="section-head"><h2>Clash 高频问题</h2><a href="/faq/">全部 {faqs.length} 条 →</a></div>
+  {[1, 2, 5, 8, 23, 29].map((i) => faqs[i]).map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <section class="card section" style="margin-top:28px">
+    <h2>关于本站与资料来源</h2>
+    <p>Clash 指南是独立中文技术资源门户，不是任何客户端项目的官方网站。软件状态依据 GitHub 公开资料核实；机场价格、分类与订阅条件来自站长提供的资料；机场链接含推广参数。</p>
+    <p><a href="/about/">关于本站</a> · <a href="/about/editorial/">资料来源与编辑原则</a> · <a href="/about/disclosure/">推广披露</a> · <a href="/about/contact/">联系纠错</a></p>
+  </section>
+</Base>

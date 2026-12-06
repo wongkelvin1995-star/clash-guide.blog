@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clientBySlug, releaseOf } from '../../data/clients';
+
+const OS = {
+  windows: {
+    name: 'Windows', title: 'Clash Windows 下载与安装指南', list: ['clash-verge-rev', 'clash-party', 'flclash'],
+    desc: 'Windows 10 / 11 用户的 Clash 客户端下载指南：现役项目官方发布页、x64 与 ARM64 文件选择、安装步骤与系统代理排查。',
+    arch: [['打开方式', '设置 → 系统 → 关于 → 系统类型'], ['x64 处理器', '选择文件名含 x64 或 amd64 的安装包'], ['ARM 处理器', '选择文件名含 arm64 的安装包']],
+    steps: ['从下表项目的 Releases 页面下载与架构匹配的安装程序。', '核对文件名与版本号；发布方给出校验值时进行比对。', '安装后先导入订阅或配置，再开启系统代理。', '需要接管不走系统代理的程序时再考虑 TUN 模式。'],
+    tips: ['SmartScreen 提示出现时，先确认下载地址确实是项目发布页。', '换客户端前彻底退出旧程序，避免两个软件抢占同一端口。', '退出后无法上网时，检查系统代理是否残留。'],
+    more: [['/tutorials/windows-11-clash-client/', 'Windows 11 客户端怎么选'], ['/tutorials/windows-x64-vs-arm64/', 'x64 与 ARM64 区别'], ['/clients/clash-for-windows/', 'Clash for Windows 历史档案']],
+  },
+  macos: {
+    name: 'macOS', title: 'Clash macOS 下载指南', list: ['clash-verge-rev', 'clash-party', 'flclash', 'clashx-meta'],
+    desc: 'macOS 用户的 Clash 客户端下载指南：区分 Intel 与 Apple 芯片安装包，列出现役项目官方发布页与首次运行注意事项。',
+    arch: [['打开方式', '苹果菜单 → 关于本机'], ['Apple M 系列芯片', '选择 arm64 / aarch64 版本'], ['Intel 处理器', '选择 x64 / amd64 版本']],
+    steps: ['确认芯片类型与 macOS 版本。', '从项目 Releases 下载 dmg、pkg 或 zip。', '放入「应用程序」后首次运行，按系统提示授权网络相关权限。', '导入订阅并开启系统代理。'],
+    tips: ['系统阻止打开时先复核来源，不要照抄来历不明的终端命令去除安全属性。', '旧版 macOS 请查看项目是否提供专用构建。'],
+    more: [['/tutorials/macos-intel-vs-apple-silicon/', 'Intel 与 Apple 芯片选择'], ['/clients/clashx/', 'ClashX 历史版本']],
+  },
+  android: {
+    name: 'Android', title: 'Clash 安卓下载指南', list: ['clash-meta-for-android', 'flclash'],
+    desc: 'Android 用户的 Clash 系客户端下载指南：Clash Meta for Android 与 FlClash 的官方发布页、APK 架构选择与权限说明。',
+    arch: [['多数近年手机', 'arm64-v8a（FlClash 标记为 arm64）'], ['较老的 32 位设备', 'armeabi-v7a（armv7）'], ['不确定时', 'CMFA 可选 universal 包']],
+    steps: ['从项目 Releases 页面下载 APK。', '临时允许当前浏览器安装应用，安装后关闭该权限。', '导入订阅，首次连接时确认系统的 VPN 授权弹窗。', '按需在系统电池设置中允许后台运行。'],
+    tips: ['不要安装网盘或群文件里的「破解版」APK。', 'Clash for Android 原仓库已不可访问，与 Clash Meta for Android 不是同一项目。'],
+    more: [['/tutorials/android-clash-clients/', 'Android 客户端选择指南'], ['/clients/clash-for-android/', 'Clash for Android 历史版本']],
+  },
+  linux: {
+    name: 'Linux', title: 'Clash Linux 下载指南', list: ['clash-verge-rev', 'clash-party', 'flclash', 'mihomo'],
+    desc: 'Linux 用户的 Clash 客户端下载指南：deb、rpm、AppImage 与核心二进制的选择，架构判断命令与服务器场景建议。',
+    arch: [['查看架构', 'uname -m'], ['x86_64', '选择 amd64 / x86_64 包'], ['aarch64', '选择 arm64 / aarch64 包']],
+    steps: ['按发行版选择 deb、rpm、pkg 或 AppImage。', '桌面环境用图形客户端；无界面服务器可直接运行 Mihomo 核心。', '确认桌面环境是否支持自动设置系统代理，否则手动配置环境变量。', 'TUN 模式需要相应的系统权限。'],
+    tips: ['服务器上暴露控制接口时务必设置密钥并限制监听地址。', '路由器场景请看 OpenClash，它面向 OpenWrt。'],
+    more: [['/clients/openclash/', 'OpenClash 路由器插件'], ['/wiki/yaml-config-basics/', 'YAML 配置基础']],
+  },
+} as const;
+export function getStaticPaths() { return ['windows', 'macos', 'android', 'linux'].map((os) => ({ params: { os } })); }
+const d = OS[Astro.params.os as keyof typeof OS];
+---
+<Base title={d.title} description={d.desc} crumbs={[['Clash 下载', '/download/'], [d.name]]}>
+  <article class="prose">
+    <h1>{d.title}</h1>
+    {d.name === 'Windows' && <div class="note warn"><p>原版 Clash for Windows 已停止维护且没有可信的原始下载源，下面列出的是仍在发布版本的独立项目，它们不是 CFW 的官方更新。</p></div>}
+    <h2>可选客户端与官方来源</h2>
+    <div class="table-wrap"><table><thead><tr><th>软件</th><th>类型</th><th>版本</th><th>架构</th><th>发布页</th></tr></thead><tbody>
+      {d.list.map((s) => { const c = clientBySlug(s); const r = releaseOf(s); return <tr><td><a href={`/clients/${s}/`}>{c.name}</a></td><td>{c.type}</td><td>{r.stable?.tag}（{r.stable?.date}）</td><td>{c.arch}</td><td><a href={`https://github.com/${r.repo}/releases`} target="_blank" rel="noopener">GitHub</a></td></tr>; })}
+    </tbody></table></div>
+    <h2>确认处理器架构</h2>
+    <div class="table-wrap"><table><tbody>{d.arch.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+    <h2>安装步骤</h2>
+    <ol>{d.steps.map((s) => <li>{s}</li>)}</ol>
+    <h2>注意事项</h2>
+    <ul>{d.tips.map((s) => <li>{s}</li>)}</ul>
+    <h2>延伸阅读</h2>
+    <ul>{d.more.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href="/security/verify-github-project/">辨别真实项目地址</a></li><li><a href="/subscription/">订阅导入指南</a></li></ul>
+  </article>
+</Base>

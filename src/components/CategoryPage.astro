@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import AirportCard from './AirportCard.astro';
+import { rankedAirports, CATEGORY, entryPlan, NOTICE_2026_11 } from '../lib/airports';
+const { cat } = Astro.props as { cat: 'A' | 'B' };
+const list = rankedAirports().filter((a) => a.category === cat);
+const c = CATEGORY[cat];
+const cheapest = [...list].sort((x, y) => entryPlan(x).price - entryPlan(y).price)[0];
+const copy = cat === 'A'
+  ? { title: 'A 类机场：购买后联系客服型', desc: `A 类机场指购买适用套餐后联系客服开通 Clash 客户端使用的服务，目前收录 ${list.length} 家，附开通步骤、确认清单与套餐入口价。`,
+      steps: ['在品牌官网注册并确认要买的套餐是否适用第三方客户端。', '付款后保留订单信息，通过资料列出的客服渠道联系客服。', '按客服指引开通，并确认订阅格式与推荐客户端。', '在自己的设备导入订阅，测试节点；订阅链接不要外传。'],
+      ask: ['我买的这个档位能开通第三方客户端吗？', '开通需要提供什么信息，大约多久？', '订阅是否为 Clash 格式，需要什么内核？', '如果无法开通，是否支持退款？'] }
+  : { title: 'B 类机场：联系客服获取订阅链接型', desc: `B 类机场的 Clash 订阅链接不在用户中心直接显示，需向客服获取。目前收录 ${list.length} 家，附获取步骤、保管提醒与套餐入口价。`,
+      steps: ['付款前先问清所选套餐是否符合订阅链接的提供条件。', '购买后向客服申请对应客户端可用的订阅链接。', '收到链接后直接填入客户端订阅栏，不要经过不明在线转换站。', '链接疑似泄露时，立即联系客服重置。'],
+      ask: ['哪些套餐可以获取订阅链接？', '链接适用于哪些客户端和内核？', '链接是否会过期，如何重置？', '暂停提供订阅的公告目前是否适用于本品牌？'] };
+---
+<Base title={copy.title} description={copy.desc} crumbs={[['机场推荐', '/airports/'], [c.label]]}>
+  <h1>{copy.title}</h1>
+  <div class="note"><p><span class={`badge ${cat.toLowerCase()}`}>{c.label}</span> {c.copy}</p></div>
+  <p>当前 {list.length} 家。入口月付价最低的是 {cheapest.name}（¥{entryPlan(cheapest).price} / {entryPlan(cheapest).plan.trafficLabel}）。分类依据为各机场资料中「订阅链接获取」的原文，与质量高低无关。</p>
+  <div class="grid g2">
+    <section class="card"><h2>开通步骤</h2><ol>{copy.steps.map((s) => <li>{s}</li>)}</ol></section>
+    <section class="card"><h2>付款前问客服</h2><ul>{copy.ask.map((s) => <li>{s}</li>)}</ul></section>
+  </div>
+  <div class="note warn"><p>{NOTICE_2026_11}</p></div>
+  <h2>{c.label}目录</h2>
+  <div class="grid airports">{list.map((a) => <AirportCard airport={a} />)}</div>
+  <p style="margin-top:20px"><a href={cat === 'A' ? '/airports/category-b/' : '/airports/category-a/'}>查看另一分类</a> · <a href="/airports/">按条件筛选全部机场</a> · <a href="/tutorials/airport-category-a-vs-b/">两类的区别</a></p>
+</Base>

@@ -1,0 +1,19 @@
+---
+import type { Plan } from '../lib/airports';
+const { plans } = Astro.props as { plans: Plan[] };
+const KIND = { cycle: '周期套餐', yearly: '年付小包', permanent: '不限时流量包', custom: '独享 / 定制' } as const;
+const money = (v?: number) => (v ? `¥${v}` : '—');
+const multi = plans.some((p) => p.prices.two || p.prices.three);
+const monthlyEq = (p: Plan) => (p.prices.year ? `¥${(p.prices.year / 12).toFixed(1)}（须一次付 ¥${p.prices.year}）` : '—');
+---
+<div class="table-wrap plans"><table>
+  <thead><tr><th>套餐</th><th>类型</th><th>流量</th><th>月付</th><th>季付</th><th>半年付</th><th>年付</th>{multi && <Fragment><th>两年付</th><th>三年付</th></Fragment>}<th>一次性</th><th>年付折算月均</th></tr></thead>
+  <tbody>
+    {plans.map((p) => (
+      <tr>
+        <td data-l="套餐">{p.name}{p.limited && '（限时开放）'}</td><td data-l="类型">{KIND[p.kind]}</td><td data-l="流量">{p.trafficLabel}</td>
+        <td data-l="月付">{money(p.prices.month)}</td><td data-l="季付">{money(p.prices.quarter)}</td><td data-l="半年付">{money(p.prices.half)}</td><td data-l="年付">{money(p.prices.year)}</td>{multi && <Fragment><td data-l="两年付">{money(p.prices.two)}</td><td data-l="三年付">{money(p.prices.three)}</td></Fragment>}<td data-l="一次性">{money(p.prices.once)}</td><td data-l="折算月均">{monthlyEq(p)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table></div>

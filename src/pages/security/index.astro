@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+---
+<Base title="Clash 下载安全中心" description="辨认真实 Clash 项目地址、识别来源不明的安装包、核对 SHA-256、保护私人订阅链接，以及 Clash for Windows 历史版本的风险说明。" crumbs={[['下载安全']]}>
+  <h1>Clash 下载安全中心</h1>
+  <div class="note risk"><p>代理客户端能修改系统网络设置，来源不明的安装包风险很高。本站不分发安装包，也不对任何文件出具安全检测结论。</p></div>
+  <h2>三条底线</h2>
+  <ul><li>只从项目自己的发布页下载。</li><li>订阅链接按密码对待。</li><li>停止维护的软件不要新装。</li></ul>
+  <ArticleList filter={(a) => a.section === 'security'} />
+  <p style="margin-top:16px"><a href="/tools/sha256/">本地 SHA-256 校验工具</a> · <a href="/releases/">项目状态一览</a></p>
+</Base>

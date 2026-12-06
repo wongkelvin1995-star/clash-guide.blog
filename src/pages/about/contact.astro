@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+---
+<Base title="联系与资料纠错" description="如何向 Clash 指南提交错误资料与更新建议：需要提供的页面地址、问题描述与可核对来源，以及请勿发送的敏感信息。" crumbs={[['关于本站', '/about/'], ['联系纠错']]}>
+  <article class="prose">
+    <h1>联系与资料纠错</h1>
+    {SITE.contactEmail ? <p>请发送邮件至 <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>。</p> : <div class="note warn"><p>公开纠错邮箱正在配置中，暂未开放在线提交。机场账户与订单问题请直接联系对应机场的客服渠道。</p></div>}
+    <h2>提交纠错时请包含</h2>
+    <ul><li>出错页面的地址。</li><li>错误内容与你认为正确的内容。</li><li>可核对的来源，例如项目发布页或服务商公告。</li></ul>
+    <h2>请勿发送</h2>
+    <p>订阅链接、账户密码、令牌、支付信息或他人的个人资料。</p>
+    <h2>处理方式</h2>
+    <p>核对属实后更新资料并重新发布；无法核实的内容会标注为待确认。</p>
+  </article>
+</Base>

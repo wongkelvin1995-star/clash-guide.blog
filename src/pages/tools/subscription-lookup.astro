@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { toolData } from '../../lib/plan-data';
+const data = toolData().map(({ plans, ...a }) => a);
+---
+<Base title="机场订阅获取方式查询" description="按机场名称查询 Clash 订阅链接的获取方式、适用套餐提示、客服渠道和注意事项，数据来自站长提供的机场资料。" crumbs={[['工具箱', '/tools/'], ['订阅方式查询']]}>
+  <h1>订阅获取方式查询</h1>
+  <label class="f card">机场名称（中文或英文）<input id="q" type="search" list="names" placeholder="例如：灵动云、FlyV" autocomplete="off" /></label>
+  <datalist id="names">{data.map((a) => <option value={a.name}>{a.en}</option>)}</datalist>
+  <div id="out" class="grid" aria-live="polite" style="margin-top:16px"><p class="meta">输入名称开始查询。本工具只做资料查询，请勿输入订阅链接或账户信息。</p></div>
+  <p><a href="/subscription/">查看全部机场订阅方式一览</a></p>
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    const data = JSON.parse(document.getElementById('data')!.textContent!) as any[];
+    const input = document.getElementById('q') as HTMLInputElement, out = document.getElementById('out')!;
+    const norm = (s: string) => s.toLowerCase().replace(/\s/g, '');
+    const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; return e; };
+    input.addEventListener('input', () => {
+      const q = norm(input.value);
+      const hits = q ? data.filter((a) => norm(a.name + a.en + a.slug).includes(q)) : [];
+      out.replaceChildren(...hits.slice(0, 6).map((a) => {
+        const d = el('div', '', 'card');
+        const h = el('h2'); h.style.fontSize = '19px'; const l = el('a', a.name) as HTMLAnchorElement; l.href = `/airports/${a.slug}/`; h.append(l, ' ', el('span', `${a.cat} 类`, `badge ${a.cat.toLowerCase()}`));
+        const ul = el('ul'); [`订阅获取：${a.access}`, a.catText, `适用套餐：${a.eligible}`, ...a.service, a.dataNote && `资料待确认：${a.dataNote}`].filter(Boolean).forEach((t) => ul.append(el('li', t as string)));
+        d.append(h, ul); return d;
+      }));
+      if (q && !hits.length) out.append(el('p', '资料库中没有匹配的机场。本站只收录站长提供资料的品牌。'));
+    });
+  </script>
+</Base>

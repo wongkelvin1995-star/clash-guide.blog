@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { rankedAirports } from '../../lib/airports';
+import images from '../../data/speedtest-images.json';
+const list = rankedAirports();
+const meta = images as Record<string, { width: number; height: number; smallHeight: number }>;
+const withImg = list.filter((a) => meta[a.image]).sort((a, b) => time(a).localeCompare(time(b)));
+function time(a: (typeof list)[number]) { return a.speedtests[0]?.title.match(/(\d{2}:\d{2})–/)?.[1] ?? '99'; }
+const records = list.flatMap((a) => a.speedtests.filter((s) => s.lines.length > 1 && !s.title.startsWith('【宽带节点实测图】2026') ).map((s) => ({ a, s })));
+const kind = (t: string) => (t.includes('品牌方') ? '品牌方提供' : '站长提供');
+---
+<Base title="Clash 节点与客户端测试实验室" description="带来源、时间与限制说明的节点测试档案：站长提供的节点延迟实测图、站长实测记录与品牌方测速分开呈现，不做虚构实时检测。" crumbs={[['测试实验室']]}>
+  <h1>节点与客户端测试实验室</h1>
+  <div class="note warn"><p>本页所有数据均来自站长提供的资料，不是本站自动检测。延迟（ms）不等于下载速度；单次结果不代表长期表现；未标明的设备、客户端版本或运营商按「未记录」处理。</p></div>
+  <h2 id="nodes">节点延迟实测图（按测试时段）</h2>
+  {withImg.map((a) => { const s = a.speedtests[0]; const m = meta[a.image]; return (
+    <section class="card section" id={a.slug} style="scroll-margin-top:80px">
+      <h3><a href={`/airports/${a.slug}/`}>{a.name}</a></h3>
+      <p class="meta">{s.title.replace('【宽带节点实测图】', '')} · 时区 UTC+8 · 来源：站长提供（图中标注 jichangjiedian.blog）· 设备、客户端版本、运营商：未记录</p>
+      <div class="grid g2">
+        <figure class="shot"><a href={`/images/speedtests/${a.image}.webp`}><img src={`/images/speedtests/${a.image}-640.webp`} width="640" height={m.smallHeight} loading="lazy" alt={`${a.name}节点延迟实测图原图缩略`} /></a><figcaption>点击查看完整图片</figcaption></figure>
+        <ul style="font-size:14px">{s.lines.filter((l) => !/^(适合人群|使用建议|推荐主力时段)/.test(l)).map((l) => <li>{l}</li>)}</ul>
+      </div>
+    </section>
+  ); })}
+  <h2>其他测试记录</h2>
+  <p>品牌方提供的测速与站长记录分别标注。品牌方测试多使用大带宽测试线路，读数不代表家庭宽带体验。</p>
+  {records.map(({ a, s }) => <details class="faq"><summary><span class={`badge ${kind(s.title) === '品牌方提供' ? 'warn' : 'b'}`}>{kind(s.title)}</span> {a.name} {s.title}</summary><ul>{s.lines.map((l) => <li>{l}</li>)}</ul><p><a href={`/airports/${a.slug}/`}>{a.name}档案</a></p></details>)}
+  <h2 id="clients" style="margin-top:28px">客户端测试档案</h2>
+  <p>目前没有收到可发布的客户端测试资料，因此不发布客户端测试结论。收到带日期、版本与环境说明的截图后再建档。客户端功能层面的对照见<a href="/compare/clients/">客户端比较</a>。</p>
+  <h2>建议的记录字段</h2>
+  <p>机场、日期时间与时区、设备、客户端版本、网络与运营商、节点地区、延迟、下载与上传、测试方法、原始截图、结果限制。<a href="/tutorials/read-latency-test/">如何阅读延迟结果</a></p>
+</Base>

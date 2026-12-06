@@ -1,0 +1,2 @@
+/sitemap-index.xml /sitemap.xml 301
+/airport/* /airports/:splat 301

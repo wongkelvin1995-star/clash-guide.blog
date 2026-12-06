@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Clash YAML 格式检查工具" description="在浏览器本地检查 YAML 语法与常见 Clash 配置结构问题，如缩进、重复节点名和策略组引用错误，不上传也不保存内容。" crumbs={[['工具箱', '/tools/'], ['YAML 格式检查']]}>
+  <h1>YAML 格式检查工具</h1>
+  <div class="note"><p>检查完全在你的浏览器内完成，不发送、不保存。仍建议先把密码、密钥和服务器地址替换成占位内容。本工具不接受订阅链接下载。</p></div>
+  <label class="f">粘贴 YAML 内容<textarea id="src" rows="16" spellcheck="false" autocomplete="off" placeholder="proxies:&#10;  - name: example&#10;    type: ss&#10;    server: example.com&#10;    port: 443"></textarea></label>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="run" type="button">检查</button><button class="btn ghost" id="clear" type="button">清空</button></p>
+  <div class="output" id="out" aria-live="polite">等待输入。</div>
+  <h2 style="margin-top:24px">检查范围</h2>
+  <ul><li>YAML 语法错误及位置、Tab 缩进。</li><li>proxies、proxy-groups、rules 的基本结构。</li><li>节点缺字段、重名，策略组引用不存在的名称。</li></ul>
+  <p>不检查协议参数是否被某个内核支持，也不测试连接。<a href="/wiki/yaml-config-basics/">YAML 配置基础</a></p>
+  <script>
+    import { checkYaml } from '../../lib/yaml-check';
+    const src = document.getElementById('src') as HTMLTextAreaElement, out = document.getElementById('out')!;
+    document.getElementById('run')!.addEventListener('click', () => { const r = checkYaml(src.value); out.textContent = `${r.ok ? '✔ 通过' : '✖ 发现问题'}\n${r.messages.join('\n')}`; });
+    document.getElementById('clear')!.addEventListener('click', () => { src.value = ''; out.textContent = '等待输入。'; });
+  </script>
+</Base>

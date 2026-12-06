@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { rankedAirports, CATEGORY, needsMihomo, NOTICE_2026_11 } from '../lib/airports';
+const list = rankedAirports();
+---
+<Base title="Clash 订阅获取指南：开通方式与兼容性" description="说明 Clash 订阅的两类获取方式、导入步骤、协议与内核兼容性，并逐家列出机场资料中记录的订阅获取条件。" crumbs={[['订阅指南']]}>
+  <article class="prose">
+    <h1>Clash 订阅获取指南</h1>
+    <p>订阅链接是服务商提供的配置地址，客户端定期访问它更新节点。它通常包含账户令牌，应当像密码一样保管。</p>
+    <div class="note warn"><p>{NOTICE_2026_11}</p></div>
+    <h2 id="access">两种获取方式</h2>
+    <p><span class="badge a">A 类</span> {CATEGORY.A.copy}</p>
+    <p><span class="badge b">B 类</span> {CATEGORY.B.copy}</p>
+    <div class="table-wrap"><table><thead><tr><th>机场</th><th>分类</th><th>资料原文</th><th>适用套餐提示</th></tr></thead><tbody>
+      {list.map((a) => <tr><td><a href={`/airports/${a.slug}/`}>{a.name}</a></td><td><span class={`badge ${a.category!.toLowerCase()}`}>{a.category} 类</span></td><td>{a.subscriptionAccess}</td><td>{a.id === '01' ? '资料提及针对符合条件的高流量套餐' : '未列限定档位，付款前确认'}{a.dataNote && a.id === '17' ? '；资料表述冲突' : ''}</td></tr>)}
+    </tbody></table></div>
+    <h2>导入步骤（通用）</h2>
+    <ol><li>从客服处取得适用于 Clash 的订阅链接。</li><li>打开客户端的订阅或配置页面，粘贴链接并导入。</li><li>选中该配置，在代理页选择节点或策略组。</li><li>开启系统代理，访问网页确认连接。</li><li>定期更新订阅；更新失败时先确认套餐是否有效。</li></ol>
+    <h2 id="compat">兼容性说明</h2>
+    <p>订阅能否使用取决于格式与协议两方面。按资料所列协议，以下 {list.filter(needsMihomo).length} 家只列出原版内核不支持的协议，需要 Mihomo 内核客户端：{list.filter(needsMihomo).map((a) => a.name).join('、')}。其余机场也未明确承诺支持原版 CFW，见<a href="/airports/cfw-compatible/">核实现状</a>。</p>
+    <h2>安全提醒</h2>
+    <ul><li>不要把订阅链接贴到公开场合或不明在线转换网站。</li><li>本站任何页面和工具都不会要求你提交订阅链接。</li><li>网上出售的「订阅链接」或网盘分发的客户端按机场资料说明均非官方渠道。</li></ul>
+    <p><a href="/tools/subscription-lookup/">按机场名称查询订阅方式</a> · <a href="/security/protect-subscription-link/">保护订阅链接</a> · <a href="/tutorials/before-buying-subscription-conditions/">购买前确认清单</a></p>
+  </article>
+</Base>

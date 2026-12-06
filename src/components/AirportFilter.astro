@@ -1,0 +1,92 @@
+---
+import AirportCard from './AirportCard.astro';
+import { rankedAirports } from '../lib/airports';
+
+const airports = rankedAirports();
+const protocols = [...new Set(airports.flatMap((a) => a.protocols))];
+const lines = ['IEPL', 'IPLC', 'BGP'];
+---
+<section class="card section" aria-label="机场智能筛选">
+  <div class="seg" role="group" aria-label="A/B 分类">
+    <button type="button" data-cat-btn="" aria-pressed="true">全部机场</button>
+    <button type="button" data-cat-btn="A" aria-pressed="false">A 类机场</button>
+    <button type="button" data-cat-btn="B" aria-pressed="false">B 类机场</button>
+  </div>
+  <form id="airport-filter" class="filters">
+    <label class="f">客户端兼容性
+      <select name="compat"><option value="">不限（均标注可导入 Clash）</option><option value="cfw">原版 CFW：有明确依据</option><option value="verge">资料点名 Clash Verge 系</option><option value="mihomo">资料点名 Mihomo</option><option value="needs-mihomo">协议需要 Mihomo 内核</option></select>
+    </label>
+    <label class="f">计费方式
+      <select name="billing"><option value="month">月付套餐</option><option value="year">年付套餐（含年付小包）</option><option value="once">不限时流量包</option></select>
+    </label>
+    <label class="f">价格下限（元）<input name="min" type="number" min="0" inputmode="decimal" placeholder="不限" /></label>
+    <label class="f">价格上限（元，按所选计费实付）<input name="max" type="number" min="0" inputmode="decimal" placeholder="不限" /></label>
+    <label class="f">流量下限（GB）<input name="tmin" type="number" min="0" inputmode="numeric" placeholder="不限" /></label>
+    <label class="f">流量上限（GB）<input name="tmax" type="number" min="0" inputmode="numeric" placeholder="不限" /></label>
+    <label class="f">协议<select name="protocol"><option value="">不限</option>{protocols.map((p) => <option>{p}</option>)}</select></label>
+    <label class="f">线路<select name="line"><option value="">不限</option>{lines.map((p) => <option>{p}</option>)}</select></label>
+    <label class="f">订阅获取条件<select name="access"><option value="">不限</option><option value="A">购买后联系客服开通</option><option value="B">联系客服获取订阅链接</option><option value="clean">排除资料有待确认事项的机场</option></select></label>
+    <label class="f">优惠码<select name="coupon"><option value="">不限</option><option value="1">提供优惠码</option></select></label>
+    <label class="f">排序
+      <select name="sort"><option value="order">站长推荐顺序</option><option value="price-asc">价格从低到高</option><option value="price-desc">价格从高到低</option><option value="traffic-asc">流量从低到高</option><option value="traffic-desc">流量从高到低</option><option value="updated">资料更新时间</option></select>
+    </label>
+    <label class="f">&nbsp;<button type="reset" class="btn ghost">重置条件</button></label>
+  </form>
+  <p class="meta" role="status" aria-live="polite" id="filter-count">共 {airports.length} 家，按站长推荐顺序排列（该顺序不是测速排名）。</p>
+  <p class="meta">价格与流量条件必须由同一个套餐同时满足；定制套餐与限时套餐不参与筛选。年付金额为一次性实付，折算月均价不能按月支付。</p>
+</section>
+<div class="grid airports" id="airport-list">{airports.map((a) => <AirportCard airport={a} />)}</div>
+<div class="note warn" id="filter-empty" hidden></div>
+<script>
+  const form = document.getElementById('airport-filter') as HTMLFormElement;
+  const list = document.getElementById('airport-list')!;
+  const cards = [...list.querySelectorAll<HTMLElement>('[data-airport]')];
+  const count = document.getElementById('filter-count')!;
+  const empty = document.getElementById('filter-empty')!;
+  const catButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-cat-btn]')];
+  let cat = '';
+
+  type P = { n: string; b: string; p: number; t: number | null; tl: string };
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const num = (n: string, d: number) => (el(n).value === '' ? d : Number(el(n).value));
+
+  function apply() {
+    const billing = el('billing').value, min = num('min', 0), max = num('max', Infinity), tmin = num('tmin', 0), tmax = num('tmax', Infinity);
+    const compat = el('compat').value, protocol = el('protocol').value, line = el('line').value, access = el('access').value, coupon = el('coupon').value, sort = el('sort').value;
+    const active = billing !== 'month' || min > 0 || max < Infinity || tmin > 0 || tmax < Infinity || sort.startsWith('price') || sort.startsWith('traffic');
+    const rows = cards.map((c) => {
+      const d = c.dataset;
+      const matches = (JSON.parse(d.plans!) as P[]).filter((p) => p.b === billing && p.p >= min && p.p <= max && (p.t === null ? tmin === 0 && tmax === Infinity : p.t >= tmin && p.t <= tmax));
+      matches.sort((a, b) => sort === 'price-desc' ? b.p - a.p : sort === 'traffic-desc' ? (b.t ?? 0) - (a.t ?? 0) : sort === 'traffic-asc' ? (a.t ?? 0) - (b.t ?? 0) : a.p - b.p);
+      const best = matches[0];
+      const ok = !!best && (!cat || d.cat === cat) && (!compat || d.compat!.split(' ').includes(compat)) && (!protocol || d.protocols!.split(' ').includes(protocol))
+        && (!line || d.lines!.split(' ').includes(line)) && (!access || (access === 'clean' ? d.check === '0' : d.cat === access)) && (!coupon || d.coupon === coupon);
+      c.hidden = !ok;
+      const m = c.querySelector('[data-match]')!;
+      m.textContent = ok && active ? `匹配套餐「${best.n}」：${billing === 'month' ? '月付' : billing === 'year' ? '年付实付' : '一次性'} ¥${best.p}${billing === 'year' ? `（折合月均约 ¥${(best.p / 12).toFixed(1)}，不可按月付）` : ''} · ${best.tl}` : '';
+      return { c, best, ok };
+    });
+    const order = (c: HTMLElement) => Number(c.dataset.order);
+    rows.sort((x, y) => {
+      const key = (r: typeof x) => sort.startsWith('price') ? r.best?.p ?? 0 : r.best?.t ?? 0;
+      if (sort.startsWith('price') || sort.startsWith('traffic')) return (sort.endsWith('asc') ? key(x) - key(y) : key(y) - key(x)) || order(x.c) - order(y.c);
+      if (sort === 'updated') return y.c.dataset.updated!.localeCompare(x.c.dataset.updated!) || order(x.c) - order(y.c);
+      return order(x.c) - order(y.c);
+    });
+    rows.forEach((r) => list.appendChild(r.c));
+    const n = rows.filter((r) => r.ok).length;
+    count.textContent = `当前条件匹配 ${n} 家（共 ${cards.length} 家）。`;
+    empty.hidden = n > 0;
+    empty.textContent = compat === 'cfw' ? '目前没有任何一家机场的资料明确写明支持原版 Clash for Windows，因此该结果为空。支持 Mihomo 或“可导入 Clash”不等于支持原版 CFW。' : '没有同时满足全部条件的套餐，请放宽价格、流量或其他条件。';
+  }
+  function setCat(v: string) { cat = v; catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === v))); apply(); }
+  catButtons.forEach((b) => b.addEventListener('click', () => setCat(b.dataset.catBtn!)));
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => setTimeout(() => setCat('')));
+  const q = new URLSearchParams(location.search);
+  if ([...q].length) {
+    for (const [k, v] of q) { const f = form.elements.namedItem(k) as HTMLInputElement | null; if (f) f.value = v; }
+    setCat(['A', 'B'].includes(q.get('cat') ?? '') ? q.get('cat')! : '');
+  }
+</script>

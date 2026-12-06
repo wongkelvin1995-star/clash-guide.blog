@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlanTable from '../../components/PlanTable.astro';
+import { rankedAirports, CATEGORY, entryPlan, protocolNote, cfwCompatible, needsMihomo, cheapestYearlyPack, NOTICE_2026_11, type Airport } from '../../lib/airports';
+import images from '../../data/speedtest-images.json';
+
+export function getStaticPaths() {
+  return rankedAirports().map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: Airport };
+const cat = CATEGORY[a.category!];
+const e = entryPlan(a);
+const pack = cheapestYearlyPack(a);
+const img = (images as Record<string, { width: number; height: number; smallHeight: number }>)[a.image];
+const peers = rankedAirports().filter((x) => x.id !== a.id && x.category === a.category).sort((x, y) => Math.abs(entryPlan(x).price - e.price) - Math.abs(entryPlan(y).price - e.price)).slice(0, 3);
+const bestPerGb = a.plans.filter((p) => p.kind === 'cycle' && !p.limited && p.perMonth && p.prices.month && p.trafficGB).map((p) => ({ p, v: p.prices.month! / p.trafficGB! })).sort((x, y) => x.v - y.v)[0];
+const info = (prefix: string) => a.service.find((l) => l.startsWith(prefix + '：'))?.slice(prefix.length + 1);
+const faq: [string, string][] = [
+  [`${a.name}支持原版 Clash for Windows 吗？`, cfwCompatible(a) ? '资料明确写明支持，购买前仍建议向客服复核。' : `资料写明可导入 Clash，但没有明确提到原版 Clash for Windows。${protocolNote(a)}`],
+  [`${a.name}的订阅链接怎么获取？`, `资料原文：${a.subscriptionAccess}。${cat.copy}`],
+  [`${a.name}最低月付是多少？`, `资料中最低${e.unit}套餐是「${e.plan.name}」：¥${e.price}，对应流量 ${e.plan.trafficLabel}。${pack ? `另有年付小包「${pack.name}」¥${pack.prices.year}/年（${pack.trafficLabel}）。` : ''}价格以结算页为准。`],
+  [`${a.name}有优惠码吗？`, a.coupon ? `资料记录优惠码 ${a.coupon.code}${a.coupon.discount ? `（${a.coupon.discount}）` : ''}。${a.coupon.scope ? `适用：${a.coupon.scope}。` : ''}${a.coupon.excluded ? `不适用：${a.coupon.excluded}。` : ''}${a.coupon.limit ? `限制：${a.coupon.limit}。` : ''}${!a.coupon.discount ? '资料未写折扣幅度，以结算页为准。' : ''}` : '资料没有记录优惠码。'],
+  ...(info('退款') ? [[`${a.name}能退款吗？`, `资料记录：${info('退款')}。具体以官网条款和客服答复为准。`] as [string, string]] : []),
+];
+const clientList = needsMihomo(a) ? ['clash-verge-rev', 'clash-party', 'flclash'] : ['clash-verge-rev', 'flclash', 'clash-meta-for-android'];
+const NAMES: Record<string, string> = { 'clash-verge-rev': 'Clash Verge Rev', 'clash-party': 'Clash Party', flclash: 'FlClash', 'clash-meta-for-android': 'Clash Meta for Android' };
+---
+<Base title={`${a.name} Clash 兼容性、套餐与订阅条件`} description={`${a.name}${a.englishName ? `（${a.englishName}）` : ''}${cat.label}档案：${e.unit}¥${e.price}含${e.plan.trafficLabel}，协议 ${a.protocols.join('、')}，${cat.short}，附全部套餐、优惠码与购买前注意事项。`} crumbs={[['机场推荐', '/airports/'], [cat.label, `/airports/category-${a.category!.toLowerCase()}/`], [a.name]]}>
+  <article>
+    <header class="card section">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <span class="logo" aria-hidden="true">{a.mark}</span>
+        <div><h1 style="margin:0">{a.name} Clash 兼容性档案</h1><div class="meta">{a.englishName} · 站长推荐顺序第 {a.order} · 资料更新 {a.updatedAt}</div></div>
+      </div>
+      <p style="margin-top:12px"><span class={`badge ${a.category!.toLowerCase()}`}>{cat.label} · {cat.short}</span> {a.coupon && <span class="badge warn">优惠码 {a.coupon.code}</span>}</p>
+      <p>{a.positioning}</p>
+      <div class="hero-actions" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href={a.registrationUrl} target="_blank" rel="sponsored nofollow noopener">进入官网注册（推广链接）</a>
+        {a.officialUrl && <a class="btn ghost" href={a.officialUrl} target="_blank" rel="nofollow noopener">资料记录的官网</a>}
+        <a class="btn ghost" href="/compare/airports/">对比其他套餐</a>
+      </div>
+    </header>
+
+    {a.dataNote && <div class="note warn"><p><strong>资料待确认：</strong>{a.dataNote}</p></div>}
+
+    <div class="prose">
+      <h2>用 Clash 之前先看结论</h2>
+      <div class="table-wrap"><table><tbody>
+        <tr><th>订阅分类</th><td>{cat.label}：{cat.copy}</td></tr>
+        <tr><th>资料原文</th><td>{a.subscriptionAccess}</td></tr>
+        <tr><th>原版 Clash for Windows</th><td>{cfwCompatible(a) ? '资料明确支持' : '未核实'}。{protocolNote(a)}</td></tr>
+        <tr><th>资料点名的客户端</th><td>{a.namedClients.join('、') || '未点名具体 Clash 客户端（仅写可导入 Clash、Shadowrocket 等兼容客户端）'}</td></tr>
+        <tr><th>订阅格式</th><td>资料未说明具体格式，请向客服确认是否提供 Clash 格式订阅</td></tr>
+        <tr><th>适用套餐</th><td>{a.eligibleNote}</td></tr>
+        <tr><th>官方客户端平台</th><td>{a.platforms}</td></tr>
+      </tbody></table></div>
+      <p>可优先考虑的现役客户端：{clientList.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/clients/${s}/`}>{NAMES[s]}</a></Fragment>)}。这是按协议给出的内核层面建议，不代表本站已逐一连接验证。</p>
+
+      <h2>套餐价格与流量</h2>
+      <PlanTable plans={a.plans} />
+      {bestPerGb && <p>按月付价计算，周期套餐中单位流量成本最低的是「{bestPerGb.p.name}」，约 ¥{bestPerGb.v.toFixed(3)}/GB（¥{bestPerGb.p.prices.month} ÷ {bestPerGb.p.trafficGB} GB）。用不完的流量会抬高实际成本。</p>}
+      {a.planNotes.length > 0 && <ul>{a.planNotes.map((n) => <li>{n}</li>)}</ul>}
+      {a.trafficRules.length > 0 && <Fragment><h3>流量规则</h3><ul>{a.trafficRules.map((n) => <li>{n}</li>)}</ul></Fragment>}
+
+      <h2>优惠码</h2>
+      <p>{faq[3][1]} {a.coupon && '请在结算页填写后确认实付金额再付款。'}</p>
+
+      <h2>订阅获取与客服协助流程</h2>
+      <ol>
+        <li>通过官网注册账号，先向客服确认所选套餐是否可开通第三方客户端订阅。</li>
+        <li>{a.category === 'A' ? '购买套餐后联系客服，说明需要在 Clash 系客户端使用，按指引开通。' : '购买后联系客服获取订阅链接（用户中心不直接显示）。'}</li>
+        <li>确认订阅格式与客户端内核要求，在自己的设备导入。</li>
+        <li>订阅链接只自己使用；怀疑泄露时请客服重置。<a href="/security/protect-subscription-link/">保护方法</a></li>
+      </ol>
+      <ul>{a.subscriptionNotes.map((n) => <li>{n}</li>)}</ul>
+      <div class="note warn"><p>{NOTICE_2026_11}</p></div>
+
+      <h2>节点与线路资料</h2>
+      <p style="white-space:pre-line">{a.nodeSummary}</p>
+      {a.deviceInfo.length > 0 && <Fragment><h3>设备与使用方式</h3><ul>{a.deviceInfo.map((n) => <li>{n}</li>)}</ul></Fragment>}
+      <h3>流媒体与 AI（来自资料说明）</h3>
+      <ul>{a.streaming.map((n) => <li>{n.trim()}</li>)}</ul>
+
+      <h2>测试资料</h2>
+      {img && (
+        <figure class="shot">
+          <a href={`/images/speedtests/${a.image}.webp`}><img src={`/images/speedtests/${a.image}-640.webp`} srcset={`/images/speedtests/${a.image}-640.webp 640w, /images/speedtests/${a.image}.webp ${img.width}w`} sizes="(max-width:960px) 94vw, 640px" width="640" height={img.smallHeight} loading="lazy" alt={`${a.name}节点延迟实测图（站长提供），含各地区节点延迟统计`} /></a>
+          <figcaption>来源：站长提供（图中标注 jichangjiedian.blog）。点击查看大图。仅代表对应时间与网络环境下的延迟。</figcaption>
+        </figure>
+      )}
+      {a.speedtests.length ? a.speedtests.map((s) => <Fragment><h3>{s.title}</h3><ul>{s.lines.map((l) => <li>{l}</li>)}</ul></Fragment>) : <p>资料记录为「待观察实测中」，暂无测试数据。</p>}
+
+      <h2>优势与限制</h2>
+      <p><strong>资料列出的优势：</strong>{a.strengths || '未单列'}</p>
+      {a.audience && <p><strong>资料列出的适合人群：</strong>{a.audience}</p>}
+      <p><strong>限制与需留意之处：</strong></p>
+      <ul>{[...a.limitations, ...(needsMihomo(a) ? ['协议要求使用 Mihomo 内核客户端，原版 Clash for Windows 不适用'] : []), '速度、稳定性及流媒体、AI 可用性没有持续保证'].map((l) => <li>{l}</li>)}</ul>
+
+      <h2>购买前注意事项</h2>
+      <ul>{a.service.map((l) => <li>{l}</li>)}</ul>
+      {a.steps.length > 0 && <Fragment><h3>资料给出的购买流程（官方客户端方式）</h3><ol>{a.steps.map((s) => <li>{s}</li>)}</ol></Fragment>}
+
+      <h2>{a.name}常见问题</h2>
+      {faq.map(([q, ans]) => <details class="faq"><summary>{q}</summary><p>{ans}</p></details>)}
+
+      {a.brandIntro.length > 0 && <Fragment><h2>品牌介绍（据品牌资料）</h2><details class="faq"><summary>展开品牌方介绍原文</summary>{a.brandIntro.map((p) => <p>{p}</p>)}</details></Fragment>}
+
+      <h2>同类机场</h2>
+      <ul>{peers.map((x) => <li><a href={`/airports/${x.slug}/`}>{x.name}</a>：{entryPlan(x).unit} ¥{entryPlan(x).price} · {entryPlan(x).plan.trafficLabel} · {x.protocols.join('、')}</li>)}</ul>
+      <p class="meta">资料来源：站长提供的《{a.name}》机场资料（总目录更新 {a.updatedAt}）。价格与政策以官网结算页和客服答复为准。<a href="/about/contact/">发现错误请纠正</a></p>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clients, releaseOf, STATUS, repoUrl, clientBySlug, type Client } from '../../data/clients';
+import { SITE } from '../../data/site';
+export function getStaticPaths() { return clients.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Client };
+const r = releaseOf(c.slug);
+const isCfw = c.slug === 'clash-for-windows';
+const title = isCfw ? 'Clash for Windows 历史版本与维护档案' : `${c.name}：版本、平台与安装说明`;
+const h1 = title;
+const schema = c.type === 'GUI 客户端' && r.status === 'active' ? [{ '@type': 'SoftwareApplication', name: c.name, applicationCategory: 'UtilitiesApplication', operatingSystem: c.platforms.join(', '), softwareVersion: r.stable?.tag, url: `${SITE.url}/clients/${c.slug}/`, sameAs: repoUrl(r) }] : [];
+---
+<Base title={title} description={`${c.name}档案：${c.summary}支持平台 ${c.platforms.join('、')}，状态核实于 ${r.checkedAt}。`} crumbs={[['客户端档案', '/clients/'], [c.name]]} schema={schema}>
+  <article class="prose">
+    <h1>{h1}</h1>
+    <p><span class="badge">{c.type}</span> <span class={`badge ${r.status === 'active' ? 'a' : 'risk'}`}>{STATUS[r.status]}</span> <span class="meta">核实日期 {r.checkedAt}</span></p>
+    {r.status !== 'active' && <div class="note risk"><p><strong>{r.status === 'removed' ? '原项目仓库已无法访问。' : '项目仓库已归档，不再更新。'}</strong>{c.history} 本站不提供该软件安装包。</p></div>}
+    <div class="table-wrap"><table><tbody>
+      <tr><th>支持系统</th><td>{c.platforms.join('、')}</td></tr>
+      <tr><th>支持架构</th><td>{c.arch}</td></tr>
+      <tr><th>代理核心</th><td>{c.core}</td></tr>
+      <tr><th>最新稳定版</th><td>{r.stable ? `${r.stable.tag}（${r.stable.date}）` : '暂无可核实数据'}</td></tr>
+      <tr><th>预发布版本</th><td>{r.prerelease ? `${r.prerelease.tag}（${r.prerelease.date}）` : '暂未记录'}</td></tr>
+      <tr><th>开源许可</th><td>{r.license || '暂未核实'}</td></tr>
+      <tr><th>项目地址</th><td>{r.status === 'removed' ? <span>{r.repo}（返回 404，仅作记录）</span> : <a href={repoUrl(r)} target="_blank" rel="noopener">{r.repo}</a>}</td></tr>
+      <tr><th>官方发布页</th><td>{r.status === 'removed' ? '不可用' : <a href={`${repoUrl(r)}/releases`} target="_blank" rel="noopener">GitHub Releases</a>}</td></tr>
+    </tbody></table></div>
+    <h2>软件介绍</h2>
+    {c.intro.map((p) => <p>{p}</p>)}
+    {isCfw && (
+      <Fragment>
+        <h2>时间线</h2>
+        <ul><li>早期：作为 Clash 核心的图形界面发布，逐步成为中文用户常用的桌面客户端。</li><li>2023 年 11 月：原仓库与 Clash 原版核心仓库删除，开发终止。</li><li>{r.checkedAt}：本站复核原仓库仍返回 404。</li></ul>
+        <h2>Windows 10 与 Windows 11 注意事项</h2>
+        <ul><li>旧程序不会适配之后的系统更新，出现异常时没有官方修复。</li><li>系统代理残留是常见问题：卸载或异常退出后，到「设置 → 网络和 Internet → 代理」检查是否仍指向本地端口。</li><li>TUN 相关的服务模式需要管理员权限，不要给来源不明的旧安装包授予。</li><li>ARM 设备请优先选择提供原生 ARM64 构建的现役客户端。</li></ul>
+        <h2>下载来源现状与第三方镜像风险</h2>
+        <p>原始发布源消失后，任何镜像都缺少可比对的权威校验值。即使两个镜像文件哈希相同，也只能说明它们彼此一致。详见<a href="/security/cfw-old-versions-safety/">历史版本安全注意事项</a>。</p>
+        <h2>与现役客户端的区别</h2>
+        <div class="table-wrap"><table><thead><tr><th></th><th>Clash for Windows</th><th>Clash Verge Rev 等</th></tr></thead><tbody><tr><td>维护</td><td>停止</td><td>持续发布</td></tr><tr><td>内核</td><td>原版 Clash 系</td><td>Mihomo</td></tr><tr><td>VLESS / Hysteria2 / AnyTLS</td><td>不支持</td><td>支持</td></tr><tr><td>与原作者关系</td><td>原版</td><td>独立项目，非官方续作</td></tr></tbody></table></div>
+        <h2>支持 Clash 的机场</h2>
+        <p>机场资料普遍只写「可导入 Clash」。原版 CFW 的核实结果见<a href="/airports/cfw-compatible/">兼容性核实页</a>；使用现役客户端的用户可浏览<a href="/airports/">兼容机场目录</a>。</p>
+      </Fragment>
+    )}
+    <h2>安装注意事项</h2>
+    <ul>{c.install.map((p) => <li>{p}</li>)}</ul>
+    <h2>订阅兼容性</h2>
+    <p>{c.subscription}</p>
+    {r.recent && <Fragment><h2>近期版本记录</h2><ul>{r.recent.map(([t, d]) => <li><a href={`${repoUrl(r)}/releases/tag/${encodeURIComponent(t)}`} target="_blank" rel="noopener">{t}</a> <span class="meta">{d}</span></li>)}</ul></Fragment>}
+    <h2>替代软件建议</h2>
+    <ul>{c.alternatives.map((s) => <li><a href={`/clients/${s}/`}>{clientBySlug(s).name}</a>：{clientBySlug(s).summary}</li>)}</ul>
+    <h2>相关教程</h2>
+    <ul>{c.tutorials.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+    <p class="meta">来源：GitHub 公开仓库与 API（核实 {r.checkedAt}）。本站与该项目开发者无隶属关系。</p>
+  </article>
+</Base>

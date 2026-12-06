@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import AirportFilter from '../../components/AirportFilter.astro';
+import { rankedAirports, getAirports } from '../../lib/airports';
+import { SITE } from '../../data/site';
+const airports = rankedAirports();
+const pending = getAirports().filter((a) => !a.category);
+const schema = [{ '@type': 'ItemList', name: 'Clash 兼容机场推荐', itemListOrder: 'https://schema.org/ItemListOrderAscending', itemListElement: airports.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: `${SITE.url}/airports/${a.slug}/` })) }];
+---
+<Base title="Clash 机场推荐：A/B 分类与套餐筛选" description={`${airports.length} 家支持导入 Clash 的机场资料，区分 A 类购买后联系客服与 B 类客服获取订阅链接，可按价格、流量、协议、线路和优惠码筛选。`} crumbs={[['机场推荐']]} schema={schema}>
+  <h1>Clash 机场推荐与筛选</h1>
+  <p>收录机场全部来自站长提供的资料，按指定顺序展示。资料均标注「可导入 Clash」，但这不等于支持<a href="/airports/cfw-compatible/">原版 Clash for Windows</a>。</p>
+  <div class="note"><p><span class="badge a">A 类</span> 购买后联系客服开通；<span class="badge b">B 类</span> 联系客服获取订阅链接。两者不是质量等级。<a href="/about/standards/">收录标准与分类解释</a> · <a href="/about/disclosure/">链接含推广参数</a></p></div>
+  <AirportFilter />
+  {pending.length > 0 && <div class="note warn"><p>以下机场资料缺少明确分类，暂未进入推荐榜：{pending.map((a) => a.name).join('、')}</p></div>}
+</Base>

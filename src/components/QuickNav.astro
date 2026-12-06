@@ -1,0 +1,16 @@
+---
+const groups: [string, [string, string][]][] = [
+  ['快速导航', [['Clash for Windows 维护状态', '/clients/clash-for-windows/'], ['Windows 客户端下载指南', '/download/windows/'], ['Clash 使用教程', '/tutorials/'], ['订阅获取指南', '/subscription/'], ['常见问题 FAQ', '/faq/']]],
+  ['机场与分类', [['全部兼容机场', '/airports/'], ['A 类：购买后联系客服', '/airports/category-a/'], ['B 类：客服获取订阅链接', '/airports/category-b/'], ['机场套餐对比', '/compare/airports/']]],
+  ['工具箱', [['客户端选择器', '/tools/client-picker/'], ['套餐成本计算器', '/tools/cost-calculator/'], ['机场智能匹配', '/tools/airport-match/'], ['订阅方式查询', '/tools/subscription-lookup/'], ['YAML 格式检查', '/tools/yaml-check/'], ['SHA-256 校验', '/tools/sha256/']]],
+];
+---
+{groups.map(([title, links], i) => (
+  <details class="card quick" open={i === 0} data-quick>
+    <summary>{title}</summary>
+    <ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+  </details>
+))}
+<script>
+  if (matchMedia('(min-width: 961px)').matches) document.querySelectorAll('[data-quick]').forEach((d) => d.setAttribute('open', ''));
+</script>

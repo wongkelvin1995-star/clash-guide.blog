@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clients, releaseOf, releasesCheckedAt } from '../../data/clients';
+const live = clients.filter((c) => c.type === 'GUI 客户端' && releaseOf(c.slug).status === 'active');
+---
+<Base title="Clash 下载指南：各系统客户端与官方来源" description="按 Windows、macOS、Android、Linux 选择仍在发布版本的 Clash 系客户端，给出项目官方 Releases 来源、架构选择方法与下载安全检查步骤。" crumbs={[['Clash 下载']]}>
+  <h1>Clash 下载指南</h1>
+  <p>本站不托管任何安装包，只指向各开源项目自己的 GitHub 发布页。版本核实日期 {releasesCheckedAt}。</p>
+  <div class="grid g4">
+    {[['Windows', '/download/windows/'], ['macOS', '/download/macos/'], ['Android', '/download/android/'], ['Linux', '/download/linux/']].map(([n, h]) => <a class="card tile" href={h}><h2 style="font-size:19px;margin:0">{n}</h2><p>{live.filter((c) => c.platforms.includes(n as any)).length} 个现役客户端</p></a>)}
+  </div>
+  <h2 style="margin-top:28px">仍在发布版本的图形客户端</h2>
+  <div class="table-wrap"><table><thead><tr><th>客户端</th><th>平台</th><th>版本</th><th>官方发布页</th></tr></thead><tbody>
+    {live.map((c) => { const r = releaseOf(c.slug); return <tr><td><a href={`/clients/${c.slug}/`}>{c.name}</a></td><td>{c.platforms.join('、')}</td><td>{r.stable?.tag}</td><td><a href={`https://github.com/${r.repo}/releases`} target="_blank" rel="noopener">{r.repo}</a></td></tr>; })}
+  </tbody></table></div>
+  <h2>下载前的四项检查</h2>
+  <ol><li>仓库所有者与名称是否与上表一致。</li><li>系统版本与处理器架构是否匹配。</li><li>版本是否为正式发布而非预发布。</li><li>发布方提供校验值时，用 <a href="/tools/sha256/">SHA-256 工具</a>核对。</li></ol>
+  <div class="note warn"><p>要找 Clash for Windows？它已停止维护且无可信原始下载源，见<a href="/clients/clash-for-windows/">历史与维护档案</a>。</p></div>
+  <p><a href="/tools/client-picker/">不确定选哪个？用客户端选择器</a></p>
+</Base>

@@ -1,0 +1,34 @@
+{
+  "name": "clash-guide",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "images": "node scripts/prepare-images.mjs",
+    "build": "npm run validate:content && astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "validate:links": "tsx scripts/validate-links.ts",
+    "validate:seo": "tsx scripts/validate-seo.ts",
+    "keywords": "tsx scripts/build-keyword-map.ts",
+    "test": "npm run build && npm run validate:links && npm run validate:seo",
+    "sync:releases": "tsx scripts/sync-releases.ts",
+    "indexnow": "tsx scripts/submit-indexnow.ts"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "pagefind": "^1.6.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

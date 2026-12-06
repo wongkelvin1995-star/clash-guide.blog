@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { clients, releaseOf, STATUS, releasesCheckedAt } from '../data/clients';
+---
+<Base title="Clash 客户端版本更新观测" description="基于 GitHub 公开资料记录 Clash 系客户端与核心的最新稳定版、预发布版、发布日期、归档状态和更新日志入口。" crumbs={[['版本观测']]}>
+  <h1>Clash 客户端版本更新观测</h1>
+  <div class="note"><p>最近一次整体核实：<strong>{releasesCheckedAt}</strong>。数据在构建时写入页面，不是实时状态；以各项目发布页为准。</p></div>
+  <div class="table-wrap"><table><thead><tr><th>项目</th><th>仓库</th><th>状态</th><th>稳定版</th><th>预发布</th><th>平台</th><th>核实时间</th></tr></thead><tbody>
+    {clients.map((c) => { const r = releaseOf(c.slug); return <tr><td><a href={`/clients/${c.slug}/`}>{c.name}</a></td><td>{r.status === 'removed' ? `${r.repo}（404）` : <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener">{r.repo}</a>}</td><td>{STATUS[r.status]}</td><td>{r.stable ? `${r.stable.tag} · ${r.stable.date}` : '暂未核实'}</td><td>{r.prerelease ? `${r.prerelease.tag} · ${r.prerelease.date}` : '—'}</td><td>{c.platforms.join('、')}</td><td>{r.checkedAt}</td></tr>; })}
+  </tbody></table></div>
+  <h2>近期发布与更新日志</h2>
+  <div class="grid g2">
+    {clients.filter((c) => releaseOf(c.slug).recent).map((c) => { const r = releaseOf(c.slug); return <section class="card"><h3>{c.name}</h3><ul>{r.recent!.slice(0, 4).map(([t, d]) => <li><a href={`https://github.com/${r.repo}/releases/tag/${encodeURIComponent(t)}`} target="_blank" rel="noopener">{t} 更新日志</a> <span class="meta">{d}</span></li>)}</ul></section>; })}
+  </div>
+  <h2>数据来源与更新机制</h2>
+  <p>维护者运行同步脚本读取 GitHub API 并带缓存与限流保护；请求失败时保留上一次成功核实的数据和日期，不生成推测值。</p>
+</Base>

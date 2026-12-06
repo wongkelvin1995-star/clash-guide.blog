@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clients, releaseOf } from '../../data/clients';
+const data = clients.filter((c) => releaseOf(c.slug).status === 'active').map((c) => ({ slug: c.slug, name: c.name, type: c.type, platforms: c.platforms, arch: c.arch, core: c.core, v: releaseOf(c.slug).stable?.tag, repo: releaseOf(c.slug).repo }));
+---
+<Base title="Clash 客户端选择器" description="选择操作系统、处理器架构和使用需求，工具会从仍在发布版本的项目中列出匹配的 Clash 客户端、核心或路由器组件。" crumbs={[['工具箱', '/tools/'], ['客户端选择器']]}>
+  <h1>Clash 客户端选择器</h1>
+  <form id="f" class="card form-grid">
+    <label class="f">操作系统<select name="os"><option>Windows</option><option>macOS</option><option>Android</option><option>Linux</option><option value="OpenWrt">OpenWrt 路由器</option></select></label>
+    <label class="f">处理器架构<select name="arch"><option value="x64">x64 / amd64（Intel、AMD）</option><option value="arm64">ARM64（含 Apple 芯片、多数手机）</option><option value="old">32 位或不确定</option></select></label>
+    <label class="f">使用需求<select name="need"><option value="gui">图形界面，开箱使用</option><option value="core">自己写配置、运行核心</option></select></label>
+  </form>
+  <div id="out" aria-live="polite" style="margin-top:16px" class="grid"></div>
+  <p class="meta">只列出项目仍在发布版本的软件；结果依据各项目发布页的安装包类型，不代表对软件的安全背书。</p>
+  <noscript><p>本工具需要 JavaScript。也可直接查看<a href="/compare/clients/">客户端对比表</a>。</p></noscript>
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    const data = JSON.parse(document.getElementById('data')!.textContent!) as { slug: string; name: string; type: string; platforms: string[]; arch: string; core: string; v?: string; repo: string }[];
+    const f = document.getElementById('f') as HTMLFormElement, out = document.getElementById('out')!;
+    function run() {
+      const q = new FormData(f), os = q.get('os') as string, arch = q.get('arch') as string, need = q.get('need') as string;
+      const type = os === 'OpenWrt' ? (need === 'core' ? '代理核心' : '路由器管理组件') : need === 'core' ? '代理核心' : 'GUI 客户端';
+      const list = data.filter((c) => c.type === type && c.platforms.includes(os));
+      const hint = os === 'Android' ? { x64: '选择 x86_64 / amd64 的 APK', arm64: '选择 arm64-v8a / arm64 的 APK', old: '选择 armeabi-v7a / armv7；CMFA 可用 universal 包' } : os === 'OpenWrt' ? { x64: '核心选 amd64 版本', arm64: '核心选 arm64 版本', old: '先在路由器执行 uname -m 确认架构' } : { x64: '选择文件名含 x64 / amd64 的包', arm64: '选择文件名含 arm64 / aarch64 的包', old: '先确认系统类型；32 位系统可选项很少，以发布页为准' };
+      out.replaceChildren(...list.map((c) => {
+        const d = document.createElement('div'); d.className = 'card';
+        const h = document.createElement('h2'); h.style.fontSize = '19px';
+        const a = document.createElement('a'); a.href = `/clients/${c.slug}/`; a.textContent = c.name; h.append(a);
+        const p = document.createElement('p'); p.textContent = `${c.type} · 内核 ${c.core} · 当前稳定版 ${c.v ?? '暂未核实'}`;
+        const t = document.createElement('p'); t.textContent = `架构提示：${hint[arch as 'x64']}。发布页架构：${c.arch}`;
+        const l = document.createElement('a'); l.href = `https://github.com/${c.repo}/releases`; l.target = '_blank'; l.rel = 'noopener'; l.textContent = `官方发布页 ${c.repo}`;
+        d.append(h, p, t, l); return d;
+      }));
+      if (!list.length) out.textContent = '没有匹配的现役项目。可尝试切换使用需求。';
+    }
+    f.addEventListener('input', run); run();
+  </script>
+</Base>

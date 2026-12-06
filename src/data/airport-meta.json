@@ -1,0 +1,23 @@
+{
+  "_说明": "仅存放原始 MD 中没有的展示信息（URL 别名、字母标识、实测图映射、需人工确认的备注）。价格、流量、优惠码、分类等一律从 src/content/airports/*.md 解析。新增机场若未在此登记，会按英文名自动生成 slug。",
+  "01": { "slug": "lingdongyun", "mark": "灵", "image": "lingdongyun", "eligibleNote": "该机场资料「产品体验」部分写明订阅链接申请渠道针对「符合条件的高流量套餐」，具体档位未列明，购买前须向客服确认。" },
+  "02": { "slug": "twilight", "mark": "暮", "image": "twilight" },
+  "03": { "slug": "breezenet", "mark": "微" },
+  "04": { "slug": "flycat", "mark": "飞", "image": "flycat" },
+  "05": { "slug": "dalaoyun", "mark": "大" },
+  "06": { "slug": "invisible", "mark": "隐", "image": "invisible" },
+  "07": { "slug": "laddercloud", "mark": "梯", "image": "laddercloud", "dataNote": "资料第二部分记录节点为香港 13、日本 10（合计 50 个，2026 年 11 月客户端记录），而 11 月 30 日至 12 月 2 日的节点实测图中可识别香港 20 个、日本 1 个。两份资料的口径不一致，以购买时客户端实际节点列表为准。" },
+  "08": { "slug": "flyv", "mark": "V", "image": "flyv", "officialSite": "https://flyv.site" },
+  "09": { "slug": "wavenet", "mark": "浪" },
+  "10": { "slug": "worryfree", "mark": "忧" },
+  "11": { "slug": "firefly", "mark": "F" },
+  "12": { "slug": "onlyrabbit", "mark": "兔", "dataNote": "品牌介绍写「统一使用官方客户端」，设备部分写可在购买后联系客服开通第三方客户端；购买前请向客服确认当前政策。资料记录 65 个节点，2026-05-02 的品牌方测速图为 63 个节点。" },
+  "13": { "slug": "civet", "mark": "猫" },
+  "14": { "slug": "quanqiuyun", "mark": "全" },
+  "15": { "slug": "kuajieyun", "mark": "跨" },
+  "16": { "slug": "flashleap", "mark": "闪" },
+  "17": { "slug": "sogoyun", "mark": "S", "dataNote": "品牌介绍写「只能使用自研官方客户端」，设备部分写支持导入 Clash 且订阅链接需联系客服获取；两处表述冲突，购买前务必先向客服确认能否取得订阅链接。" },
+  "18": { "slug": "stardream", "mark": "星" },
+  "19": { "slug": "lightspeed", "mark": "光" },
+  "20": { "slug": "u1s1", "mark": "U" }
+}

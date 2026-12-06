@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((a, i) => ({ params: { section: a.data.section, slug: a.id }, props: { a, prev: all[i - 1], next: all[i + 1], all } }));
+}
+const { a, prev, next, all } = Astro.props;
+const { Content, headings } = await render(a);
+const d = a.data;
+const SECTION = { tutorials: '使用教程', wiki: '技术百科', security: '下载安全' } as const;
+const updated = d.updated.toISOString().slice(0, 10);
+const href = (x: typeof a) => `/${x.data.section}/${x.id}/`;
+const titles: Record<string, string> = { '/': '首页', '/download/': 'Clash 下载指南', '/download/windows/': 'Windows 下载指南', '/download/macos/': 'macOS 下载指南', '/download/android/': 'Android 下载指南', '/download/linux/': 'Linux 下载指南', '/clients/': '客户端资源库', '/releases/': '版本观测', '/subscription/': '订阅获取指南', '/airports/': '兼容机场目录', '/airports/category-a/': 'A 类机场', '/airports/category-b/': 'B 类机场', '/airports/cfw-compatible/': '原版 CFW 兼容核实', '/compare/airports/': '机场套餐对比', '/compare/clients/': '客户端对比', '/security/': '下载安全中心', '/tutorials/': '使用教程', '/wiki/': '技术百科', '/faq/': '常见问题', '/lab/': '测试实验室', '/tools/': '工具箱', '/tools/client-picker/': '客户端选择器', '/tools/cost-calculator/': '套餐成本计算器', '/tools/airport-match/': '机场智能匹配', '/tools/subscription-lookup/': '订阅方式查询', '/tools/yaml-check/': 'YAML 格式检查', '/tools/sha256/': 'SHA-256 校验', '/about/standards/': '收录标准' };
+const { clients } = await import('../../data/clients');
+const label = (u: string) => titles[u] ?? all.find((x) => href(x) === u)?.data.title ?? clients.find((c) => `/clients/${c.slug}/` === u)?.name ?? u;
+const schema = [{ '@type': 'TechArticle', headline: d.title, description: d.description, dateModified: updated, inLanguage: 'zh-CN', mainEntityOfPage: new URL(href(a), SITE.url).href, author: { '@type': 'Organization', name: SITE.en }, publisher: { '@type': 'Organization', name: SITE.en } }];
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<Base title={d.title} description={d.description} crumbs={[[SECTION[d.section], `/${d.section}/`], [d.title]]} schema={schema} ogType="article">
+  <nav slot="aside" class="card toc" aria-label="本文目录"><strong>本文目录</strong><ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+  <article class="card prose">
+    <h1>{d.title}</h1>
+    <p class="meta">更新 {updated} · Clash 指南编辑整理</p>
+    <details class="faq"><summary>文章目录</summary><ul>{toc.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>
+    <Content />
+    <h2>资料来源</h2>
+    <ul>{d.sources.map((s) => <li>{s.url.startsWith(SITE.url) ? <a href={new URL(s.url).pathname}>{s.label}</a> : <a href={s.url} target="_blank" rel="noopener">{s.label}</a>}</li>)}</ul>
+    <p class="meta">本文为资料整理与概念说明，版本与政策可能变化，请以项目发布页和服务商答复为准。</p>
+    {d.related.length > 0 && <Fragment><h2>相关内容</h2><ul>{d.related.map((u) => <li><a href={u}>{label(u)}</a></li>)}</ul></Fragment>}
+    <p>{prev && <a href={href(prev)}>← {prev.data.title}</a>}{prev && next && <br />}{next && <a href={href(next)}>{next.data.title} →</a>}</p>
+  </article>
+</Base>

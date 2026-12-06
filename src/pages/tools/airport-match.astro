@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { toolData } from '../../lib/plan-data';
+const data = toolData();
+---
+<Base title="Clash 机场智能匹配工具" description="输入每月预算、流量需求、使用的客户端和 A/B 分类偏好，从站长提供的真实机场套餐中给出匹配结果。" crumbs={[['工具箱', '/tools/'], ['机场智能匹配']]}>
+  <h1>Clash 机场智能匹配</h1>
+  <form id="f" class="card form-grid">
+    <label class="f">每月预算上限（元）<input name="budget" type="number" min="1" value="50" inputmode="decimal" /></label>
+    <label class="f">每月流量需求（GB）<input name="traffic" type="number" min="1" value="150" inputmode="numeric" /></label>
+    <label class="f">使用的客户端<select name="client"><option value="mihomo">Mihomo 系（Verge Rev、Clash Party、FlClash 等）</option><option value="cfw">原版 Clash for Windows</option></select></label>
+    <label class="f">订阅分类<select name="cat"><option value="">不限</option><option value="A">A 类：购买后联系客服</option><option value="B">B 类：客服获取订阅链接</option></select></label>
+    <label class="f">能否接受年付<select name="year"><option value="0">只看月付</option><option value="1">可以一次付年费</option></select></label>
+  </form>
+  <p id="count" role="status" aria-live="polite" class="meta" style="margin-top:12px"></p>
+  <div id="out" class="grid"></div>
+  <p class="meta">匹配规则：同一套餐的流量满足需求且费用不超预算（年付按 12 个月折算比较，但需一次付清）。每家只显示最省的一个套餐，价格相同时按站长推荐顺序。结果不代表速度或稳定性。</p>
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    const data = JSON.parse(document.getElementById('data')!.textContent!) as any[];
+    const f = document.getElementById('f') as HTMLFormElement, out = document.getElementById('out')!, count = document.getElementById('count')!;
+    function run() {
+      const q = new FormData(f), budget = Number(q.get('budget')), need = Number(q.get('traffic')), cat = q.get('cat'), year = q.get('year') === '1';
+      if (q.get('client') === 'cfw' && !data.some((a) => a.cfw)) { out.replaceChildren(); count.textContent = '没有任何机场资料明确写明支持原版 Clash for Windows，因此无法给出匹配。建议改用仍在维护的 Mihomo 系客户端。'; return; }
+      const rows: { a: any; m: number; label: string }[] = [];
+      for (const a of data) {
+        if ((cat && a.cat !== cat) || (q.get('client') === 'cfw' && !a.cfw)) continue;
+        const options = a.plans.flatMap((p: any) => {
+          if (!p.t || p.t < need) return [];
+          const o = [];
+          if (p.k === 'cycle' && p.month) o.push({ m: p.month, label: `${p.n}：月付 ¥${p.month} · ${p.tl}` });
+          if (year && p.pm && p.year) o.push({ m: p.year / 12, label: `${p.n}：年付 ¥${p.year}（折合月均 ¥${(p.year / 12).toFixed(1)}，需一次付清）· ${p.tl}` });
+          return o;
+        }).filter((o: any) => o.m <= budget).sort((x: any, y: any) => x.m - y.m);
+        if (options.length) rows.push({ a, ...options[0] });
+      }
+      rows.sort((x, y) => x.m - y.m || x.a.order - y.a.order);
+      count.textContent = rows.length ? `找到 ${rows.length} 家符合条件的机场，按月均费用从低到高。` : '没有符合条件的套餐，请提高预算、降低流量需求或允许年付。';
+      out.replaceChildren(...rows.map(({ a, label }) => {
+        const d = document.createElement('div'); d.className = 'card';
+        const h = document.createElement('h2'); h.style.fontSize = '18px';
+        const l = document.createElement('a'); l.href = `/airports/${a.slug}/`; l.textContent = a.name;
+        const b = document.createElement('span'); b.className = `badge ${a.cat.toLowerCase()}`; b.textContent = `${a.cat} 类`;
+        h.append(l, ' ', b);
+        const p = document.createElement('p'); p.textContent = label;
+        const s = document.createElement('p'); s.className = 'meta'; s.textContent = `协议 ${a.protocols.join('、')}${a.mihomoOnly ? '（需 Mihomo 内核）' : ''}。订阅：${a.access}`;
+        d.append(h, p, s); return d;
+      }));
+    }
+    f.addEventListener('input', run); f.addEventListener('submit', (e) => e.preventDefault()); run();
+  </script>
+</Base>

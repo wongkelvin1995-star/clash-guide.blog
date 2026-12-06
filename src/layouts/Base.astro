@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../data/site';
+import QuickNav from '../components/QuickNav.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: [string, string?][];
+  schema?: object[];
+  noindex?: boolean;
+  fullTitle?: boolean;
+  sidebar?: boolean;
+  ogType?: string;
+}
+const { title, description, crumbs = [], schema = [], noindex = false, fullTitle = false, sidebar = true, ogType = 'website' } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const pageTitle = fullTitle ? title : `${title} - ${SITE.en}`;
+const trail: [string, string?][] = crumbs.length ? [['首页', '/'], ...crumbs] : [];
+const graph: object[] = [...schema];
+if (trail.length)
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href ?? path, SITE.url).href })),
+  });
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex,follow" /> : <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content={SITE.en} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${SITE.url}/images/og-default.png`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={`${SITE.url}/images/og-default.png`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#172554" />
+  {graph.length > 0 && <script is:inline type="application/ld+json" set:html={ld} />}
+  <script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header">
+    <div class="container bar">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="36" height="36" />
+        <span><b>Clash 指南</b><small>Clash Guide</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <ul>
+          {NAV.map((n) => (
+            <li>
+              <a href={n.href} aria-current={current(n.href)}>{n.label}</a>
+              {n.children && <ul class="sub">{n.children.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="search-link" href="/search/">搜索</a>
+    </div>
+  </header>
+
+  <div class="container">
+    {trail.length > 0 && (
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>{trail.map(([name, href]) => <li>{href ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>)}</ol>
+      </nav>
+    )}
+    {sidebar ? (
+      <div class="layout">
+        <main id="main" data-pagefind-body={noindex ? undefined : true}><slot /></main>
+        <aside class="aside" aria-label="快速导航"><slot name="aside" /><QuickNav /></aside>
+      </div>
+    ) : (
+      <main id="main" data-pagefind-body={noindex ? undefined : true} style="padding:20px 0 40px"><slot /></main>
+    )}
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h2>Clash 指南 · Clash Guide</h2>
+          <p>独立中文软件资源与技术知识门户。本站不是 Clash、Clash for Windows、Mihomo 或任何客户端项目的官方网站，与原作者及开发团队无隶属或授权关系。</p>
+          <p>机场链接含推广参数，通过链接购买本站可能获得佣金。<a href="/about/disclosure/">推广合作披露</a></p>
+        </div>
+        <div><h2>资源</h2><ul><li><a href="/download/">Clash 下载指南</a></li><li><a href="/clients/">客户端档案</a></li><li><a href="/releases/">版本观测</a></li><li><a href="/security/">下载安全</a></li><li><a href="/tools/">实用工具</a></li></ul></div>
+        <div><h2>机场与订阅</h2><ul><li><a href="/airports/">兼容机场推荐</a></li><li><a href="/airports/category-a/">A 类机场</a></li><li><a href="/airports/category-b/">B 类机场</a></li><li><a href="/compare/airports/">套餐对比</a></li><li><a href="/subscription/">订阅获取指南</a></li></ul></div>
+        <div><h2>关于</h2><ul><li><a href="/about/">关于本站</a></li><li><a href="/about/editorial/">资料来源与编辑原则</a></li><li><a href="/about/standards/">收录标准与分类</a></li><li><a href="/about/contact/">联系与纠错</a></li><li><a href="/about/privacy/">隐私政策</a></li></ul></div>
+      </div>
+      <div class="legal">请遵守你所在国家或地区的法律法规使用网络工具与服务。© 2026 Clash Guide</div>
+    </div>
+  </footer>
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+    const nav = document.getElementById('nav')!;
+    const set = (open: boolean) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '关闭' : '菜单'; };
+    btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  </script>
+</body>
+</html>

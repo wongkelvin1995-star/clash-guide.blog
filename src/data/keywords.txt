@@ -1,0 +1,208 @@
+# 格式：关键词|搜索意图(资讯/导航/下载/教程/商业/比较/安全)|目标URL|优先级(P1/P2/P3)
+## 001-040 Clash for Windows 核心关键词
+Clash for Windows|资讯|/|P1
+Clash for Windows 下载|下载|/clients/clash-for-windows/|P1
+Clash for Windows 官网|导航|/security/cfw-chinese-resources-sources/|P1
+Clash for Windows 中文版|导航|/security/cfw-chinese-resources-sources/|P1
+Clash for Windows 教程|教程|/|P1
+Clash for Windows GitHub|导航|/clients/clash-for-windows/|P1
+Clash for Windows Windows 11|资讯|/tutorials/windows-11-clash-client/|P1
+Clash for Windows 2027|资讯|/|P1
+Clash for Windows 历史版本|资讯|/clients/clash-for-windows/|P1
+Clash for Windows 替代软件|比较|/tutorials/after-cfw-discontinued/|P1
+Clash for Windows 是什么|资讯|/tutorials/what-is-clash-for-windows/|P2
+Clash for Windows 停止维护|资讯|/tutorials/after-cfw-discontinued/|P1
+Clash for Windows 停更原因|资讯|/clients/clash-for-windows/|P3
+Clash for Windows 最新版|下载|/clients/clash-for-windows/|P1
+Clash for Windows 0.20.39|下载|/clients/clash-for-windows/|P2
+Clash for Windows 安装包|下载|/security/cfw-old-versions-safety/|P2
+Clash for Windows 安全吗|安全|/security/cfw-old-versions-safety/|P2
+Clash for Windows 镜像下载|安全|/security/cfw-chinese-resources-sources/|P2
+Clash for Windows 汉化|导航|/security/cfw-chinese-resources-sources/|P2
+Clash for Windows 官网下载|导航|/security/cfw-chinese-resources-sources/|P2
+Clash for Windows Win10|资讯|/clients/clash-for-windows/|P2
+Clash for Windows 便携版|下载|/security/cfw-old-versions-safety/|P3
+Clash for Windows ARM64|资讯|/tutorials/windows-x64-vs-arm64/|P3
+Clash for Windows 使用方法|教程|/tutorials/what-is-clash-for-windows/|P2
+Clash for Windows 订阅|教程|/subscription/|P1
+Clash for Windows 机场|商业|/airports/cfw-compatible/|P1
+支持 Clash for Windows 的机场|商业|/airports/cfw-compatible/|P1
+Clash for Windows 系统代理|教程|/wiki/system-proxy-vs-tun/|P3
+Clash for Windows TUN 模式|教程|/wiki/system-proxy-vs-tun/|P3
+Clash for Windows 配置文件|教程|/wiki/yaml-config-basics/|P3
+Clash for Windows VLESS|资讯|/airports/cfw-compatible/|P2
+Clash for Windows AnyTLS|资讯|/wiki/anytls-compatibility/|P3
+Clash for Windows Hysteria2|资讯|/airports/cfw-compatible/|P3
+Clash for Windows 和 Clash Verge 区别|比较|/tutorials/cfw-vs-clash-verge-rev/|P1
+Clash for Windows 还能用吗|资讯|/tutorials/after-cfw-discontinued/|P1
+Clash for Windows 打不开|教程|/tutorials/after-cfw-discontinued/|P3
+Clash for Windows 更新订阅失败|教程|/airports/cfw-compatible/|P3
+Clash for Windows 卸载后无法上网|教程|/clients/clash-for-windows/|P3
+CFW 客户端|资讯|/clients/clash-for-windows/|P2
+Fndroid Clash|导航|/clients/clash-for-windows/|P3
+## 041-070 Clash 下载与系统适配
+Clash|资讯|/|P1
+Clash 下载|下载|/download/|P1
+Clash Windows 下载|下载|/download/windows/|P1
+Clash 电脑版下载|下载|/download/windows/|P2
+Clash Win11 下载|下载|/download/windows/|P2
+Clash Win10 下载|下载|/download/windows/|P2
+Clash x64 下载|下载|/tutorials/windows-x64-vs-arm64/|P3
+Clash ARM64 下载|下载|/tutorials/windows-x64-vs-arm64/|P3
+Clash macOS 下载|下载|/download/macos/|P2
+Clash Mac 版|下载|/download/macos/|P2
+Clash M1 下载|下载|/tutorials/macos-intel-vs-apple-silicon/|P3
+Clash Apple 芯片|资讯|/tutorials/macos-intel-vs-apple-silicon/|P3
+Clash Intel Mac|资讯|/tutorials/macos-intel-vs-apple-silicon/|P3
+Clash 安卓下载|下载|/download/android/|P2
+Clash APK|下载|/download/android/|P2
+Clash 手机版|下载|/download/android/|P2
+Clash arm64-v8a|下载|/download/android/|P3
+Clash Linux 下载|下载|/download/linux/|P2
+Clash Ubuntu|下载|/download/linux/|P3
+Clash deb 安装包|下载|/download/linux/|P3
+Clash 路由器|下载|/clients/openclash/|P3
+Clash 客户端下载|下载|/download/|P1
+Clash 官方下载|导航|/security/verify-github-project/|P2
+Clash GitHub 下载|导航|/security/verify-github-project/|P2
+Clash 下载前注意事项|教程|/tutorials/before-download-checklist/|P3
+Clash 安装包安全|安全|/security/unknown-installer-risk/|P3
+Clash 网盘下载|安全|/security/unknown-installer-risk/|P3
+Clash 最新版本|资讯|/releases/|P2
+Clash 版本更新|资讯|/releases/|P2
+Clash 中文版下载|下载|/download/|P2
+## 071-100 客户端品牌与替代软件
+Clash 客户端|资讯|/clients/|P1
+Clash 客户端推荐|比较|/compare/clients/|P1
+Clash 客户端对比|比较|/compare/clients/|P1
+Clash Verge Rev|导航|/clients/clash-verge-rev/|P1
+Clash Verge Rev 下载|下载|/clients/clash-verge-rev/|P1
+Clash Verge Rev GitHub|导航|/clients/clash-verge-rev/|P2
+Clash Verge|导航|/clients/clash-verge/|P2
+Clash Verge 归档|资讯|/clients/clash-verge/|P3
+Clash Party|导航|/clients/clash-party/|P2
+Mihomo Party|导航|/clients/clash-party/|P2
+Mihomo Party 改名|资讯|/clients/clash-party/|P3
+FlClash|导航|/clients/flclash/|P1
+FlClash 下载|下载|/clients/flclash/|P2
+FlClash 安卓|下载|/clients/flclash/|P3
+FlClash 和 Clash Verge Rev|比较|/tutorials/clash-verge-rev-vs-flclash/|P2
+Clash Meta|资讯|/clients/mihomo/|P1
+Clash Meta for Android|下载|/clients/clash-meta-for-android/|P2
+CMFA 下载|下载|/clients/clash-meta-for-android/|P3
+Clash for Android|资讯|/clients/clash-for-android/|P2
+Clash for Android 下载|下载|/clients/clash-for-android/|P3
+Mihomo|资讯|/clients/mihomo/|P1
+Mihomo 核心下载|下载|/clients/mihomo/|P2
+Mihomo 客户端|比较|/wiki/mihomo-vs-gui-client/|P2
+Clash 原版核心|资讯|/clients/clash-core/|P3
+Dreamacro Clash|导航|/clients/clash-core/|P3
+OpenClash|导航|/clients/openclash/|P2
+ClashX|资讯|/clients/clashx/|P2
+ClashX Meta|导航|/clients/clashx-meta/|P2
+Windows 11 Clash 客户端|比较|/tutorials/windows-11-clash-client/|P1
+Android Clash 客户端哪个好|比较|/tutorials/android-clash-clients/|P2
+## 101-130 Clash 安装与使用教程
+Clash 教程|教程|/tutorials/|P1
+Clash 使用教程|教程|/tutorials/|P1
+Clash 新手教程|教程|/tutorials/|P2
+Clash 安装教程|教程|/tutorials/|P2
+Clash Windows 安装教程|教程|/download/windows/|P2
+Clash Mac 安装教程|教程|/download/macos/|P3
+Clash 安卓安装教程|教程|/download/android/|P3
+Clash Linux 安装教程|教程|/download/linux/|P3
+Clash 导入订阅|教程|/subscription/|P1
+Clash 订阅链接怎么用|教程|/subscription/|P2
+Clash 系统代理|教程|/wiki/system-proxy-vs-tun/|P2
+Clash TUN 模式|教程|/wiki/system-proxy-vs-tun/|P2
+Clash 配置文件教程|教程|/wiki/yaml-config-basics/|P2
+Clash YAML|教程|/wiki/yaml-config-basics/|P2
+Clash 规则配置|教程|/wiki/yaml-config-basics/|P3
+Clash 策略组|教程|/wiki/yaml-config-basics/|P3
+Clash DNS 设置|教程|/wiki/dns-latency-quality/|P3
+Clash 节点延迟测试|教程|/tutorials/read-latency-test/|P2
+Clash 延迟高|教程|/wiki/dns-latency-quality/|P3
+Clash 超时节点|教程|/tutorials/read-latency-test/|P3
+Clash 软件更新|教程|/tutorials/long-term-maintenance/|P3
+Clash 长期维护|教程|/tutorials/long-term-maintenance/|P3
+Clash 换电脑迁移配置|教程|/tutorials/long-term-maintenance/|P3
+Clash 退出后无法联网|教程|/download/windows/|P3
+Clash 常见问题|资讯|/faq/|P2
+Clash 是否收费|资讯|/faq/|P3
+Clash 有节点吗|资讯|/faq/|P3
+Clash YAML 检查|教程|/tools/yaml-check/|P3
+Clash 客户端怎么选|比较|/tools/client-picker/|P2
+Windows 查看系统架构 Clash|教程|/tutorials/windows-x64-vs-arm64/|P3
+## 131-160 Clash 兼容机场与订阅
+Clash 机场|商业|/airports/|P1
+Clash 机场推荐|商业|/airports/|P1
+支持 Clash 的机场|商业|/airports/|P1
+Clash 订阅推荐|商业|/airports/|P1
+Clash 订阅|教程|/subscription/|P1
+Clash 机场套餐|商业|/compare/airports/|P1
+Clash 机场价格对比|比较|/compare/airports/|P2
+Clash 机场月付|商业|/compare/airports/|P2
+Clash 机场年付|商业|/compare/airports/|P3
+Clash 不限时流量包|商业|/compare/airports/|P3
+便宜 Clash 机场|商业|/tutorials/choose-airport-by-budget/|P2
+大流量 Clash 机场|商业|/tutorials/choose-airport-by-budget/|P3
+Clash 机场怎么选|商业|/tutorials/choose-airport-by-budget/|P2
+什么是 Clash 机场|资讯|/tutorials/what-is-clash-airport/|P2
+机场支持 Clash 怎么判断|教程|/tutorials/airport-cfw-support-check/|P2
+A 类机场 B 类机场|资讯|/tutorials/airport-category-a-vs-b/|P3
+购买后联系客服机场|商业|/airports/category-a/|P3
+客服获取订阅链接机场|商业|/airports/category-b/|P3
+购买 Clash 订阅注意事项|教程|/tutorials/before-buying-subscription-conditions/|P2
+为什么订阅要找客服|资讯|/tutorials/why-subscription-via-support/|P3
+Clash 订阅链接获取|教程|/tools/subscription-lookup/|P2
+Clash 机场优惠码|商业|/compare/airports/|P3
+IEPL 专线机场 Clash|商业|/airports/|P3
+IPLC 机场 Clash|商业|/airports/|P3
+灵动云 Clash|商业|/airports/lingdongyun/|P2
+暮光加速 Clash|商业|/airports/twilight/|P2
+飞猫云 Clash|商业|/airports/flycat/|P3
+飞V Clash 订阅|商业|/airports/flyv/|P2
+梯子云 Clash|商业|/airports/laddercloud/|P3
+机场匹配工具|商业|/tools/airport-match/|P3
+## 161-180 技术知识、协议与配置
+Clash 和 Mihomo 区别|资讯|/wiki/clash-and-mihomo-history/|P2
+Clash Meta 内核|资讯|/wiki/clash-and-mihomo-history/|P2
+Mihomo 和图形客户端|资讯|/wiki/mihomo-vs-gui-client/|P3
+代理核心是什么|资讯|/wiki/mihomo-vs-gui-client/|P3
+YAML 缩进规则|教程|/wiki/yaml-config-basics/|P3
+Clash proxy-groups|教程|/wiki/yaml-config-basics/|P3
+Clash proxy-providers|教程|/wiki/yaml-config-basics/|P3
+Shadowsocks Clash 兼容|资讯|/wiki/shadowsocks-compatibility/|P2
+Shadowsocks 2022 Clash|资讯|/wiki/shadowsocks-compatibility/|P3
+Shadowsocks 加密方式|资讯|/wiki/shadowsocks-compatibility/|P3
+AnyTLS|资讯|/wiki/anytls-compatibility/|P2
+AnyTLS 客户端支持|资讯|/wiki/anytls-compatibility/|P3
+VLESS Clash 支持|资讯|/wiki/clash-and-mihomo-history/|P3
+TUN 模式是什么|资讯|/wiki/system-proxy-vs-tun/|P3
+系统代理和 TUN 区别|比较|/wiki/system-proxy-vs-tun/|P2
+fake-ip 是什么|资讯|/wiki/dns-latency-quality/|P3
+DNS 与代理延迟|资讯|/wiki/dns-latency-quality/|P3
+延迟和下载速度关系|资讯|/wiki/dns-latency-quality/|P3
+Clash 技术百科|资讯|/wiki/|P3
+Clash 流量计算|教程|/tools/cost-calculator/|P3
+## 181-200 软件安全、版本及比较
+Clash 下载安全|安全|/security/|P2
+Clash 真实 GitHub 地址|安全|/security/verify-github-project/|P2
+如何辨别假 Clash 官网|安全|/security/verify-github-project/|P2
+Clash 病毒风险|安全|/security/unknown-installer-risk/|P3
+来源不明安装包风险|安全|/security/unknown-installer-risk/|P3
+SHA256 校验方法|教程|/security/sha256-verification/|P2
+Get-FileHash 校验安装包|教程|/security/sha256-verification/|P3
+在线 SHA-256 本地校验|教程|/tools/sha256/|P3
+Clash 订阅链接泄露|安全|/security/protect-subscription-link/|P2
+订阅链接可以分享吗|安全|/security/protect-subscription-link/|P3
+Clash 旧版本风险|安全|/security/cfw-old-versions-safety/|P3
+Clash 项目归档|资讯|/releases/|P3
+Clash Verge Rev 版本更新|资讯|/releases/|P2
+Mihomo 版本更新|资讯|/releases/|P3
+FlClash 版本更新|资讯|/releases/|P3
+Clash Verge Rev 和原版 CFW|比较|/tutorials/cfw-vs-clash-verge-rev/|P2
+Clash 内核对比|比较|/compare/clients/|P3
+Clash 节点测试|资讯|/lab/|P3
+Clash 机场测速|资讯|/lab/|P2
+Clash 指南|导航|/about/|P3

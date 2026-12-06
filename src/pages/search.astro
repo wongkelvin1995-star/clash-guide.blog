@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="全站搜索" description="搜索 Clash 指南内的客户端、版本、机场、套餐、教程、常见问题与工具。" noindex>
+  <h1>全站搜索</h1>
+  <form id="f" action="/search/" role="search" style="display:flex;gap:8px"><input id="q" name="q" type="search" aria-label="搜索关键词" placeholder="例如：灵动云、Clash Verge Rev、订阅链接、SHA-256" /><button class="btn" type="submit">搜索</button></form>
+  <p id="state" class="meta" role="status" aria-live="polite" style="margin-top:10px"></p>
+  <ul id="out" class="linklist card" hidden></ul>
+  <noscript><p>搜索需要 JavaScript。可从<a href="/clients/">客户端档案</a>、<a href="/airports/">机场目录</a>、<a href="/tutorials/">教程</a>和<a href="/faq/">FAQ</a>浏览。</p></noscript>
+  <script is:inline type="module">
+    const input = document.getElementById('q'), out = document.getElementById('out'), state = document.getElementById('state');
+    let engine, seq = 0, timer;
+    async function search() {
+      const q = input.value.trim(), me = ++seq;
+      history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+      if (!q) { out.hidden = true; state.textContent = ''; return; }
+      state.textContent = '搜索中…';
+      try {
+        if (!engine) { const url = '/pagefind/pagefind.js'; engine = await import(url); await engine.init(); }
+        const res = await engine.search(q);
+        const data = await Promise.all(res.results.slice(0, 30).map((r) => r.data()));
+        if (me !== seq) return;
+        out.replaceChildren(...data.map((d) => {
+          const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p');
+          a.href = d.url; a.textContent = d.meta.title ?? d.url; p.innerHTML = d.excerpt; li.append(a, p); return li;
+        }));
+        out.hidden = !data.length;
+        state.textContent = res.results.length ? `找到 ${res.results.length} 个页面${res.results.length > 30 ? '，显示前 30 个' : ''}。` : '没有找到结果，请换一个关键词。';
+      } catch { state.textContent = '搜索索引未能载入。本地开发时需先运行 npm run build 再用 npm run preview。'; }
+    }
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 220); });
+    document.getElementById('f').addEventListener('submit', (e) => { e.preventDefault(); search(); });
+    search();
+  </script>
+</Base>

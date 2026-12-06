@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clients, releaseOf, STATUS, releasesCheckedAt } from '../../data/clients';
+---
+<Base title="Clash 客户端资源库" description="收录 12 个 Clash 系图形客户端、代理核心与路由器组件档案，注明项目维护状态、支持平台、内核、版本与官方仓库地址。" crumbs={[['客户端档案']]}>
+  <h1>Clash 客户端资源库</h1>
+  <p>共 {clients.length} 个技术档案，状态核实日期 {releasesCheckedAt}。已停止维护或原仓库消失的项目会明确标出，且不提供安装包。</p>
+  <div class="grid g2">
+    {clients.map((c) => { const r = releaseOf(c.slug); return (
+      <a class="card tile" href={`/clients/${c.slug}/`}>
+        <h2 style="font-size:19px;margin:0">{c.name}</h2>
+        <p><span class="badge">{c.type}</span> <span class={`badge ${r.status === 'active' ? 'a' : 'warn'}`}>{STATUS[r.status]}</span></p>
+        <p>{c.summary}</p>
+        <p>{c.platforms.join(' · ')}{r.stable && ` · ${r.stable.tag}`}</p>
+      </a>
+    ); })}
+  </div>
+</Base>
