@@ -60,6 +60,59 @@ for (const a of getAirports().filter((a) => a.category)) {
   if (!p.description.includes(`¥${e.price}`) || !p.description.includes(e.plan.trafficLabel)) errors.push(`${a.name} 描述价格与套餐不一致`);
 }
 
+// SEO 保护：已有页面的 Title / H1 / Canonical / URL 不得变化（有意修改时用 --update-baseline 更新基线）
+{
+  const BASE = 'scripts/seo-baseline.json';
+  const now: Record<string, { title: string; h1: string[]; canonical: string; noindex: boolean }> = Object.fromEntries(all.map((p) => [p.url, { title: p.title, h1: p.h1, canonical: p.canonical, noindex: p.noindex }]));
+  if (process.argv.includes('--update-baseline') || !fs.existsSync(BASE)) { fs.writeFileSync(BASE, JSON.stringify(now, null, 1)); console.log('SEO 基线已更新'); }
+  else {
+    const base = JSON.parse(fs.readFileSync(BASE, 'utf8')) as typeof now;
+    for (const [url, b] of Object.entries(base)) {
+      const n = now[url];
+      if (!n) { errors.push(`基线页面已消失：${url}`); continue; }
+      if (n.title !== b.title) errors.push(`${url} Title 被改动`);
+      if (JSON.stringify(n.h1) !== JSON.stringify(b.h1)) errors.push(`${url} H1 被改动`);
+      if (n.canonical !== b.canonical) errors.push(`${url} Canonical 被改动`);
+      if (n.noindex !== b.noindex) errors.push(`${url} 索引属性被改动`);
+    }
+    for (const url of Object.keys(base)) if (!base[url].noindex && !set.has(url)) errors.push(`基线页面不在 Sitemap：${url}`);
+  }
+}
+
+// 核实状态一致性：每个页面上同一品牌的同一标签必须与统一数据源一致，详情页表格与标签一致，且是可读取的 HTML 文本
+{
+  const vf = JSON.parse(fs.readFileSync('src/data/verification.json', 'utf8'));
+  const KIND_ITEM: Record<string, string> = { official: 'officialWebsite', price: 'pricing', operation: 'operation', speed: 'speedtest', data: 'brandData' };
+  const labelOf: Record<string, string> = { officialWebsite: '官方网站', pricing: '套餐价格', operation: '品牌运营状态', speedtest: '节点测速资料', brandData: '品牌资料' };
+  let groups = 0;
+  for (const p of all) {
+    for (const m of p.html.matchAll(/data-verify-slug="([^"]+)" data-verify="([^"]+)"/g)) {
+      groups++;
+      const b = vf.brands[m[1]];
+      if (!b) { errors.push(`${p.url} 引用了不存在的品牌核实数据 ${m[1]}`); continue; }
+      for (const pair of m[2].split(';')) {
+        const [k, s] = pair.split(':');
+        if (b.items[KIND_ITEM[k]].state !== s) errors.push(`${p.url} ${m[1]} ${k} 显示 ${s}，数据源为 ${b.items[KIND_ITEM[k]].state}`);
+      }
+    }
+  }
+  const cls = { verified: 'ok', outdated: 'stale', pending: 'todo' } as const;
+  for (const a of getAirports().filter((x) => x.category)) {
+    const p = all.find((x) => x.url === `/airports/${a.slug}/`)!;
+    if (!p.html.includes('资料核实状态')) errors.push(`${a.name} 详情页缺少核实表`);
+    for (const [item, label] of Object.entries(labelOf)) {
+      const row = p.html.match(new RegExp(`<th scope="row">${label}</th><td><span class="v (ok|stale|todo)"`));
+      if (!row || row[1] !== cls[vf.brands[a.slug].items[item].state as keyof typeof cls]) errors.push(`${a.name} 核实表「${label}」与数据源不一致`);
+    }
+    for (const home of ['/airports/', '/compare/airports/']) {
+      const page = all.find((x) => x.url === home)!;
+      if (!page.html.includes(`data-verify-slug="${a.slug}"`)) errors.push(`${home} 缺少 ${a.name} 的核实标签`);
+    }
+    if (!p.html.includes('不代表对未来价格、网络稳定性或服务质量作出永久保证')) errors.push(`${a.name} 详情页缺少核实说明`);
+  }
+  console.log(`核实标签组 ${groups} 个，已与统一数据源比对`);
+}
+
 // 工具逻辑单元测试
 const tests: [string, () => void][] = [
   ['成本：月付', () => assert.equal(cost(20, 'month', 100)!.perGB, 0.2)],

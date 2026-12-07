@@ -18,6 +18,7 @@
     "keywords": "tsx scripts/build-keyword-map.ts",
     "test": "npm run build && npm run validate:links && npm run validate:seo",
     "sync:releases": "tsx scripts/sync-releases.ts",
+    "verify:airports": "tsx scripts/verify-airports.ts",
     "indexnow": "tsx scripts/submit-indexnow.ts"
   },
   "dependencies": {

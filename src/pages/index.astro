@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import VerifyNote from '../components/VerifyNote.astro';
 import AirportCard from '../components/AirportCard.astro';
 import { rankedAirports, CATEGORY, entryPlan, NOTICE_2026_11 } from '../lib/airports';
 import { clients, releaseOf, STATUS, releasesCheckedAt, clientBySlug } from '../data/clients';
@@ -76,6 +77,7 @@ const shot = Object.keys(images);
 
   <div class="section-head"><h2>Clash 兼容机场推荐榜</h2><a href="/airports/">查看全部 {airports.length} 家 →</a></div>
   <p class="meta">按站长指定顺序展示前 9 家，不是测速排名。链接含推广参数。资料更新 {airports[0]?.updatedAt}。</p>
+  <VerifyNote />
   <div class="grid airports">{airports.slice(0, 9).map((a) => <AirportCard airport={a} />)}</div>
 
   <div class="grid g2" style="margin-top:20px">

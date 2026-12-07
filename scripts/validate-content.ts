@@ -1,6 +1,7 @@
 // 校验机场 MD 数据并生成 docs/airport-data-validation.md
 import fs from 'node:fs';
 import { getAirports, readIndex, entryPlan, cfwCompatible, AIRPORT_DIR } from '../src/lib/airports';
+import { derive, overall, ITEM_KEYS, RECENT_DAYS, daysBetween } from '../src/lib/verification-rules';
 
 const airports = getAirports();
 const index = readIndex();
@@ -38,6 +39,35 @@ for (const a of airports) {
   const priceRows = fs.readFileSync(`${AIRPORT_DIR}/${a.file}`, 'utf8').split('\n').filter((l) => /^\s+.+：.*¥\d/.test(l) && /GB|TB|定制/.test(l));
   if (priceRows.length > a.plans.length) errors.push(`${a.name} 有套餐行未解析（原文 ${priceRows.length} / 解析 ${a.plans.length}）`);
   if (a.dataNote) warnings.push(`${a.name}：${a.dataNote}`);
+}
+
+// 核实数据必须与当前 MD 完全同步（核实日期与检测记录不变，只按规则重算）
+{
+  const vf = JSON.parse(fs.readFileSync('src/data/verification.json', 'utf8'));
+  const overrides = JSON.parse(fs.readFileSync('src/data/verification-overrides.json', 'utf8')).overrides;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(vf.checkedAt)) errors.push('verification.json 缺少核实日期，请运行 npm run verify:airports');
+  for (const a of airports.filter((x) => x.category)) {
+    const b = vf.brands?.[a.slug];
+    if (!b) { errors.push(`${a.name} 没有核实数据，请运行 npm run verify:airports`); continue; }
+    const items = derive(a, vf.probes?.[a.slug], vf.checkedAt, overrides);
+    if (JSON.stringify(items) !== JSON.stringify(b.items) || b.verificationStatus !== overall(items))
+      errors.push(`${a.name} 的核实数据与当前资料不同步，请运行 npm run verify:airports -- --recompute`);
+    if (b.verifiedAt !== vf.checkedAt) errors.push(`${a.name} verifiedAt 与整体核实日期不一致`);
+    for (const k of ITEM_KEYS) {
+      const it = b.items[k];
+      if (!it?.source || !/^\d{4}-\d{2}-\d{2}$/.test(it.date)) errors.push(`${a.name}/${k} 缺少来源或日期`);
+      if (it.state === 'verified' && !it.source.trim()) errors.push(`${a.name}/${k} 标为已核实但没有来源`);
+      if (it.date > vf.checkedAt) errors.push(`${a.name}/${k} 的依据日期晚于核实日期`);
+    }
+    // 关键状态必须有对应证据
+    if (b.items.operation.state === 'verified') {
+      const days = daysBetween(b.items.operation.date, vf.checkedAt);
+      if (days < 0 || days > RECENT_DAYS) errors.push(`${a.name} 标为正常运营但证据已超过 ${RECENT_DAYS} 天`);
+      if (!(vf.probes?.[a.slug]?.status < 400)) errors.push(`${a.name} 标为正常运营但入口检测不可访问`);
+    }
+    if (b.items.officialWebsite.state === 'verified' && !(vf.probes?.[a.slug]?.status < 400)) errors.push(`${a.name} 标为官网已核实但入口检测不可访问`);
+    if (b.items.client.state === 'verified' || b.items.thirdParty.state === 'verified') warnings.push(`${a.name} 的客户端/第三方订阅标为已核实，请确认有站长实测记录`);
+  }
 }
 
 const count = (c: 'A' | 'B') => airports.filter((a) => a.category === c).length;

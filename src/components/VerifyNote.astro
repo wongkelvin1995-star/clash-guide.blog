@@ -1,0 +1,9 @@
+---
+import { DISCLAIMER, DISCLOSURE_SHORT, VERIFIED_AT } from '../lib/verification';
+const { legend = false } = Astro.props as { legend?: boolean };
+---
+<div class="note vnote">
+  <p>{DISCLAIMER}</p>
+  <p class="meta">{DISCLOSURE_SHORT}最近一次整体核实：{VERIFIED_AT}。<a href="/about/standards/#verification">核实口径</a></p>
+  {legend && <p class="vlegend"><span class="v ok">已核实</span> 有对应来源 <span class="v stale">待更新</span> 有资料但过期、部分一致或存在出入 <span class="v todo">待核实</span> 证据不足，不做推断</p>}
+</div>

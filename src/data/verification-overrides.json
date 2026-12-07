@@ -1,0 +1,4 @@
+{
+  "_说明": "站长对某一项核实结果的确认。每条需要 slug、item、state、source、date、note。填写后运行 npm run verify:airports -- --recompute。例：{ \"slug\": \"breezenet\", \"item\": \"officialWebsite\", \"state\": \"verified\", \"source\": \"站长确认入口属于该品牌\", \"date\": \"2026-12-08\", \"note\": \"\" }",
+  "overrides": []
+}

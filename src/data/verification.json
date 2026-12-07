@@ -1,0 +1,1992 @@
+{
+  "checkedAt": "2026-12-07",
+  "probes": {
+    "lingdongyun": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://varnexa.lingdongaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "varnexa.lingdongaff.com",
+      "title": "灵动云 线路检测"
+    },
+    "twilight": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://varnexa.twilightaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "varnexa.twilightaff.com",
+      "title": "暮光加速 线路检测"
+    },
+    "breezenet": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://edp01.breezenetaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "edp01.breezenetaff.com",
+      "title": "线路检测"
+    },
+    "flycat": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://flycat1.flycatvipaff.cc/",
+      "status": 200,
+      "redirectHost": "sk99.fei9sjf.xyz",
+      "finalHost": "sk99.fei9sjf.xyz",
+      "title": "线路检测"
+    },
+    "dalaoyun": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://a01vipaff.dalaoyunaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "a01vipaff.dalaoyunaff.com",
+      "title": "大佬云线路检测"
+    },
+    "invisible": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://varnexa.invisibleaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "varnexa.invisibleaff.com",
+      "title": "隐形人Invisible 线路检测"
+    },
+    "laddercloud": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://tiziy01.ladderaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "tiziy01.ladderaff.com",
+      "title": "梯子云 线路检测"
+    },
+    "flyv": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://varnexa.flyvaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "varnexa.flyvaff.com",
+      "title": "FlyV 线路检测",
+      "official": {
+        "url": "https://flyv.site",
+        "status": 200,
+        "title": "飞V官网 - 稳定专线机场推荐，IEPL高速机场 | FlyV"
+      }
+    },
+    "wavenet": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://varnexa.wavenetaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "varnexa.wavenetaff.com",
+      "title": "浪网WaveNet 线路检测"
+    },
+    "worryfree": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://wep01.worryfreeaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "wep01.worryfreeaff.com",
+      "title": "线路检测"
+    },
+    "firefly": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://vip02.fireflyaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "vip02.fireflyaff.com",
+      "title": "线路检测"
+    },
+    "onlyrabbit": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://fast.v2yunvipaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "fast.v2yunvipaff.com",
+      "title": "线路检测"
+    },
+    "civet": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://vip02.civetaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "vip02.civetaff.com",
+      "title": "线路检测"
+    },
+    "quanqiuyun": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://n3oplhjnm.quanqiugttt1.club/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "n3oplhjnm.quanqiugttt1.club",
+      "title": "loading..."
+    },
+    "kuajieyun": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://vip02.kuajieaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "vip02.kuajieaff.com",
+      "title": "线路检测"
+    },
+    "flashleap": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://vip02.flashleapaff.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "vip02.flashleapaff.com",
+      "title": "线路检测"
+    },
+    "sogoyun": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://wzjc.sogoyunaff.cc/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "wzjc.sogoyunaff.cc",
+      "title": "sogo云 线路检测"
+    },
+    "stardream": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://vip05.xdmaffvip.com/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "vip05.xdmaffvip.com",
+      "title": "线路检测"
+    },
+    "lightspeed": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://eszqd.guangzssytt.cyou/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "eszqd.guangzssytt.cyou",
+      "title": "loading..."
+    },
+    "u1s1": {
+      "checkedAt": "2026-12-07",
+      "entryUrl": "https://pkdj7.vipaff.cc/",
+      "status": 200,
+      "redirectHost": "",
+      "finalHost": "pkdj7.vipaff.cc",
+      "title": "线路检测"
+    }
+  },
+  "brands": {
+    "lingdongyun": {
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、站长实测记录",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "入口页面标题与品牌名一致（2026-12-07 检测）",
+          "date": "2026-12-07",
+          "note": "页面标题：灵动云 线路检测"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://varnexa.lingdongaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-11-29）+ 入口可访问",
+          "date": "2026-11-29",
+          "note": "距核实日 8 天，窗口 30 天"
+        },
+        "nodes": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-11-29）",
+          "date": "2026-11-29",
+          "note": "实测图识别 60 个节点，与资料 60 个 一致"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料点名 Mihomo；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 ld888：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料没有写明付款方式"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "Crisp 在线客服、工单、Telegram 公告频道"
+        },
+        "speedtest": {
+          "state": "verified",
+          "source": "站长提供的实测图（2026-11-29）",
+          "date": "2026-11-29",
+          "note": "3 条站长记录，含实测图"
+        }
+      }
+    },
+    "twilight": {
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、站长实测记录",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "入口页面标题与品牌名一致（2026-12-07 检测）",
+          "date": "2026-12-07",
+          "note": "页面标题：暮光加速 线路检测"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://varnexa.twilightaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）+ 入口可访问",
+          "date": "2026-12-02",
+          "note": "距核实日 5 天，窗口 30 天"
+        },
+        "nodes": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "实测图识别 60 个节点，与资料 60 个 一致"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 mm88：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝；微信、USDT 需联系客服"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "工单"
+        },
+        "speedtest": {
+          "state": "verified",
+          "source": "站长提供的实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "1 条站长记录，含实测图"
+        }
+      }
+    },
+    "breezenet": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://edp01.breezenetaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "7 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-07-19",
+          "note": "最近的测试记录为 品牌方资料 2026-07-19，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "品牌方测速 50 个节点，资料为 53 个；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 weifeng90：9 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料没有写明付款方式"
+        },
+        "service": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料没有写明客服渠道"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "flycat": {
+      "verificationStatus": "outdated",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、站长实测记录",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "本站入口检测",
+          "date": "2026-12-07",
+          "note": "入口根地址会跳转到另一域名 sk99.fei9sjf.xyz，无法确认其属于该品牌，待站长确认"
+        },
+        "entryLink": {
+          "state": "outdated",
+          "source": "本站入口检测",
+          "date": "2026-12-07",
+          "note": "可访问，但根地址跳转到 sk99.fei9sjf.xyz"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "7 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）+ 入口可访问",
+          "date": "2026-12-02",
+          "note": "距核实日 5 天，窗口 30 天"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "站长宽带节点实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "实测图识别 19 个节点，资料为 63 个，需核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "站长实测图标注协议（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "仅核实 VLESS；Shadowsocks 仍待核实"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 flycat888：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料没有写明付款方式"
+        },
+        "service": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料没有写明客服渠道"
+        },
+        "speedtest": {
+          "state": "verified",
+          "source": "站长提供的实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "1 条站长记录，含实测图"
+        }
+      }
+    },
+    "dalaoyun": {
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "入口页面标题与品牌名一致（2026-12-07 检测）",
+          "date": "2026-12-07",
+          "note": "页面标题：大佬云线路检测"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://a01vipaff.dalaoyunaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "7 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-09-23",
+          "note": "最近的测试记录为 品牌方资料 2026-09-23，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-09-23）",
+          "date": "2026-09-23",
+          "note": "品牌方测速 60 个节点，与资料一致；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-09-23）",
+          "date": "2026-09-23",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 dly888：7 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "仅支持支付宝"
+        },
+        "service": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料没有写明客服渠道"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-09-23）",
+          "date": "2026-09-23",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "invisible": {
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、站长实测记录",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "入口页面标题与品牌名一致（2026-12-07 检测）",
+          "date": "2026-12-07",
+          "note": "页面标题：隐形人Invisible 线路检测"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://varnexa.invisibleaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）+ 入口可访问",
+          "date": "2026-12-02",
+          "note": "距核实日 5 天，窗口 30 天"
+        },
+        "nodes": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "实测图识别 60 个节点，与资料 60 个 一致"
+        },
+        "protocol": {
+          "state": "verified",
+          "source": "站长实测图标注协议（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "已核实：VLESS"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料只记录了优惠码 yxr888，未写折扣幅度"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "24 小时客服专线"
+        },
+        "speedtest": {
+          "state": "verified",
+          "source": "站长提供的实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "2 条站长记录，含实测图"
+        }
+      }
+    },
+    "laddercloud": {
+      "verificationStatus": "outdated",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、站长实测记录",
+      "items": {
+        "brandData": {
+          "state": "outdated",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料内部存在待确认之处：资料第二部分记录节点为香港 13、日本 10（合计 50 个，2026 年 11 月客户端记录），而 11 月 30 日至 12 月 2 日的节点实测图中可识别香港 20 个、日本 1 个。两份资料的口径不一致，以购买时客户端实际节点列表为准。"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "入口页面标题与品牌名一致（2026-12-07 检测）",
+          "date": "2026-12-07",
+          "note": "页面标题：梯子云 线路检测"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://tiziy01.ladderaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）+ 入口可访问",
+          "date": "2026-12-02",
+          "note": "距核实日 5 天，窗口 30 天"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "站长宽带节点实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "实测图识别 49 个节点，资料为 50 个，且资料内部存在出入，需核对"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料点名 Clash Verge；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料只记录了优惠码 tzy888，未写折扣幅度"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服、工单"
+        },
+        "speedtest": {
+          "state": "verified",
+          "source": "站长提供的实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "1 条站长记录，含实测图"
+        }
+      }
+    },
+    "flyv": {
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、站长实测记录",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "官网页面标题与品牌名一致（2026-12-07 检测）；官网由站长资料提供",
+          "date": "2026-12-07",
+          "note": "官网 flyv.site"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://varnexa.flyvaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致；长周期价格资料仅给出折扣比例，未列具体金额。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）+ 入口可访问",
+          "date": "2026-12-02",
+          "note": "距核实日 5 天，窗口 30 天"
+        },
+        "nodes": {
+          "state": "verified",
+          "source": "站长宽带节点实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "实测图识别 60 个节点，与资料 60 个 一致"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 fly20：8 折（例如入门方案月付折后约 ¥20）；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料没有写明付款方式"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "官网用户中心工单"
+        },
+        "speedtest": {
+          "state": "verified",
+          "source": "站长提供的实测图（2026-12-02）",
+          "date": "2026-12-02",
+          "note": "2 条站长记录，含实测图"
+        }
+      }
+    },
+    "wavenet": {
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、站长实测记录",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "入口页面标题与品牌名一致（2026-12-07 检测）",
+          "date": "2026-12-07",
+          "note": "页面标题：浪网WaveNet 线路检测"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://varnexa.wavenetaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "verified",
+          "source": "站长站长实测（2026-11-10）+ 入口可访问",
+          "date": "2026-11-10",
+          "note": "距核实日 27 天，窗口 30 天"
+        },
+        "nodes": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "只有品牌资料中的节点数量，没有实测记录可核对"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 lw888：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "Telegram 真人客服"
+        },
+        "speedtest": {
+          "state": "verified",
+          "source": "站长提供的实测记录（2026-11-10）",
+          "date": "2026-11-10",
+          "note": "1 条站长记录，原图未在本站展示"
+        }
+      }
+    },
+    "worryfree": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://wep01.worryfreeaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "7 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-07-18",
+          "note": "最近的测试记录为 品牌方资料 2026-07-18，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-18）",
+          "date": "2026-07-18",
+          "note": "品牌方测速 50 个节点，与资料一致；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-07-18）",
+          "date": "2026-07-18",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 wuyou666：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-18）",
+          "date": "2026-07-18",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "firefly": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://vip02.fireflyaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "6 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-07-16",
+          "note": "最近的测试记录为 品牌方资料 2026-07-16，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-16）",
+          "date": "2026-07-16",
+          "note": "品牌方测速 49 个节点，与资料一致；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-07-16）",
+          "date": "2026-07-16",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 firefly：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-16）",
+          "date": "2026-07-16",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "onlyrabbit": {
+      "verificationStatus": "outdated",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "outdated",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料内部存在待确认之处：品牌介绍写「统一使用官方客户端」，设备部分写可在购买后联系客服开通第三方客户端；购买前请向客服确认当前政策。资料记录 65 个节点，2026-05-02 的品牌方测速图为 63 个节点。"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://fast.v2yunvipaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "10 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-05-02",
+          "note": "最近的测试记录为 品牌方资料 2026-05-02，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-05-02）",
+          "date": "2026-05-02",
+          "note": "品牌方测速 63 个节点，资料为 65 个；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-05-02）",
+          "date": "2026-05-02",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 rabbit：9 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-05-02）",
+          "date": "2026-05-02",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "civet": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://vip02.civetaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "4 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-07-19",
+          "note": "最近的测试记录为 品牌方资料 2026-07-19，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "品牌方测速 50 个节点，与资料一致；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 lingmao：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服、工单（增加节点需提交工单）"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "quanqiuyun": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「loading...」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://n3oplhjnm.quanqiugttt1.club/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "pending",
+          "source": "本站入口检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但没有任何测试记录可证明近期运营情况"
+        },
+        "nodes": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "只有品牌资料中的节点数量，没有实测记录可核对"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 qq88：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "工单、Telegram"
+        },
+        "speedtest": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料记录为待观察实测中"
+        }
+      }
+    },
+    "kuajieyun": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://vip02.kuajieaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "5 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-07-19",
+          "note": "最近的测试记录为 品牌方资料 2026-07-19，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "品牌方测速 50 个节点，与资料一致；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 kuajie：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-19）",
+          "date": "2026-07-19",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "flashleap": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://vip02.flashleapaff.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "5 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-07-18",
+          "note": "最近的测试记录为 品牌方资料 2026-07-18，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-18）",
+          "date": "2026-07-18",
+          "note": "品牌方测速 50 个节点，与资料一致；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-07-18）",
+          "date": "2026-07-18",
+          "note": "品牌方测速使用 VLESS，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。按协议需 Mihomo 内核。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 shanyue：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服、工单"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-07-18）",
+          "date": "2026-07-18",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    },
+    "sogoyun": {
+      "verificationStatus": "outdated",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测",
+      "items": {
+        "brandData": {
+          "state": "outdated",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料内部存在待确认之处：品牌介绍写「只能使用自研官方客户端」，设备部分写支持导入 Clash 且订阅链接需联系客服获取；两处表述冲突，购买前务必先向客服确认能否取得订阅链接。"
+        },
+        "officialWebsite": {
+          "state": "verified",
+          "source": "入口页面标题与品牌名一致（2026-12-07 检测）",
+          "date": "2026-12-07",
+          "note": "页面标题：sogo云 线路检测"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://wzjc.sogoyunaff.cc/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "pending",
+          "source": "本站入口检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但没有任何测试记录可证明近期运营情况"
+        },
+        "nodes": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "只有品牌资料中的节点数量，没有实测记录可核对"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料只记录了优惠码 SOGO10000，未写适用范围或限制"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "工单"
+        },
+        "speedtest": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料记录为待观察实测中"
+        }
+      }
+    },
+    "stardream": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://vip05.xdmaffvip.com/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "9 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "pending",
+          "source": "本站入口检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但没有任何测试记录可证明近期运营情况"
+        },
+        "nodes": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "只有品牌资料中的节点数量，没有实测记录可核对"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 nmw888：9 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "在线客服、工单"
+        },
+        "speedtest": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料记录为待观察实测中"
+        }
+      }
+    },
+    "lightspeed": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「loading...」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://eszqd.guangzssytt.cyou/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "7 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "pending",
+          "source": "本站入口检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但没有任何测试记录可证明近期运营情况"
+        },
+        "nodes": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "只有品牌资料中的节点数量，没有实测记录可核对"
+        },
+        "protocol": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "协议仅来自品牌资料，没有实测记录"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料只记录了优惠码 AMM，未写折扣幅度"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "工单、Telegram"
+        },
+        "speedtest": {
+          "state": "pending",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料记录为待观察实测中"
+        }
+      }
+    },
+    "u1s1": {
+      "verificationStatus": "pending",
+      "verifiedAt": "2026-12-07",
+      "verificationSource": "站长提供机场资料、本站官网入口检测、品牌方测速资料",
+      "items": {
+        "brandData": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "品牌定位、套餐、协议、线路、订阅方式与客服资料齐全，且与总目录一致"
+        },
+        "officialWebsite": {
+          "state": "pending",
+          "source": "站长提供入口，本站检测",
+          "date": "2026-12-07",
+          "note": "入口可访问，但页面标题为「线路检测」，未显示品牌名，品牌归属待站长确认"
+        },
+        "entryLink": {
+          "state": "verified",
+          "source": "与总目录一致；本站检测 HTTP 200",
+          "date": "2026-12-07",
+          "note": "检测的是不含推广参数的站点根地址 https://pkdj7.vipaff.cc/"
+        },
+        "pricing": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "6 个套餐价格与资料逐项一致。以结算页为准"
+        },
+        "traffic": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "各标准套餐的流量与价格取自同一行资料"
+        },
+        "operation": {
+          "state": "outdated",
+          "source": "测试资料",
+          "date": "2026-04-04",
+          "note": "最近的测试记录为 品牌方资料 2026-04-04，超出 30 天近期窗口"
+        },
+        "nodes": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-04-04）",
+          "date": "2026-04-04",
+          "note": "品牌方测速 58 个节点，资料为 50+ 个；尚无站长实测图核对"
+        },
+        "protocol": {
+          "state": "outdated",
+          "source": "品牌方测速注明协议（2026-04-04）",
+          "date": "2026-04-04",
+          "note": "品牌方测速使用 Shadowsocks，尚无站长实测图核对"
+        },
+        "client": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "资料仅写可导入 Clash 与 Shadowrocket 等兼容客户端；本站没有做客户端导入实测。原版 Clash for Windows 无明确依据"
+        },
+        "thirdParty": {
+          "state": "pending",
+          "source": "品牌资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "购买套餐后联系客服，即可开通第三方客户端使用。未经站长实际获取订阅验证；订阅格式资料未提供"
+        },
+        "coupon": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "优惠码 U1S1：8 折；适用范围与限制在资料中写明。未在结算页实际验证"
+        },
+        "payment": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "支付宝、微信、USDT"
+        },
+        "service": {
+          "state": "verified",
+          "source": "站长提供机场资料（2026-12-03）",
+          "date": "2026-12-03",
+          "note": "工单"
+        },
+        "speedtest": {
+          "state": "outdated",
+          "source": "品牌方测速（2026-04-04）",
+          "date": "2026-04-04",
+          "note": "只有品牌方提供的测速，没有站长实测，且日期较早"
+        }
+      }
+    }
+  }
+}

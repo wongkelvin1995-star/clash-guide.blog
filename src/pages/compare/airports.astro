@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import VerifyChips from '../../components/VerifyChips.astro';
+import VerifyNote from '../../components/VerifyNote.astro';
 import { rankedAirports, entryPlan, cheapestYearlyPack } from '../../lib/airports';
 const list = rankedAirports();
 const rows = list.flatMap((a) => a.plans.filter((p) => p.kind === 'cycle' && !p.limited && p.prices.month && p.trafficGB).map((p) => ({ a, p, v: p.prices.month! / p.trafficGB! })));
@@ -8,8 +10,9 @@ const low = [...rows].sort((x, y) => x.v - y.v).slice(0, 8);
 <Base title="Clash 机场套餐对比：价格、流量与订阅方式" description="逐家对比机场入门月付、同套餐流量、年付小包、优惠码和订阅获取方式，并列出按月付价计算每 GB 成本较低的套餐。" crumbs={[['对比评测'], ['机场套餐比较']]}>
   <h1>Clash 机场套餐对比</h1>
   <p>同一行的价格与流量来自同一个套餐。按站长推荐顺序排列，需要排序或筛选请用<a href="/airports/">机场筛选器</a>。</p>
-  <div class="table-wrap"><table><thead><tr><th>机场</th><th>分类</th><th>入门月付套餐</th><th>价格 / 流量</th><th>最低年付小包</th><th>协议</th><th>优惠码</th></tr></thead><tbody>
-    {list.map((a) => { const e = entryPlan(a); const y = cheapestYearlyPack(a); return <tr><td><a href={`/airports/${a.slug}/`}>{a.name}</a></td><td><span class={`badge ${a.category!.toLowerCase()}`}>{a.category} 类</span></td><td>{e.plan.name}</td><td>¥{e.price}/月 · {e.plan.trafficLabel}</td><td>{y ? `${y.name} ¥${y.prices.year}/年 · ${y.trafficLabel}` : '无'}</td><td>{a.protocols.join('、')}</td><td>{a.coupon?.code ?? '无'}</td></tr>; })}
+  <VerifyNote legend />
+  <div class="table-wrap"><table><thead><tr><th>机场</th><th>分类</th><th>入门月付套餐</th><th>价格 / 流量</th><th>最低年付小包</th><th>协议</th><th>优惠码</th><th>核实状态</th></tr></thead><tbody>
+    {list.map((a) => { const e = entryPlan(a); const y = cheapestYearlyPack(a); return <tr><td><a href={`/airports/${a.slug}/`}>{a.name}</a></td><td><span class={`badge ${a.category!.toLowerCase()}`}>{a.category} 类</span></td><td>{e.plan.name}</td><td>¥{e.price}/月 · {e.plan.trafficLabel}</td><td>{y ? `${y.name} ¥${y.prices.year}/年 · ${y.trafficLabel}` : '无'}</td><td>{a.protocols.join('、')}</td><td>{a.coupon?.code ?? '无'}</td><td><VerifyChips slug={a.slug} kinds={['price', 'operation']} /></td></tr>; })}
   </tbody></table></div>
   <h2>单位流量成本较低的月付套餐</h2>
   <p class="meta">计算方式：月付价 ÷ 每月流量，未计优惠码。只反映价格，不反映质量。</p>

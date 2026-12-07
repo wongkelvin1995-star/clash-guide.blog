@@ -1,0 +1,778 @@
+{
+ "/404.html": {
+  "title": "页面不存在（404） - Clash Guide",
+  "h1": [
+   "页面不存在"
+  ],
+  "canonical": "",
+  "noindex": true
+ },
+ "/about/contact/": {
+  "title": "联系与资料纠错 - Clash Guide",
+  "h1": [
+   "联系与资料纠错"
+  ],
+  "canonical": "https://clash-guide.blog/about/contact/",
+  "noindex": false
+ },
+ "/about/disclosure/": {
+  "title": "推广合作披露 - Clash Guide",
+  "h1": [
+   "推广合作披露"
+  ],
+  "canonical": "https://clash-guide.blog/about/disclosure/",
+  "noindex": false
+ },
+ "/about/editorial/": {
+  "title": "资料来源与内容编辑原则 - Clash Guide",
+  "h1": [
+   "资料来源与内容编辑原则"
+  ],
+  "canonical": "https://clash-guide.blog/about/editorial/",
+  "noindex": false
+ },
+ "/about/": {
+  "title": "关于 Clash 指南 - Clash Guide",
+  "h1": [
+   "关于 Clash 指南"
+  ],
+  "canonical": "https://clash-guide.blog/about/",
+  "noindex": false
+ },
+ "/about/privacy/": {
+  "title": "隐私政策 - Clash Guide",
+  "h1": [
+   "隐私政策"
+  ],
+  "canonical": "https://clash-guide.blog/about/privacy/",
+  "noindex": false
+ },
+ "/about/standards/": {
+  "title": "机场收录标准与 A/B 分类解释 - Clash Guide",
+  "h1": [
+   "机场收录标准与 A/B 分类"
+  ],
+  "canonical": "https://clash-guide.blog/about/standards/",
+  "noindex": false
+ },
+ "/airports/breezenet/": {
+  "title": "微风网络 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "微风网络 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/breezenet/",
+  "noindex": false
+ },
+ "/airports/category-a/": {
+  "title": "A 类机场：购买后联系客服型 - Clash Guide",
+  "h1": [
+   "A 类机场：购买后联系客服型"
+  ],
+  "canonical": "https://clash-guide.blog/airports/category-a/",
+  "noindex": false
+ },
+ "/airports/category-b/": {
+  "title": "B 类机场：联系客服获取订阅链接型 - Clash Guide",
+  "h1": [
+   "B 类机场：联系客服获取订阅链接型"
+  ],
+  "canonical": "https://clash-guide.blog/airports/category-b/",
+  "noindex": false
+ },
+ "/airports/cfw-compatible/": {
+  "title": "支持原版 Clash for Windows 的机场核实 - Clash Guide",
+  "h1": [
+   "哪些机场支持原版 Clash for Windows？"
+  ],
+  "canonical": "https://clash-guide.blog/airports/cfw-compatible/",
+  "noindex": false
+ },
+ "/airports/civet/": {
+  "title": "灵猫网络 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "灵猫网络 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/civet/",
+  "noindex": false
+ },
+ "/airports/dalaoyun/": {
+  "title": "大佬云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "大佬云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/dalaoyun/",
+  "noindex": false
+ },
+ "/airports/firefly/": {
+  "title": "Firefly Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "Firefly Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/firefly/",
+  "noindex": false
+ },
+ "/airports/flashleap/": {
+  "title": "闪跃 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "闪跃 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/flashleap/",
+  "noindex": false
+ },
+ "/airports/flycat/": {
+  "title": "飞猫云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "飞猫云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/flycat/",
+  "noindex": false
+ },
+ "/airports/flyv/": {
+  "title": "飞V Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "飞V Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/flyv/",
+  "noindex": false
+ },
+ "/airports/": {
+  "title": "Clash 机场推荐：A/B 分类与套餐筛选 - Clash Guide",
+  "h1": [
+   "Clash 机场推荐与筛选"
+  ],
+  "canonical": "https://clash-guide.blog/airports/",
+  "noindex": false
+ },
+ "/airports/invisible/": {
+  "title": "隐形人 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "隐形人 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/invisible/",
+  "noindex": false
+ },
+ "/airports/kuajieyun/": {
+  "title": "跨界云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "跨界云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/kuajieyun/",
+  "noindex": false
+ },
+ "/airports/laddercloud/": {
+  "title": "梯子云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "梯子云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/laddercloud/",
+  "noindex": false
+ },
+ "/airports/lightspeed/": {
+  "title": "光速云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "光速云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/lightspeed/",
+  "noindex": false
+ },
+ "/airports/lingdongyun/": {
+  "title": "灵动云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "灵动云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/lingdongyun/",
+  "noindex": false
+ },
+ "/airports/onlyrabbit/": {
+  "title": "唯兔云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "唯兔云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/onlyrabbit/",
+  "noindex": false
+ },
+ "/airports/quanqiuyun/": {
+  "title": "全球云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "全球云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/quanqiuyun/",
+  "noindex": false
+ },
+ "/airports/sogoyun/": {
+  "title": "Sogo云 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "Sogo云 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/sogoyun/",
+  "noindex": false
+ },
+ "/airports/stardream/": {
+  "title": "星岛梦 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "星岛梦 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/stardream/",
+  "noindex": false
+ },
+ "/airports/twilight/": {
+  "title": "暮光加速 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "暮光加速 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/twilight/",
+  "noindex": false
+ },
+ "/airports/u1s1/": {
+  "title": "U1S1（有一说一） Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "U1S1（有一说一） Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/u1s1/",
+  "noindex": false
+ },
+ "/airports/wavenet/": {
+  "title": "浪网 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "浪网 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/wavenet/",
+  "noindex": false
+ },
+ "/airports/worryfree/": {
+  "title": "无忧连接 Clash 兼容性、套餐与订阅条件 - Clash Guide",
+  "h1": [
+   "无忧连接 Clash 兼容性档案"
+  ],
+  "canonical": "https://clash-guide.blog/airports/worryfree/",
+  "noindex": false
+ },
+ "/clients/clash-core/": {
+  "title": "Clash 原版核心：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "Clash 原版核心：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clash-core/",
+  "noindex": false
+ },
+ "/clients/clash-for-android/": {
+  "title": "Clash for Android（历史版本）：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "Clash for Android（历史版本）：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clash-for-android/",
+  "noindex": false
+ },
+ "/clients/clash-for-windows/": {
+  "title": "Clash for Windows 历史版本与维护档案 - Clash Guide",
+  "h1": [
+   "Clash for Windows 历史版本与维护档案"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clash-for-windows/",
+  "noindex": false
+ },
+ "/clients/clash-meta-for-android/": {
+  "title": "Clash Meta for Android：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "Clash Meta for Android：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clash-meta-for-android/",
+  "noindex": false
+ },
+ "/clients/clash-party/": {
+  "title": "Clash Party（原 Mihomo Party）：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "Clash Party（原 Mihomo Party）：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clash-party/",
+  "noindex": false
+ },
+ "/clients/clash-verge/": {
+  "title": "Clash Verge（历史版本）：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "Clash Verge（历史版本）：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clash-verge/",
+  "noindex": false
+ },
+ "/clients/clash-verge-rev/": {
+  "title": "Clash Verge Rev：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "Clash Verge Rev：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clash-verge-rev/",
+  "noindex": false
+ },
+ "/clients/clashx/": {
+  "title": "ClashX（历史版本）：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "ClashX（历史版本）：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clashx/",
+  "noindex": false
+ },
+ "/clients/clashx-meta/": {
+  "title": "ClashX Meta：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "ClashX Meta：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/clashx-meta/",
+  "noindex": false
+ },
+ "/clients/flclash/": {
+  "title": "FlClash：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "FlClash：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/flclash/",
+  "noindex": false
+ },
+ "/clients/": {
+  "title": "Clash 客户端资源库 - Clash Guide",
+  "h1": [
+   "Clash 客户端资源库"
+  ],
+  "canonical": "https://clash-guide.blog/clients/",
+  "noindex": false
+ },
+ "/clients/mihomo/": {
+  "title": "Mihomo 核心：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "Mihomo 核心：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/mihomo/",
+  "noindex": false
+ },
+ "/clients/openclash/": {
+  "title": "OpenClash：版本、平台与安装说明 - Clash Guide",
+  "h1": [
+   "OpenClash：版本、平台与安装说明"
+  ],
+  "canonical": "https://clash-guide.blog/clients/openclash/",
+  "noindex": false
+ },
+ "/compare/airports/": {
+  "title": "Clash 机场套餐对比：价格、流量与订阅方式 - Clash Guide",
+  "h1": [
+   "Clash 机场套餐对比"
+  ],
+  "canonical": "https://clash-guide.blog/compare/airports/",
+  "noindex": false
+ },
+ "/compare/clients/": {
+  "title": "Clash 客户端对比：平台、内核与维护状态 - Clash Guide",
+  "h1": [
+   "Clash 客户端对比"
+  ],
+  "canonical": "https://clash-guide.blog/compare/clients/",
+  "noindex": false
+ },
+ "/download/android/": {
+  "title": "Clash 安卓下载指南 - Clash Guide",
+  "h1": [
+   "Clash 安卓下载指南"
+  ],
+  "canonical": "https://clash-guide.blog/download/android/",
+  "noindex": false
+ },
+ "/download/": {
+  "title": "Clash 下载指南：各系统客户端与官方来源 - Clash Guide",
+  "h1": [
+   "Clash 下载指南"
+  ],
+  "canonical": "https://clash-guide.blog/download/",
+  "noindex": false
+ },
+ "/download/linux/": {
+  "title": "Clash Linux 下载指南 - Clash Guide",
+  "h1": [
+   "Clash Linux 下载指南"
+  ],
+  "canonical": "https://clash-guide.blog/download/linux/",
+  "noindex": false
+ },
+ "/download/macos/": {
+  "title": "Clash macOS 下载指南 - Clash Guide",
+  "h1": [
+   "Clash macOS 下载指南"
+  ],
+  "canonical": "https://clash-guide.blog/download/macos/",
+  "noindex": false
+ },
+ "/download/windows/": {
+  "title": "Clash Windows 下载与安装指南 - Clash Guide",
+  "h1": [
+   "Clash Windows 下载与安装指南"
+  ],
+  "canonical": "https://clash-guide.blog/download/windows/",
+  "noindex": false
+ },
+ "/faq/": {
+  "title": "Clash 常见问题 FAQ - Clash Guide",
+  "h1": [
+   "Clash 常见问题"
+  ],
+  "canonical": "https://clash-guide.blog/faq/",
+  "noindex": false
+ },
+ "/": {
+  "title": "Clash for Windows 下载与使用教程｜Clash 兼容机场推荐 - Clash Guide",
+  "h1": [
+   "Clash for Windows 完整指南"
+  ],
+  "canonical": "https://clash-guide.blog/",
+  "noindex": false
+ },
+ "/lab/": {
+  "title": "Clash 节点与客户端测试实验室 - Clash Guide",
+  "h1": [
+   "节点与客户端测试实验室"
+  ],
+  "canonical": "https://clash-guide.blog/lab/",
+  "noindex": false
+ },
+ "/releases/": {
+  "title": "Clash 客户端版本更新观测 - Clash Guide",
+  "h1": [
+   "Clash 客户端版本更新观测"
+  ],
+  "canonical": "https://clash-guide.blog/releases/",
+  "noindex": false
+ },
+ "/search/": {
+  "title": "全站搜索 - Clash Guide",
+  "h1": [
+   "全站搜索"
+  ],
+  "canonical": "",
+  "noindex": true
+ },
+ "/security/cfw-chinese-resources-sources/": {
+  "title": "Clash for Windows 中文资源与可信下载来源辨认 - Clash Guide",
+  "h1": [
+   "Clash for Windows 中文资源与可信下载来源辨认"
+  ],
+  "canonical": "https://clash-guide.blog/security/cfw-chinese-resources-sources/",
+  "noindex": false
+ },
+ "/security/cfw-old-versions-safety/": {
+  "title": "Clash for Windows 历史版本与安全注意事项 - Clash Guide",
+  "h1": [
+   "Clash for Windows 历史版本与安全注意事项"
+  ],
+  "canonical": "https://clash-guide.blog/security/cfw-old-versions-safety/",
+  "noindex": false
+ },
+ "/security/": {
+  "title": "Clash 下载安全中心 - Clash Guide",
+  "h1": [
+   "Clash 下载安全中心"
+  ],
+  "canonical": "https://clash-guide.blog/security/",
+  "noindex": false
+ },
+ "/security/protect-subscription-link/": {
+  "title": "如何保护私人 Clash 订阅链接 - Clash Guide",
+  "h1": [
+   "如何保护私人 Clash 订阅链接"
+  ],
+  "canonical": "https://clash-guide.blog/security/protect-subscription-link/",
+  "noindex": false
+ },
+ "/security/sha256-verification/": {
+  "title": "如何核对安装包的 SHA-256 校验值 - Clash Guide",
+  "h1": [
+   "如何核对安装包的 SHA-256 校验值"
+  ],
+  "canonical": "https://clash-guide.blog/security/sha256-verification/",
+  "noindex": false
+ },
+ "/security/unknown-installer-risk/": {
+  "title": "为什么别随意下载来路不明的 Clash 安装包 - Clash Guide",
+  "h1": [
+   "为什么别随意下载来路不明的 Clash 安装包"
+  ],
+  "canonical": "https://clash-guide.blog/security/unknown-installer-risk/",
+  "noindex": false
+ },
+ "/security/verify-github-project/": {
+  "title": "如何辨别真实的 Clash GitHub 项目地址 - Clash Guide",
+  "h1": [
+   "如何辨别真实的 Clash GitHub 项目地址"
+  ],
+  "canonical": "https://clash-guide.blog/security/verify-github-project/",
+  "noindex": false
+ },
+ "/subscription/": {
+  "title": "Clash 订阅获取指南：开通方式与兼容性 - Clash Guide",
+  "h1": [
+   "Clash 订阅获取指南"
+  ],
+  "canonical": "https://clash-guide.blog/subscription/",
+  "noindex": false
+ },
+ "/tools/airport-match/": {
+  "title": "Clash 机场智能匹配工具 - Clash Guide",
+  "h1": [
+   "Clash 机场智能匹配"
+  ],
+  "canonical": "https://clash-guide.blog/tools/airport-match/",
+  "noindex": false
+ },
+ "/tools/client-picker/": {
+  "title": "Clash 客户端选择器 - Clash Guide",
+  "h1": [
+   "Clash 客户端选择器"
+  ],
+  "canonical": "https://clash-guide.blog/tools/client-picker/",
+  "noindex": false
+ },
+ "/tools/cost-calculator/": {
+  "title": "机场套餐成本计算器 - Clash Guide",
+  "h1": [
+   "机场套餐成本计算器"
+  ],
+  "canonical": "https://clash-guide.blog/tools/cost-calculator/",
+  "noindex": false
+ },
+ "/tools/": {
+  "title": "Clash 实用工具箱 - Clash Guide",
+  "h1": [
+   "Clash 实用工具箱"
+  ],
+  "canonical": "https://clash-guide.blog/tools/",
+  "noindex": false
+ },
+ "/tools/sha256/": {
+  "title": "安装包 SHA-256 本地校验工具 - Clash Guide",
+  "h1": [
+   "安装包 SHA-256 校验工具"
+  ],
+  "canonical": "https://clash-guide.blog/tools/sha256/",
+  "noindex": false
+ },
+ "/tools/subscription-lookup/": {
+  "title": "机场订阅获取方式查询 - Clash Guide",
+  "h1": [
+   "订阅获取方式查询"
+  ],
+  "canonical": "https://clash-guide.blog/tools/subscription-lookup/",
+  "noindex": false
+ },
+ "/tools/yaml-check/": {
+  "title": "Clash YAML 格式检查工具 - Clash Guide",
+  "h1": [
+   "YAML 格式检查工具"
+  ],
+  "canonical": "https://clash-guide.blog/tools/yaml-check/",
+  "noindex": false
+ },
+ "/tutorials/after-cfw-discontinued/": {
+  "title": "Clash for Windows 停止维护后应该如何选择客户端 - Clash Guide",
+  "h1": [
+   "Clash for Windows 停止维护后应该如何选择客户端"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/after-cfw-discontinued/",
+  "noindex": false
+ },
+ "/tutorials/airport-category-a-vs-b/": {
+  "title": "A 类机场和 B 类机场有什么区别 - Clash Guide",
+  "h1": [
+   "A 类机场和 B 类机场有什么区别"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/airport-category-a-vs-b/",
+  "noindex": false
+ },
+ "/tutorials/airport-cfw-support-check/": {
+  "title": "如何判断机场是否支持 Clash for Windows - Clash Guide",
+  "h1": [
+   "如何判断机场是否支持 Clash for Windows"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/airport-cfw-support-check/",
+  "noindex": false
+ },
+ "/tutorials/android-clash-clients/": {
+  "title": "Android Clash 系客户端选择指南 - Clash Guide",
+  "h1": [
+   "Android Clash 系客户端选择指南"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/android-clash-clients/",
+  "noindex": false
+ },
+ "/tutorials/before-buying-subscription-conditions/": {
+  "title": "购买 Clash 机场前应确认的订阅条件 - Clash Guide",
+  "h1": [
+   "购买 Clash 机场前应确认的订阅条件"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/before-buying-subscription-conditions/",
+  "noindex": false
+ },
+ "/tutorials/before-download-checklist/": {
+  "title": "Clash 客户端下载前需要确认哪些信息 - Clash Guide",
+  "h1": [
+   "Clash 客户端下载前需要确认哪些信息"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/before-download-checklist/",
+  "noindex": false
+ },
+ "/tutorials/cfw-vs-clash-verge-rev/": {
+  "title": "Clash for Windows 与 Clash Verge Rev 有什么区别 - Clash Guide",
+  "h1": [
+   "Clash for Windows 与 Clash Verge Rev 有什么区别"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/cfw-vs-clash-verge-rev/",
+  "noindex": false
+ },
+ "/tutorials/choose-airport-by-budget/": {
+  "title": "按预算与流量选择 Clash 兼容机场 - Clash Guide",
+  "h1": [
+   "按预算与流量选择 Clash 兼容机场"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/choose-airport-by-budget/",
+  "noindex": false
+ },
+ "/tutorials/clash-verge-rev-vs-flclash/": {
+  "title": "Clash Verge Rev 与 FlClash 功能比较 - Clash Guide",
+  "h1": [
+   "Clash Verge Rev 与 FlClash 功能比较"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/clash-verge-rev-vs-flclash/",
+  "noindex": false
+ },
+ "/tutorials/": {
+  "title": "Clash 使用教程：新手、安装与订阅 - Clash Guide",
+  "h1": [
+   "Clash 使用教程"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/",
+  "noindex": false
+ },
+ "/tutorials/long-term-maintenance/": {
+  "title": "Clash 客户端长期使用与软件维护指南 - Clash Guide",
+  "h1": [
+   "Clash 客户端长期使用与软件维护指南"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/long-term-maintenance/",
+  "noindex": false
+ },
+ "/tutorials/macos-intel-vs-apple-silicon/": {
+  "title": "macOS Intel 与 Apple 芯片客户端选择指南 - Clash Guide",
+  "h1": [
+   "macOS Intel 与 Apple 芯片客户端选择指南"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/macos-intel-vs-apple-silicon/",
+  "noindex": false
+ },
+ "/tutorials/read-latency-test/": {
+  "title": "如何正确阅读机场节点延迟测试结果 - Clash Guide",
+  "h1": [
+   "如何正确阅读机场节点延迟测试结果"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/read-latency-test/",
+  "noindex": false
+ },
+ "/tutorials/what-is-clash-airport/": {
+  "title": "什么是支持 Clash 的机场 - Clash Guide",
+  "h1": [
+   "什么是支持 Clash 的机场"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/what-is-clash-airport/",
+  "noindex": false
+ },
+ "/tutorials/what-is-clash-for-windows/": {
+  "title": "Clash for Windows 是什么？完整中文认识指南 - Clash Guide",
+  "h1": [
+   "Clash for Windows 是什么？完整中文认识指南"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/what-is-clash-for-windows/",
+  "noindex": false
+ },
+ "/tutorials/why-subscription-via-support/": {
+  "title": "为什么部分机场要找客服获取订阅链接 - Clash Guide",
+  "h1": [
+   "为什么部分机场要找客服获取订阅链接"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/why-subscription-via-support/",
+  "noindex": false
+ },
+ "/tutorials/windows-11-clash-client/": {
+  "title": "Windows 11 用户应该如何选择 Clash 客户端 - Clash Guide",
+  "h1": [
+   "Windows 11 用户应该如何选择 Clash 客户端"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/windows-11-clash-client/",
+  "noindex": false
+ },
+ "/tutorials/windows-x64-vs-arm64/": {
+  "title": "Windows x64 与 ARM64 客户端有什么区别 - Clash Guide",
+  "h1": [
+   "Windows x64 与 ARM64 客户端有什么区别"
+  ],
+  "canonical": "https://clash-guide.blog/tutorials/windows-x64-vs-arm64/",
+  "noindex": false
+ },
+ "/wiki/anytls-compatibility/": {
+  "title": "AnyTLS 协议与现代客户端兼容性 - Clash Guide",
+  "h1": [
+   "AnyTLS 协议与现代客户端兼容性"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/anytls-compatibility/",
+  "noindex": false
+ },
+ "/wiki/clash-and-mihomo-history/": {
+  "title": "Clash 与 Mihomo 的技术关系 - Clash Guide",
+  "h1": [
+   "Clash 与 Mihomo 的技术关系"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/clash-and-mihomo-history/",
+  "noindex": false
+ },
+ "/wiki/dns-latency-quality/": {
+  "title": "DNS、延迟与网络连接质量的关系 - Clash Guide",
+  "h1": [
+   "DNS、延迟与网络连接质量的关系"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/dns-latency-quality/",
+  "noindex": false
+ },
+ "/wiki/": {
+  "title": "Clash 技术百科：Mihomo、协议与 YAML - Clash Guide",
+  "h1": [
+   "Clash 技术百科"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/",
+  "noindex": false
+ },
+ "/wiki/mihomo-vs-gui-client/": {
+  "title": "Mihomo 核心与 Clash GUI 客户端有什么区别 - Clash Guide",
+  "h1": [
+   "Mihomo 核心与 Clash GUI 客户端有什么区别"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/mihomo-vs-gui-client/",
+  "noindex": false
+ },
+ "/wiki/shadowsocks-compatibility/": {
+  "title": "Shadowsocks 协议与客户端兼容性 - Clash Guide",
+  "h1": [
+   "Shadowsocks 协议与客户端兼容性"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/shadowsocks-compatibility/",
+  "noindex": false
+ },
+ "/wiki/system-proxy-vs-tun/": {
+  "title": "系统代理与 TUN 模式的基础概念 - Clash Guide",
+  "h1": [
+   "系统代理与 TUN 模式的基础概念"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/system-proxy-vs-tun/",
+  "noindex": false
+ },
+ "/wiki/yaml-config-basics/": {
+  "title": "Clash YAML 配置文件基础知识 - Clash Guide",
+  "h1": [
+   "Clash YAML 配置文件基础知识"
+  ],
+  "canonical": "https://clash-guide.blog/wiki/yaml-config-basics/",
+  "noindex": false
+ }
+}

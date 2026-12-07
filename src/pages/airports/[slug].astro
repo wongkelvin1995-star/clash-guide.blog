@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PlanTable from '../../components/PlanTable.astro';
+import VerifyChips from '../../components/VerifyChips.astro';
+import VerifyTable from '../../components/VerifyTable.astro';
 import { rankedAirports, CATEGORY, entryPlan, protocolNote, cfwCompatible, needsMihomo, cheapestYearlyPack, NOTICE_2026_11, type Airport } from '../../lib/airports';
 import images from '../../data/speedtest-images.json';
 
@@ -33,6 +35,7 @@ const NAMES: Record<string, string> = { 'clash-verge-rev': 'Clash Verge Rev', 'c
         <div><h1 style="margin:0">{a.name} Clash 兼容性档案</h1><div class="meta">{a.englishName} · 站长推荐顺序第 {a.order} · 资料更新 {a.updatedAt}</div></div>
       </div>
       <p style="margin-top:12px"><span class={`badge ${a.category!.toLowerCase()}`}>{cat.label} · {cat.short}</span> {a.coupon && <span class="badge warn">优惠码 {a.coupon.code}</span>}</p>
+      <VerifyChips slug={a.slug} kinds={['data', 'official', 'price', 'operation', 'speed']} date />
       <p>{a.positioning}</p>
       <div class="hero-actions" style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href={a.registrationUrl} target="_blank" rel="sponsored nofollow noopener">进入官网注册（推广链接）</a>
@@ -57,6 +60,7 @@ const NAMES: Record<string, string> = { 'clash-verge-rev': 'Clash Verge Rev', 'c
       <p>可优先考虑的现役客户端：{clientList.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/clients/${s}/`}>{NAMES[s]}</a></Fragment>)}。这是按协议给出的内核层面建议，不代表本站已逐一连接验证。</p>
 
       <h2>套餐价格与流量</h2>
+      <p><VerifyChips slug={a.slug} kinds={['price']} /> <span class="meta">价格与流量依据站长提供的资料，付款以官网结算页为准。</span></p>
       <PlanTable plans={a.plans} />
       {bestPerGb && <p>按月付价计算，周期套餐中单位流量成本最低的是「{bestPerGb.p.name}」，约 ¥{bestPerGb.v.toFixed(3)}/GB（¥{bestPerGb.p.prices.month} ÷ {bestPerGb.p.trafficGB} GB）。用不完的流量会抬高实际成本。</p>}
       {a.planNotes.length > 0 && <ul>{a.planNotes.map((n) => <li>{n}</li>)}</ul>}
@@ -89,6 +93,8 @@ const NAMES: Record<string, string> = { 'clash-verge-rev': 'Clash Verge Rev', 'c
         </figure>
       )}
       {a.speedtests.length ? a.speedtests.map((s) => <Fragment><h3>{s.title}</h3><ul>{s.lines.map((l) => <li>{l}</li>)}</ul></Fragment>) : <p>资料记录为「待观察实测中」，暂无测试数据。</p>}
+
+      <VerifyTable slug={a.slug} name={a.name} />
 
       <h2>优势与限制</h2>
       <p><strong>资料列出的优势：</strong>{a.strengths || '未单列'}</p>

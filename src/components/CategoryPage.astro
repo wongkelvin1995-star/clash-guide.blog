@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import VerifyNote from './VerifyNote.astro';
 import AirportCard from './AirportCard.astro';
 import { rankedAirports, CATEGORY, entryPlan, NOTICE_2026_11 } from '../lib/airports';
 const { cat } = Astro.props as { cat: 'A' | 'B' };
@@ -23,6 +24,7 @@ const copy = cat === 'A'
     <section class="card"><h2>付款前问客服</h2><ul>{copy.ask.map((s) => <li>{s}</li>)}</ul></section>
   </div>
   <div class="note warn"><p>{NOTICE_2026_11}</p></div>
+  <VerifyNote />
   <h2>{c.label}目录</h2>
   <div class="grid airports">{list.map((a) => <AirportCard airport={a} />)}</div>
   <p style="margin-top:20px"><a href={cat === 'A' ? '/airports/category-b/' : '/airports/category-a/'}>查看另一分类</a> · <a href="/airports/">按条件筛选全部机场</a> · <a href="/tutorials/airport-category-a-vs-b/">两类的区别</a></p>

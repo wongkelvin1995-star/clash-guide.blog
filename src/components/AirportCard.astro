@@ -1,4 +1,5 @@
 ---
+import VerifyChips from './VerifyChips.astro';
 import { CATEGORY, entryPlan, cfwCompatible, needsMihomo, type Airport } from '../lib/airports';
 
 const { airport: a } = Astro.props as { airport: Airport };
@@ -25,6 +26,7 @@ const compat = [cfwCompatible(a) && 'cfw', a.namedClients.includes('Clash Verge'
     <span class="rank">推荐 {a.order}</span>
   </header>
   <div>{cat && <span class={`badge ${a.category!.toLowerCase()}`}>{cat.label} · {cat.short}</span>}</div>
+  <VerifyChips slug={a.slug} date />
   <p class="desc">{a.description}</p>
   <div class="price-box">
     <span>最低{e.unit}套餐「{e.plan.name}」</span><br />
