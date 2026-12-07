@@ -9,12 +9,13 @@ const yes = list.filter(cfwCompatible);
   <div class="note warn"><p><strong>结论：{yes.length ? `目前有 ${yes.length} 家资料明确写明支持。` : `目前 ${list.length} 家机场资料中，没有任何一家明确写明支持原版 Clash for Windows，本页兼容名单为空。`}</strong> 本站不会把「可导入 Clash」或「支持 Mihomo」推定为原版 CFW 兼容。</p></div>
   {yes.length > 0 && <ul>{yes.map((a) => <li><a href={`/airports/${a.slug}/`}>{a.name}</a></li>)}</ul>}
   <h2>判定标准</h2>
-  <ul><li>资料原文明确提到 Clash for Windows 可用，才计入兼容名单。</li><li>协议超出原版内核范围的节点，可以确定无法在原版 CFW 使用。</li><li>协议属于原版支持类型时，仍需加密方式与订阅格式信息，缺少则记为未核实。</li></ul>
+  <ul><li>资料原文明确提到 Clash for Windows 可用，才计入兼容名单。</li><li>协议超出原版内核范围的节点，可以确定无法在原版 CFW 使用。</li><li>协议属于原版支持类型时标为「协议类型支持」，订阅格式和加密方式仍需向客服确认。</li></ul>
   <h2>按协议的逐家判断</h2>
   <p class="meta">以下为依据资料所列协议做的内核层面判断，不是连接测试。</p>
   <div class="table-wrap"><table><thead><tr><th>机场</th><th>资料协议</th><th>协议层面判断</th><th>原版 CFW</th></tr></thead><tbody>
-    {list.map((a) => <tr><td><a href={`/airports/${a.slug}/`}>{a.name}</a></td><td>{a.protocols.join('、')}</td><td>{protocolNote(a)}</td><td><span class={`badge ${needsMihomo(a) ? 'risk' : 'warn'}`}>{needsMihomo(a) ? '按协议不适用' : '未核实'}</span></td></tr>)}
+    {list.map((a) => <tr><td><a href={`/airports/${a.slug}/`}>{a.name}</a></td><td>{a.protocols.join('、')}</td><td>{protocolNote(a)}</td><td><span class={`badge ${needsMihomo(a) ? 'risk' : 'b'}`}>{needsMihomo(a) ? '按协议不适用' : '协议类型支持'}</span></td></tr>)}
   </tbody></table></div>
+  <p class="meta">注：「协议类型支持」指资料所列协议中有原版内核支持的类型，<strong>订阅格式和加密方式请向客服确认</strong>；它不代表该机场已确认兼容原版 Clash for Windows。</p>
   <h2>如果你仍想使用旧版 CFW</h2>
   <p>先向客服确认能否提供只含原版内核支持协议与加密方式的订阅，并要求书面答复。更稳妥的做法是改用仍在维护的客户端，见<a href="/tutorials/after-cfw-discontinued/">停止维护后的选择</a>和<a href="/tutorials/airport-cfw-support-check/">兼容性判断方法</a>。</p>
 </Base>

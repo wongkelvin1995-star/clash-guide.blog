@@ -10,7 +10,7 @@ const schema = [{ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Q
   {groups.map((g, i) => (
     <section>
       <h2 id={`g${i}`} style="margin-top:24px;scroll-margin-top:80px">{g}</h2>
-      {faqs.filter((f) => f.group === g).map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}{f.link && <Fragment> <a href={f.link[0]}>{f.link[1]} →</a></Fragment>}</p></details>)}
+      {faqs.filter((f) => f.group === g).map((f) => <details class="faq" open><summary>{f.q}</summary><p>{f.a}{f.link && <Fragment> <a href={f.link[0]}>{f.link[1]} →</a></Fragment>}</p></details>)}
     </section>
   ))}
 </Base>

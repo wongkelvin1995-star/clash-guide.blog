@@ -323,8 +323,8 @@ export function protocolNote(a: Airport) {
   if (!legacy.length)
     return `资料列出的协议为 ${modern.join('、')}，原版 Clash 内核不支持，需要 Mihomo 内核客户端。`;
   if (modern.length)
-    return `资料列出 ${a.protocols.join('、')}：其中 ${modern.join('、')} 节点需要 Mihomo 内核；${legacy.join('、')} 的加密方式与订阅格式未核实。`;
-  return `资料列出的协议为 ${legacy.join('、')}，属于原版内核支持的协议类型，但加密方式与订阅格式未核实，不能据此认定兼容原版 CFW。`;
+    return `资料列出 ${a.protocols.join('、')}：其中 ${modern.join('、')} 节点需要 Mihomo 内核；${legacy.join('、')} 属于原版内核支持的协议类型，订阅格式和加密方式请向客服确认。`;
+  return `资料列出的协议为 ${legacy.join('、')}，属于原版内核支持的协议类型，订阅格式和加密方式请向客服确认。`;
 }
 export const needsMihomo = (a: Airport) => a.protocols.every((p) => !CFW_CORE.includes(p));
 export const cfwCompatible = (a: Airport) => a.namedClients.includes('Clash for Windows');
