@@ -42,16 +42,16 @@ export function getVerification(slug: string): Verification {
 
 export const VERIFIED_AT: string = data.checkedAt;
 
-export const STATE_TEXT: Record<State, string> = { verified: '已核实', outdated: '待更新', pending: '待核实' };
+export const STATE_TEXT: Record<State, string> = { verified: '已核实', recorded: '已记录', outdated: '待更新', pending: '待核实' };
 
 /** 卡片 / 表格上的紧凑标签：文案与状态在此集中定义 */
 export type ChipKind = 'official' | 'price' | 'operation' | 'speed' | 'data';
 const TEXT: Record<ChipKind, Record<State, string>> = {
-  official: { verified: '官网已核实', outdated: '官网待更新', pending: '官网待核实' },
-  price: { verified: '价格已核实', outdated: '价格待更新', pending: '价格待核实' },
-  operation: { verified: '正常运营', outdated: '运营待更新', pending: '运营待核实' },
-  speed: { verified: '站长实测 · 已记录', outdated: '测速待更新', pending: '测速待核实' },
-  data: { verified: '资料已核实', outdated: '资料待更新', pending: '资料待核实' },
+  official: { verified: '官网已核实', recorded: '官网 · 已记录', outdated: '官网待更新', pending: '官网待核实' },
+  price: { verified: '价格已核实', recorded: '价格 · 已记录', outdated: '价格待更新', pending: '价格待核实' },
+  operation: { verified: '正常运营', recorded: '运营 · 已记录', outdated: '运营待更新', pending: '运营待核实' },
+  speed: { verified: '站长实测 · 已记录', recorded: '测速 · 已记录', outdated: '测速待更新', pending: '测速待核实' },
+  data: { verified: '资料已核实', recorded: '资料 · 已记录', outdated: '资料待更新', pending: '资料待核实' },
 };
 export const chipText = (kind: ChipKind, s: State) => TEXT[kind][s];
 export const chipItem = (v: Verification, kind: ChipKind): Item => v.items[{ official: 'officialWebsite', price: 'pricing', operation: 'operation', speed: 'speedtest', data: 'brandData' }[kind] as ItemKey];

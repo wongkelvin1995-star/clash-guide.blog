@@ -17,13 +17,14 @@ const titles: Record<string, string> = { '/': '首页', '/download/': 'Clash 下
 const { clients } = await import('../../data/clients');
 const label = (u: string) => titles[u] ?? all.find((x) => href(x) === u)?.data.title ?? clients.find((c) => `/clients/${c.slug}/` === u)?.name ?? u;
 const schema = [{ '@type': 'TechArticle', headline: d.title, description: d.description, dateModified: updated, inLanguage: 'zh-CN', mainEntityOfPage: new URL(href(a), SITE.url).href, author: { '@type': 'Organization', name: SITE.en }, publisher: { '@type': 'Organization', name: SITE.en } }];
+const minutes = Math.max(1, Math.round(((a.body ?? '').match(/[一-鿿]/g)?.length ?? 0) / 400));
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 <Base title={d.title} description={d.description} crumbs={[[SECTION[d.section], `/${d.section}/`], [d.title]]} schema={schema} ogType="article">
   <nav slot="aside" class="card toc" aria-label="本文目录"><strong>本文目录</strong><ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
-  <article class="card prose">
+  <article class="card prose" data-reading>
     <h1>{d.title}</h1>
-    <p class="meta">更新 {updated} · Clash 指南编辑整理</p>
+    <p class="meta">更新 {updated} · Clash 指南编辑整理 · 约 {minutes} 分钟读完</p>
     <details class="faq"><summary>文章目录</summary><ul>{toc.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>
     <Content />
     <h2>资料来源</h2>

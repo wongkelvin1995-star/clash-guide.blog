@@ -2,11 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import { rankedAirports } from '../../lib/airports';
 import images from '../../data/speedtest-images.json';
+import LatencyChart from '../../components/LatencyChart.astro';
+import { latencyOf, regionCoverage } from '../../lib/observatory';
 const list = rankedAirports();
 const meta = images as Record<string, { width: number; height: number; smallHeight: number }>;
 const withImg = list.filter((a) => meta[a.image]).sort((a, b) => time(a).localeCompare(time(b)));
 function time(a: (typeof list)[number]) { return a.speedtests[0]?.title.match(/(\d{2}:\d{2})–/)?.[1] ?? '99'; }
 const records = list.flatMap((a) => a.speedtests.filter((s) => s.lines.length > 1 && !s.title.startsWith('【宽带节点实测图】2026') ).map((s) => ({ a, s })));
+const coverage = regionCoverage(list);
 const kind = (t: string) => (t.includes('品牌方') ? '品牌方提供' : '站长提供');
 ---
 <Base title="Clash 节点与客户端测试实验室" description="带来源、时间与限制说明的节点测试档案：站长提供的节点延迟实测图、站长实测记录与品牌方测速分开呈现，不做虚构实时检测。" crumbs={[['测试实验室']]}>
@@ -19,10 +22,17 @@ const kind = (t: string) => (t.includes('品牌方') ? '品牌方提供' : '站�
       <p class="meta">{s.title.replace('【宽带节点实测图】', '')} · 时区 UTC+8 · 来源：站长提供（图中标注 jichangjiedian.blog）· 设备、客户端版本、运营商：未记录</p>
       <div class="grid g2">
         <figure class="shot"><a href={`/images/speedtests/${a.image}.webp`}><img src={`/images/speedtests/${a.image}-640.webp`} width="640" height={m.smallHeight} loading="lazy" alt={`${a.name}节点延迟实测图原图缩略`} /></a><figcaption>点击查看完整图片</figcaption></figure>
-        <ul style="font-size:14px">{s.lines.filter((l) => !/^(适合人群|使用建议|推荐主力时段)/.test(l)).map((l) => <li>{l}</li>)}</ul>
+        <div>{latencyOf(a) && <LatencyChart record={latencyOf(a)!} name={a.name} />}<details class="faq"><summary>完整记录文字</summary><ul style="font-size:14px">{s.lines.filter((l) => !/^(适合人群|使用建议|推荐主力时段)/.test(l)).map((l) => <li>{l}</li>)}</ul></details></div>
       </div>
     </section>
   ); })}
+  <section class="card section" id="coverage">
+    <h2>节点地区覆盖（资料记录）</h2>
+    <ul class="bars" aria-label="各地区被多少家机场资料列出">
+      {coverage.map((c) => <li title={`${c.region}：${c.brands.join('、')}`}><span>{c.region}</span><span class="track" aria-hidden="true"><i class="fill" style={`--v:${(c.brands.length / list.length).toFixed(3)}`}></i></span><span class="val">{c.brands.length} / {list.length} 家</span></li>)}
+    </ul>
+    <p class="meta">统计各机场资料中「节点地区」是否列出该地区，不代表节点数量、速度或当前可用性。</p>
+  </section>
   <h2>其他测试记录</h2>
   <p>品牌方提供的测速与站长记录分别标注。品牌方测试多使用大带宽测试线路，读数不代表家庭宽带体验。</p>
   {records.map(({ a, s }) => <details class="faq"><summary><span class={`badge ${kind(s.title) === '品牌方提供' ? 'warn' : 'b'}`}>{kind(s.title)}</span> {a.name} {s.title}</summary><ul>{s.lines.map((l) => <li>{l}</li>)}</ul><p><a href={`/airports/${a.slug}/`}>{a.name}档案</a></p></details>)}

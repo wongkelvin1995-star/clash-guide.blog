@@ -3,13 +3,13 @@
 import { getVerification, ITEM_KEYS, ITEM_LABEL, STATE_TEXT, DISCLAIMER, DISCLOSURE_SHORT, VERIFIED_AT } from '../lib/verification';
 const { slug, name } = Astro.props as { slug: string; name: string };
 const v = getVerification(slug);
-const cls = { verified: 'ok', outdated: 'stale', pending: 'todo' } as const;
-const OPS = { verified: '正常运营', outdated: '待更新', pending: '待核实' } as const;
-const count = (s: 'verified' | 'outdated' | 'pending') => ITEM_KEYS.filter((k) => v.items[k].state === s).length;
+const cls = { verified: 'ok', recorded: 'rec', outdated: 'stale', pending: 'todo' } as const;
+const OPS = { verified: '正常运营', recorded: '已记录', outdated: '待更新', pending: '待核实' } as const;
+const count = (s: 'verified' | 'recorded' | 'outdated' | 'pending') => ITEM_KEYS.filter((k) => v.items[k].state === s).length;
 ---
 <section class="card vtable" id="verification" aria-labelledby="verify-h" data-verify-slug={slug}>
   <h2 id="verify-h">{name}资料核实状态</h2>
-  <p class="meta">核实日期 <strong>{VERIFIED_AT}</strong> · 已核实 {count('verified')} 项 · 待更新 {count('outdated')} 项 · 待核实 {count('pending')} 项 · 来源：{v.verificationSource}</p>
+  <p class="meta">核实日期 <strong>{VERIFIED_AT}</strong> · 已核实 {count('verified')} 项{count('recorded') > 0 && ` · 已记录 ${count('recorded')} 项`}{count('outdated') > 0 && ` · 待更新 ${count('outdated')} 项`}{count('pending') > 0 && ` · 待核实 ${count('pending')} 项`} · 来源：{v.verificationSource}</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>核实项目</th><th>状态</th><th>依据与来源</th><th>日期</th></tr></thead>

@@ -44,12 +44,13 @@ for (const a of airports) {
 // 核实数据必须与当前 MD 完全同步（核实日期与检测记录不变，只按规则重算）
 {
   const vf = JSON.parse(fs.readFileSync('src/data/verification.json', 'utf8'));
-  const overrides = JSON.parse(fs.readFileSync('src/data/verification-overrides.json', 'utf8')).overrides;
+  const confirmations = JSON.parse(fs.readFileSync('src/data/verification-overrides.json', 'utf8'));
+  const overrides = confirmations.overrides;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(vf.checkedAt)) errors.push('verification.json 缺少核实日期，请运行 npm run verify:airports');
   for (const a of airports.filter((x) => x.category)) {
     const b = vf.brands?.[a.slug];
     if (!b) { errors.push(`${a.name} 没有核实数据，请运行 npm run verify:airports`); continue; }
-    const items = derive(a, vf.probes?.[a.slug], vf.checkedAt, overrides);
+    const items = derive(a, vf.probes?.[a.slug], vf.checkedAt, overrides, confirmations.ownerConfirmation);
     if (JSON.stringify(items) !== JSON.stringify(b.items) || b.verificationStatus !== overall(items))
       errors.push(`${a.name} 的核实数据与当前资料不同步，请运行 npm run verify:airports -- --recompute`);
     if (b.verifiedAt !== vf.checkedAt) errors.push(`${a.name} verifiedAt 与整体核实日期不一致`);
@@ -66,7 +67,7 @@ for (const a of airports) {
       if (!(vf.probes?.[a.slug]?.status < 400)) errors.push(`${a.name} 标为正常运营但入口检测不可访问`);
     }
     if (b.items.officialWebsite.state === 'verified' && !(vf.probes?.[a.slug]?.status < 400)) errors.push(`${a.name} 标为官网已核实但入口检测不可访问`);
-    if (b.items.client.state === 'verified' || b.items.thirdParty.state === 'verified') warnings.push(`${a.name} 的客户端/第三方订阅标为已核实，请确认有站长实测记录`);
+    if (['client', 'thirdParty'].some((k) => b.items[k].state === 'verified' && !b.items[k].source.startsWith('站长确认'))) warnings.push(`${a.name} 的客户端/第三方订阅标为已核实，请确认有站长实测记录`);
   }
 }
 

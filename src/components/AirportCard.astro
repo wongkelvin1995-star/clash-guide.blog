@@ -36,9 +36,9 @@ const compat = [cfwCompatible(a) && 'cfw', a.namedClients.includes('Clash Verge'
   <dl>
     <dt>节点线路</dt><dd>{a.nodeCountLabel} · {a.lineTags.join(' / ') || a.lineType}</dd>
     <dt>协议</dt><dd>{a.protocols.join('、')}</dd>
-    <dt>客户端</dt><dd>资料标注可导入 Clash{a.namedClients.length ? `，点名 ${a.namedClients.join('、')}` : ''}；原版 CFW 未核实{needsMihomo(a) ? '（协议需 Mihomo）' : ''}</dd>
+    <dt>客户端</dt><dd>资料标注可导入 Clash{a.namedClients.length ? `，点名 ${a.namedClients.join('、')}` : ''}；原版 CFW {needsMihomo(a) ? '按协议不适用（需 Mihomo）' : '协议类型支持'}</dd>
     <dt>订阅条件</dt><dd>{cat?.short}{a.id === '01' ? '；资料提及限高流量套餐' : ''}</dd>
-    <dt>优惠码</dt><dd>{a.coupon ? <><code class="k">{a.coupon.code}</code>{a.coupon.discount && ` ${a.coupon.discount}`}{(a.coupon.scope || a.coupon.excluded || a.coupon.limit) && '（有适用条件）'}</> : '无'}</dd>
+    <dt>优惠码</dt><dd>{a.coupon ? <><code class="k">{a.coupon.code}</code> <button type="button" class="copy" data-copy={a.coupon.code} aria-label={`复制${a.name}优惠码`} data-pagefind-ignore>复制</button>{a.coupon.discount && ` ${a.coupon.discount}`}{(a.coupon.scope || a.coupon.excluded || a.coupon.limit) && '（有适用条件）'}</> : '无'}</dd>
   </dl>
   <div class="foot">
     <a class="btn ghost" href={`/airports/${a.slug}/`}>查看详情</a>

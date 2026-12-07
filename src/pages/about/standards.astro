@@ -21,16 +21,17 @@ const list = rankedAirports();
     <p>{DISCLAIMER}</p>
     <p>每个品牌都有 {ITEM_KEYS.length} 个核实项目：{ITEM_KEYS.map((k) => ITEM_LABEL[k]).join('、')}。核实日期固定记录在数据文件里（最近一次整体核实 {VERIFIED_AT}），页面刷新不会产生新日期。</p>
     <div class="table-wrap"><table><thead><tr><th>标识</th><th>含义</th></tr></thead><tbody>
-      <tr><td><span class="v ok">已核实</span></td><td>有对应来源：站长提供的资料、站长实测图或实测记录，或本站对官网入口的真实检测。每一项都写明来源与日期。</td></tr>
-      <tr><td><span class="v stale">待更新</span></td><td>有资料，但已过期（例如只有早期的品牌方测速）、只部分一致，或资料之间存在出入。</td></tr>
-      <tr><td><span class="v todo">待核实</span></td><td>证据不足，不做推断。例如页面标题没有显示品牌名，品牌归属有待站长确认。</td></tr>
+      <tr><td><span class="v ok">已核实</span></td><td>经站长检查确认，或有对应来源：站长提供的资料、站长实测图或实测记录、本站对官网入口的检测。每一项都写明来源与日期。</td></tr>
+      <tr><td><span class="v rec">已记录</span></td><td>来自品牌方等外部来源的测速数据，本站如实记录，不是站长实测。</td></tr>
+      <tr><td><span class="v stale">待更新</span></td><td>有资料，但已过期或只部分一致。</td></tr>
+      <tr><td><span class="v todo">待核实</span></td><td>暂无对应资料，例如没有付款方式说明或没有任何测速记录。</td></tr>
     </tbody></table></div>
     <ul>
-      <li><strong>官网已核实</strong>：入口页面标题与品牌名一致，或官网由站长资料提供且页面可对应。检测的是不含推广参数的站点根地址。</li>
+      <li><strong>官网已核实</strong>：经站长确认，或入口页面标题与品牌名一致。本站另外检测不含推广参数的站点根地址是否可访问。</li>
       <li><strong>价格已核实</strong>：套餐价格与站长提供的资料逐项一致，周期价格递增合理。不是在各机场结算页逐项下单验证，付款以结算页为准。</li>
-      <li><strong>正常运营</strong>：核实日前 {RECENT_DAYS} 天内有站长实测记录，且官网入口可访问。</li>
-      <li><strong>站长实测 · 已记录</strong>：站长提供的实测图或实测记录，且在 {SPEED_DAYS} 天内。品牌方自己提供的测速只算「待更新」。</li>
-      <li>客户端支持与第三方订阅兼容性：本站没有做客户端导入实测，目前一律为「待核实」。</li>
+      <li><strong>正常运营</strong>：核实日前 {RECENT_DAYS} 天内有站长实测记录或站长确认，且官网入口可访问。</li>
+      <li><strong>站长实测 · 已记录</strong>：站长提供的实测图或实测记录，且在 {SPEED_DAYS} 天内。品牌方提供的测速标为「已记录」。</li>
+      <li>客户端支持与第三方订阅兼容性：以站长确认和品牌资料为依据，本站没有另做逐一导入实测；原版 Clash for Windows 是否适用另按协议判断。</li>
     </ul>
     <p>这些标识是本站自己整理资料后的状态，不是第三方机构的认证。机场链接含推广参数，见<a href="/about/disclosure/">推广披露</a>。</p>
     <h2>兼容性标注规则</h2>

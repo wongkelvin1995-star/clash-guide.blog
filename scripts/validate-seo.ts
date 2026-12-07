@@ -5,6 +5,7 @@ import { pages, walk, ORIGIN } from './lib';
 import { cost } from '../src/lib/cost';
 import { checkYaml } from '../src/lib/yaml-check';
 import { getAirports, entryPlan } from '../src/lib/airports';
+import { latencyOf } from '../src/lib/observatory';
 
 const all = pages();
 const indexable = all.filter((p) => !p.noindex);
@@ -96,12 +97,12 @@ for (const a of getAirports().filter((a) => a.category)) {
       }
     }
   }
-  const cls = { verified: 'ok', outdated: 'stale', pending: 'todo' } as const;
+  const cls = { verified: 'ok', recorded: 'rec', outdated: 'stale', pending: 'todo' } as const;
   for (const a of getAirports().filter((x) => x.category)) {
     const p = all.find((x) => x.url === `/airports/${a.slug}/`)!;
     if (!p.html.includes('资料核实状态')) errors.push(`${a.name} 详情页缺少核实表`);
     for (const [item, label] of Object.entries(labelOf)) {
-      const row = p.html.match(new RegExp(`<th scope="row">${label}</th><td><span class="v (ok|stale|todo)"`));
+      const row = p.html.match(new RegExp(`<th scope="row">${label}</th><td><span class="v (ok|rec|stale|todo)"`));
       if (!row || row[1] !== cls[vf.brands[a.slug].items[item].state as keyof typeof cls]) errors.push(`${a.name} 核实表「${label}」与数据源不一致`);
     }
     for (const home of ['/airports/', '/compare/airports/']) {
@@ -111,6 +112,28 @@ for (const a of getAirports().filter((a) => a.category)) {
     if (!p.html.includes('不代表对未来价格、网络稳定性或服务质量作出永久保证')) errors.push(`${a.name} 详情页缺少核实说明`);
   }
   console.log(`核实标签组 ${groups} 个，已与统一数据源比对`);
+}
+
+// 可视化数据必须与 MD 原文一致：地区节点合计、响应数与实测记录对得上，页面不能出现未插值的模板文本
+{
+  let charts = 0, regions = 0;
+  for (const a of getAirports().filter((x) => x.category)) {
+    const rec = latencyOf(a);
+    if (!rec) continue;
+    charts++;
+    regions += rec.rows.length;
+    const block = a.speedtests.find((s) => /宽带节点实测图/.test(s.title))!;
+    const line = block.lines.find((l) => l.startsWith('节点：'))!;
+    const total = Number(line.match(/^节点：[^\d]*(\d+)\s*个/)![1]);
+    const sum = rec.rows.reduce((s, r) => s + r.total, 0);
+    if (sum !== total) errors.push(`${a.name} 延迟图地区节点合计 ${sum} 与记录 ${total} 不一致`);
+    const responded = line.match(/响应 (\d+) 个/)?.[1];
+    if (responded && rec.rows.reduce((s, r) => s + r.responded, 0) !== Number(responded)) errors.push(`${a.name} 延迟图响应数与记录不一致`);
+    const page = all.find((p) => p.url === `/airports/${a.slug}/`)!;
+    for (const r of rec.rows) if (r.avg !== null && !page.html.includes(`${r.avg} ms`)) errors.push(`${a.name} 页面缺少 ${r.region} 延迟文本`);
+  }
+  for (const p of all) if (/\{a\.[a-zA-Z]+\}|\$\{[a-zA-Z.]+\}/.test(p.html.replace(/<script[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>/g, ''))) errors.push(`${p.url} 出现未插值的模板文本`);
+  console.log(`延迟图 ${charts} 个、地区行 ${regions} 条，已与 MD 对照`);
 }
 
 // 工具逻辑单元测试

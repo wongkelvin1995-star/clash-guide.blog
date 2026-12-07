@@ -35,6 +35,7 @@ const lines = ['IEPL', 'IPLC', 'BGP'];
   <p class="meta" role="status" aria-live="polite" id="filter-count">共 {airports.length} 家，按站长推荐顺序排列（该顺序不是测速排名）。</p>
   <p class="meta">价格与流量条件必须由同一个套餐同时满足；定制套餐与限时套餐不参与筛选。年付金额为一次性实付，折算月均价不能按月支付。</p>
 </section>
+<h2 class="sr-only">机场列表</h2>
 <div class="grid airports" id="airport-list">{airports.map((a) => <AirportCard airport={a} />)}</div>
 <div class="note warn" id="filter-empty" hidden></div>
 <script>
@@ -49,6 +50,22 @@ const lines = ['IEPL', 'IPLC', 'BGP'];
   type P = { n: string; b: string; p: number; t: number | null; tl: string };
   const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
   const num = (n: string, d: number) => (el(n).value === '' ? d : Number(el(n).value));
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // 筛选 / 排序时让卡片平滑移动到新位置（FLIP，仅 transform / opacity）
+  function animate(run: () => void) {
+    if (still.matches || !list.animate) return run();
+    const before = new Map(cards.filter((c) => !c.hidden).map((c) => [c, c.getBoundingClientRect()]));
+    run();
+    for (const c of cards) {
+      if (c.hidden) continue;
+      const to = c.getBoundingClientRect();
+      if (to.bottom < -200 || to.top > innerHeight + 200) continue;
+      const from = before.get(c);
+      if (!from) c.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+      else if (from.left !== to.left || from.top !== to.top) c.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    }
+  }
 
   function apply() {
     const billing = el('billing').value, min = num('min', 0), max = num('max', Infinity), tmin = num('tmin', 0), tmax = num('tmax', Infinity);
@@ -79,9 +96,9 @@ const lines = ['IEPL', 'IPLC', 'BGP'];
     empty.hidden = n > 0;
     empty.textContent = compat === 'cfw' ? '目前没有任何一家机场的资料明确写明支持原版 Clash for Windows，因此该结果为空。支持 Mihomo 或“可导入 Clash”不等于支持原版 CFW。' : '没有同时满足全部条件的套餐，请放宽价格、流量或其他条件。';
   }
-  function setCat(v: string) { cat = v; catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === v))); apply(); }
+  function setCat(v: string) { cat = v; catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === v))); animate(apply); }
   catButtons.forEach((b) => b.addEventListener('click', () => setCat(b.dataset.catBtn!)));
-  form.addEventListener('input', apply);
+  form.addEventListener('input', () => animate(apply));
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('reset', () => setTimeout(() => setCat('')));
   const q = new URLSearchParams(location.search);

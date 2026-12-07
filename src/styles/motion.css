@@ -1,0 +1,131 @@
+/* 动效与交互层。时长规范：微交互 150ms / 卡片 220ms / 模块展示 360ms；位移 8–14px；只用 transform 与 opacity。 */
+:root{--t-micro:150ms;--t-card:220ms;--t-reveal:360ms;--ease:cubic-bezier(.2,.7,.3,1)}
+
+/* 滚动展示（仅由脚本加在首屏以下的模块上） */
+.rv{opacity:0;transform:translateY(14px)}
+.rv.rv-in{opacity:1;transform:none;transition:opacity var(--t-reveal) var(--ease) var(--rv-delay,0ms),transform var(--t-reveal) var(--ease) var(--rv-delay,0ms)}
+
+/* 首屏：文字只做位移（始终可见，不延迟 LCP），示意窗口分步出现 */
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes switch-on{from{transform:translateX(0)}to{transform:translateX(14px)}}
+.hero>div>*{animation:rise 420ms var(--ease) both}
+.hero>div>*:nth-child(2){animation-delay:40ms}.hero>div>*:nth-child(3){animation-delay:80ms}.hero>div>*:nth-child(n+4){animation-delay:120ms}
+.mock .main>*{animation:appear 360ms var(--ease) both}
+.mock .main>*:nth-child(1){animation-delay:120ms}.mock .main>*:nth-child(2){animation-delay:190ms}.mock .main>*:nth-child(3){animation-delay:260ms}.mock .main>*:nth-child(4){animation-delay:330ms}.mock .main>*:nth-child(n+5){animation-delay:400ms}
+.sw{display:inline-block;width:32px;height:18px;border-radius:9px;background:#CBD5E1;position:relative;vertical-align:middle}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.3)}
+.sw.on{background:var(--blue)}.sw.on::after{animation:switch-on 260ms var(--ease) 520ms both}
+
+/* 导航 */
+.header{transition:transform var(--t-card) var(--ease),box-shadow var(--t-card) var(--ease)}
+.header.scrolled{box-shadow:0 4px 18px rgba(15,23,42,.08)}
+.header.tucked{transform:translateY(-100%)}
+@media (min-width:1181px){
+  .nav>ul>li>a{position:relative}
+  .nav>ul>li>a::after{content:"";position:absolute;left:9px;right:9px;bottom:10px;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform var(--t-card) var(--ease)}
+  .nav>ul>li>a:hover::after,.nav>ul>li>a:focus-visible::after,.nav>ul>li>a[aria-current]::after{transform:scaleX(1)}
+  .nav .sub{display:block;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity var(--t-micro) var(--ease),transform var(--t-micro) var(--ease),visibility 0s var(--t-micro)}
+  .nav li:hover>.sub,.nav li:focus-within>.sub{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+}
+@media (max-width:1180px){.nav.open{animation:appear 180ms var(--ease)}}
+.toc a{display:block;border-left:2px solid transparent;padding-left:8px;transition:color var(--t-micro),border-color var(--t-micro)}
+.toc a[aria-current]{border-left-color:var(--blue);color:var(--navy);font-weight:600}
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;z-index:60;pointer-events:none}
+.to-top{position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:18px;box-shadow:0 6px 18px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity var(--t-card),transform var(--t-card),visibility 0s var(--t-card);z-index:40}
+.to-top.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+
+/* 卡片与微交互（仅精确指针设备做悬停位移） */
+.card.tile,.airport{transition:transform var(--t-card) var(--ease),box-shadow var(--t-card) var(--ease),border-color var(--t-card) var(--ease)}
+.airport .logo{transition:transform var(--t-card) var(--ease)}
+.tile .icon{transition:transform var(--t-card) var(--ease),background-color var(--t-card)}
+@media (hover:hover) and (pointer:fine){
+  a.card.tile:hover,.airport:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.10)}
+  .airport:hover .logo{transform:scale(1.06)}
+  a.card.tile:hover .icon{transform:translateY(-2px);background:#DBEAFE}
+  .airport.cat-a:hover{border-color:#86EFAC;border-top-color:var(--a)}
+  .airport.cat-b:hover{border-color:#93C5FD;border-top-color:var(--b)}
+  .table-wrap tbody tr{transition:background-color var(--t-micro)}
+  .table-wrap tbody tr:hover{background:#F8FAFF}
+}
+.airport:focus-within{border-color:#93C5FD}
+.btn,.seg button{transition:transform var(--t-micro) var(--ease),filter var(--t-micro),background-color var(--t-micro),color var(--t-micro),border-color var(--t-micro)}
+.btn:active,.seg button:active,.copy:active{transform:scale(.97)}
+input,select,textarea{transition:border-color var(--t-micro),box-shadow var(--t-micro)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.copy{font:inherit;font-size:12px;line-height:1.6;border:1px solid #CBD5E1;border-radius:6px;background:#fff;color:var(--blue);padding:0 8px;min-height:24px;cursor:pointer;vertical-align:baseline;transition:transform var(--t-micro),background-color var(--t-micro),color var(--t-micro)}
+.copy.done{background:#F0FDF4;color:#15803D;border-color:#86EFAC}
+html:not(.js) .copy{display:none}
+.code-wrap{position:relative}.code-copy{position:absolute;top:8px;right:8px}
+
+/* 折叠展开（支持的浏览器上平滑过渡） */
+@supports selector(::details-content){
+  html{interpolate-size:allow-keywords}
+  details.faq::details-content{block-size:0;overflow:clip;transition:block-size var(--t-card) var(--ease),content-visibility var(--t-card) allow-discrete}
+  details.faq[open]::details-content{block-size:auto}
+}
+
+/* 数据条（单一系列：品牌蓝表示数值大小，数值直接以文字标注） */
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bars li{display:grid;grid-template-columns:minmax(5em,7em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:0;font-size:14px}
+.bars .track{height:10px;background:#EEF2F7;border-radius:0 4px 4px 0;overflow:hidden}
+.bars .fill{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(var(--v,0))}
+.bars .val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.bars .val small{color:var(--sub);font-size:12.5px;margin-left:6px}
+.bars li:hover .fill{background:#1D4ED8}
+.rv .bars .fill{transform:scaleX(0)}
+.rv.rv-in .bars .fill{transform:scaleX(var(--v,0));transition:transform 500ms var(--ease) 120ms}
+.obs-head{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:14px;color:var(--sub)}
+.obs-head b{display:block;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.3}
+.minibar{display:block;height:6px;border-radius:0 4px 4px 0;background:var(--blue);margin-top:3px;width:calc(var(--v,0) * 100%)}
+
+/* 套餐周期切换（纯 CSS 单选） */
+.ps{margin:0 0 18px}
+.ps fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.ps legend{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:6px;padding:0}
+.ps input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.ps label{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:14.5px;cursor:pointer;transition:background-color var(--t-micro),color var(--t-micro),border-color var(--t-micro)}
+.ps input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
+.ps input:focus-visible+label{outline:3px solid #93C5FD;outline-offset:2px}
+.ps-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.ps-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px;line-height:1.6}
+.ps-card h3{margin:0;font-size:18px}
+.ps-card .gb{font-size:13px;color:var(--sub)}
+.ps-card .p{display:none}
+.ps-card .p strong{display:block;font-size:24px;color:var(--navy);font-variant-numeric:tabular-nums}
+.ps-card .p span{display:block;font-size:13px;color:var(--sub)}
+.ps:has(#ps-month:checked) .p-month,.ps:has(#ps-quarter:checked) .p-quarter,.ps:has(#ps-half:checked) .p-half,.ps:has(#ps-year:checked) .p-year,.ps:has(#ps-two:checked) .p-two,.ps:has(#ps-three:checked) .p-three{display:block;animation:appear var(--t-card) var(--ease)}
+@supports not selector(:has(*)){.ps{display:none}}
+
+/* 阅读版式 */
+article.card.prose{max-width:920px;margin-inline:auto;padding:28px 34px}
+.prose h2,#verification{scroll-margin-top:84px}
+.prose blockquote{margin:0 0 1em;padding:2px 0 2px 16px;border-left:3px solid #93C5FD;color:var(--sub)}
+.prose li::marker{color:#64748B}
+
+/* 正文内链接加下划线，不只靠颜色区分 */
+.meta a,.note p a,.footer p a,.prose p a,.prose li a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.prose li a.btn,.note a.btn{text-decoration:none}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 移动端：位移减小，屏外长内容延后渲染以降低布局耗时 */
+@media (max-width:640px){
+  .rv{transform:translateY(8px)}
+  article.card.prose{padding:18px 16px}
+  /* 只用在不含锚点目标的区域：估算高度会让页内跳转落点偏移 */
+  .airports .airport{content-visibility:auto;contain-intrinsic-size:auto 640px}
+  .footer{content-visibility:auto;contain-intrinsic-size:auto 640px}
+  /* 两列“项目：内容”表格直接换行显示，不需要横向拖动 */
+  .table-wrap table:not(:has(thead)){min-width:0}
+  .table-wrap table:not(:has(thead)) th{white-space:normal;width:7.5em}
+  .bars li{grid-template-columns:4.5em minmax(0,1fr) auto;gap:8px}
+  .bars .val small{display:block;margin:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1!important;transform:none!important}
+  .header.tucked{transform:none}
+  .sw.on::after{transform:translateX(14px)}
+}
+@media print{.rv{opacity:1;transform:none}.read-progress,.to-top,.copy{display:none}}

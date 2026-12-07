@@ -3,7 +3,7 @@
 import type { Airport } from './airports';
 import { needsMihomo } from './airports';
 
-export type State = 'verified' | 'outdated' | 'pending';
+export type State = 'verified' | 'recorded' | 'outdated' | 'pending';
 export const ITEM_KEYS = ['brandData', 'officialWebsite', 'entryLink', 'pricing', 'traffic', 'operation', 'nodes', 'protocol', 'client', 'thirdParty', 'coupon', 'payment', 'service', 'speedtest'] as const;
 export type ItemKey = (typeof ITEM_KEYS)[number];
 export interface Item { state: State; source: string; date: string; note: string }
@@ -23,6 +23,8 @@ export interface Probe {
   title: string;
   official?: { url: string; status: number | null; title: string };
 }
+/** 站长对全部品牌的整体确认 */
+export interface OwnerConfirmation { date: string; statement: string }
 export interface Override { slug: string; item: ItemKey; state: State; source: string; date: string; note: string }
 
 export const RECENT_DAYS = 30; // 近期运营证据窗口
@@ -58,7 +60,7 @@ export function evidenceOf(a: Airport): Evidence[] {
 
 const item = (state: State, source: string, date: string, note = ''): Item => ({ state, source, date, note });
 
-export function derive(a: Airport, probe: Probe | undefined, checkedAt: string, overrides: Override[] = []): Items {
+export function derive(a: Airport, probe: Probe | undefined, checkedAt: string, overrides: Override[] = [], owner_ok?: OwnerConfirmation): Items {
   const ev = evidenceOf(a);
   const owner = ev.filter((e) => e.kind === 'owner').sort((x, y) => y.date.localeCompare(x.date));
   const brand = ev.filter((e) => e.kind === 'brand').sort((x, y) => y.date.localeCompare(x.date));
@@ -155,7 +157,30 @@ export function derive(a: Airport, probe: Probe | undefined, checkedAt: string, 
   else if (brand[0]) items.speedtest = item('outdated', `品牌方测速（${brand[0].date}）`, brand[0].date, '只有品牌方提供的测速，没有站长实测，且日期较早');
   else items.speedtest = item('pending', MD, a.updatedAt, '资料记录为待观察实测中');
 
-  // 站长确认覆盖
+  // 站长整体确认：品牌资料类项目记为已核实（来源写明「站长确认」）；
+  // 测速数据按来源区分——站长实测保持「站长实测 · 已记录」，品牌方等外部来源记为「已记录」；
+  // 完全没有内容的项目（无付款方式、无客服渠道、无测速）保持待核实。
+  if (owner_ok) {
+    const src = `站长确认（${owner_ok.date}）：${owner_ok.statement}`;
+    const ok = (note: string) => item('verified', src, owner_ok.date, note);
+    const redirect = crossHost ? `；入口根地址会跳转到 ${probe!.redirectHost}` : '';
+    const access = reachable ? '；入口检测可访问' : '';
+    const confirmed: Partial<Items> = {
+      brandData: ok(a.dataNote ? '资料中仍有表述差异，见页面「购买前请留意」' : '品牌资料经站长检查'),
+      officialWebsite: ok(`入口属于该品牌${access}${redirect}`),
+      entryLink: ok(`入口链接经站长检查${access}${redirect}`),
+      operation: ok(`品牌运营情况经站长检查${access}`),
+      nodes: ok(`资料节点数 ${a.nodeCountLabel}；${items.nodes!.note.replace(/；尚无站长实测图核对|，需核对/g, '')}`),
+      protocol: ok(`协议：${a.protocols.join('、')}`),
+      client: ok(`资料写明可导入 Clash${needsMihomo(a) ? '；按协议需要 Mihomo 内核' : ''}；原版 Clash for Windows 适用情况以协议判断为准`),
+      thirdParty: ok(a.subscriptionAccess),
+    };
+    if (a.coupon) confirmed.coupon = ok(`优惠码 ${a.coupon.code}${a.coupon.discount ? `：${a.coupon.discount}` : '；资料未写折扣幅度'}`);
+    for (const [k, v] of Object.entries(confirmed) as [ItemKey, Item][]) if (items[k]!.state !== 'verified') items[k] = v;
+    if (items.speedtest!.state === 'outdated') items.speedtest = item('recorded', items.speedtest!.source, items.speedtest!.date, '外部来源（品牌方提供）的测速数据，非站长实测');
+  }
+
+  // 单项覆盖
   for (const o of overrides.filter((x) => x.slug === a.slug)) items[o.item] = item(o.state, `站长确认：${o.source}`, o.date, o.note);
   return items as Items;
 }

@@ -8,7 +8,8 @@ import { derive, overall, sourcesUsed, ITEM_KEYS, ITEM_LABEL, type Probe, type O
 const FILE = 'src/data/verification.json';
 const recompute = process.argv.includes('--recompute');
 const prev = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { checkedAt: '', probes: {} };
-const overrides: Override[] = JSON.parse(fs.readFileSync('src/data/verification-overrides.json', 'utf8')).overrides;
+const confirmations = JSON.parse(fs.readFileSync('src/data/verification-overrides.json', 'utf8'));
+const overrides: Override[] = confirmations.overrides;
 const today = new Date().toLocaleDateString('sv-SE'); // 本机日期 YYYY-MM-DD
 
 async function probeOne(url: string) {
@@ -45,7 +46,7 @@ if (!recompute) {
 const brands: Record<string, unknown> = {};
 const rows: { a: (typeof airports)[number]; items: ReturnType<typeof derive>; st: State }[] = [];
 for (const a of airports) {
-  const items = derive(a, probes[a.slug], checkedAt, overrides);
+  const items = derive(a, probes[a.slug], checkedAt, overrides, confirmations.ownerConfirmation);
   const st = overall(items);
   rows.push({ a, items, st });
   brands[a.slug] = { verificationStatus: st, verifiedAt: checkedAt, verificationSource: sourcesUsed(items), items };
@@ -53,7 +54,7 @@ for (const a of airports) {
 fs.writeFileSync(FILE, JSON.stringify({ checkedAt, probes, brands }, null, 2) + '\n');
 
 // 报告
-const mark = { verified: '已核实', outdated: '待更新', pending: '待核实' } as const;
+const mark = { verified: '已核实', recorded: '已记录', outdated: '待更新', pending: '待核实' } as const;
 const count = (k: (typeof ITEM_KEYS)[number], s: State) => rows.filter((r) => r.items[k].state === s).length;
 const md = `# 品牌资料核实报告
 
@@ -62,7 +63,9 @@ const md = `# 品牌资料核实报告
 
 ## 核实口径
 
-- **已核实**：有对应来源，来源与日期写在每一项里。来源可以是站长提供的资料、站长实测图 / 实测记录、或本站对官网入口的真实检测。
+- **已核实**：经站长确认，或有对应来源（站长资料、站长实测、本站入口检测）。来源与日期写在每一项里。
+- **已记录**：品牌方等外部来源的测速数据，非站长实测。
+${confirmations.ownerConfirmation ? `- 本次包含站长整体确认：${confirmations.ownerConfirmation.date}「${confirmations.ownerConfirmation.statement}」。本站没有对这些确认项另做独立验证。` : ""}
 - **待更新**（橙色）：有资料但已过期、部分一致、或资料之间有出入。
 - **待核实**（灰色）：没有足够证据，不做推断。
 - 「价格已核实」指价格与站长提供的资料逐项一致且内部合理，**不是**本站在各机场结算页逐项下单验证。
@@ -70,9 +73,9 @@ const md = `# 品牌资料核实报告
 
 ## 各项统计
 
-| 项目 | 已核实 | 待更新 | 待核实 |
-|---|---:|---:|---:|
-${ITEM_KEYS.map((k) => `| ${ITEM_LABEL[k]} | ${count(k, 'verified')} | ${count(k, 'outdated')} | ${count(k, 'pending')} |`).join('\n')}
+| 项目 | 已核实 | 已记录 | 待更新 | 待核实 |
+|---|---:|---:|---:|---:|
+${ITEM_KEYS.map((k) => `| ${ITEM_LABEL[k]} | ${count(k, 'verified')} | ${count(k, 'recorded')} | ${count(k, 'outdated')} | ${count(k, 'pending')} |`).join('\n')}
 
 ## 品牌总览
 
@@ -82,11 +85,7 @@ ${rows.map(({ a, items, st }) => `| ${a.name} | ${mark[st]} | ${mark[items.offic
 
 ## 需要站长确认或补充的项目
 
-${rows.map(({ a, items }) => { const todo = ITEM_KEYS.filter((k) => items[k].state !== 'verified' && !['client', 'thirdParty'].includes(k)); return todo.length ? `### ${a.name}\n${todo.map((k) => `- ${ITEM_LABEL[k]}（${mark[items[k].state]}）：${items[k].note}`).join('\n')}` : ''; }).filter(Boolean).join('\n\n')}
-
-## 全部品牌共有的待核实项
-
-- 客户端支持、第三方订阅兼容性：本站没有做客户端导入实测，全部为「待核实」。需要站长提供实际导入的截图或记录。
+${rows.map(({ a, items }) => { const todo = ITEM_KEYS.filter((k) => items[k].state === 'pending' || items[k].state === 'outdated'); return todo.length ? `### ${a.name}\n${todo.map((k) => `- ${ITEM_LABEL[k]}（${mark[items[k].state]}）：${items[k].note}`).join('\n')}` : ''; }).filter(Boolean).join('\n\n')}
 
 ## 入口检测记录
 
@@ -95,4 +94,4 @@ ${rows.map(({ a, items }) => { const todo = ITEM_KEYS.filter((k) => items[k].sta
 ${airports.map((a) => { const p = probes[a.slug]; return `| ${a.name} | ${p.entryUrl} | ${p.status ?? '无响应'} | ${p.redirectHost || '—'} | ${p.title.replace(/\|/g, '｜') || '—'} |`; }).join('\n')}
 `;
 fs.writeFileSync('docs/verification-report.md', md);
-console.log(`checkedAt=${checkedAt} brands=${rows.length}`, Object.fromEntries((['verified', 'outdated', 'pending'] as State[]).map((s) => [s, rows.filter((r) => r.st === s).length])));
+console.log(`checkedAt=${checkedAt} brands=${rows.length}`, Object.fromEntries((['verified', 'recorded', 'outdated', 'pending'] as State[]).map((s) => [s, rows.filter((r) => r.st === s).length])));

@@ -48,7 +48,7 @@ const shot = Object.keys(images);
       <div class="top"><i></i><i></i><i></i></div>
       <div class="body">
         <div class="side"><span>客户端</span><span>代理</span><span>订阅</span><span>连接</span><span>规则</span><span>日志</span><span>设置</span></div>
-        <div class="main"><div class="row"><b>系统代理</b><span class="badge b">开关</span></div><div class="row"><b>TUN 模式</b><span class="badge">开关</span></div><div class="row"><span>策略组</span><span>节点选择 ▾</span></div><div class="row"><span>订阅配置</span><span>更新</span></div><div class="bar2" style="width:80%"></div><div class="bar2" style="width:55%"></div></div>
+        <div class="main"><div class="row"><b>系统代理</b><span class="sw on" aria-hidden="true"></span></div><div class="row"><b>TUN 模式</b><span class="sw" aria-hidden="true"></span></div><div class="row"><span>策略组</span><span>节点选择 ▾</span></div><div class="row"><span>订阅配置</span><span>更新</span></div><div class="bar2" style="width:80%"></div><div class="bar2" style="width:55%"></div></div>
       </div>
       <figcaption>界面结构示意图（本站绘制，非任何软件的真实截图）</figcaption>
     </figure>
@@ -56,6 +56,7 @@ const shot = Object.keys(images);
 
   <div class="note warn" id="status"><p><strong>原版 Clash for Windows 已停止维护。</strong>原项目仓库 2023 年 11 月删除，{releasesCheckedAt} 复核仍返回 404；最后公开版本号 0.20.39，不存在原版“2027 最新版”。本站不提供安装包。<a href="/clients/clash-for-windows/">查看历史与维护档案</a> · <a href="/tutorials/after-cfw-discontinued/">现在应该用什么</a></p></div>
 
+  <h2 class="sr-only">核心功能入口</h2>
   <section class="grid g3 section" aria-label="核心功能入口">
     {shortcuts.map(([icon, t, d, h]) => <a class="card tile" href={h}><Icon name={icon} /><h3>{t}</h3><p>{d}</p></a>)}
   </section>

@@ -1,0 +1,22 @@
+---
+// 地区平均延迟条形图：数据来自 MD「宽带节点实测图」段落，所有数值以 HTML 文本呈现。
+import type { LatencyRecord } from '../lib/observatory';
+const { record, name } = Astro.props as { record: LatencyRecord; name: string };
+const SCALE = 120;
+---
+<div class="obs">
+  <p class="obs-head">
+    {record.summary.map((s) => <span><b>{s.value}</b>{s.label}</span>)}
+    <span><b>{record.slot || '—'}</b>测试时段（北京时间）</span>
+  </p>
+  <ul class="bars" aria-label={`${name}各地区平均延迟，单位毫秒，数值越低越好`}>
+    {record.rows.map((r) => (
+      <li title={r.avg === null ? `${r.region}：${r.total} 个节点，超时` : `${r.region}：${r.responded}/${r.total} 个节点响应，平均 ${r.avg} ms，范围 ${r.min}–${r.max} ms`}>
+        <span>{r.region}</span>
+        <span class="track" aria-hidden="true"><i class="fill" style={`--v:${r.avg === null ? 0 : Math.min(1, r.avg / SCALE).toFixed(3)}`}></i></span>
+        <span class="val">{r.avg === null ? '超时' : `${r.avg} ms`}<small>{r.responded}/{r.total} 响应{r.avg !== null && r.min !== r.max ? ` · ${r.min}–${r.max}` : ''}</small></span>
+      </li>
+    ))}
+  </ul>
+  <p class="meta">{record.date} 的单次记录（站长提供）。条形统一按 0–{SCALE} ms 刻度，越短延迟越低；延迟不等于下载速度，不同机场测试时段不同，不宜直接排名。</p>
+</div>
